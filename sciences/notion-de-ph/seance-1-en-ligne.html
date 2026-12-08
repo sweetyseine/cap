@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TP découverte - Mesurer le pH - CAP Sciences</title>
+<title>TP 1 - TP découverte - Mesurer le pH avec un pH-mètre (simulation) - CAP Sciences</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -342,7 +342,7 @@ img{max-width:100%}
 .dsn .e{fill:#cfe3d6;stroke:#17323d;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
 
 /* ---------- v2 : les cartes de verrerie ---------- */
-.cp{font-weight:800;font-style:italic;color:#1F3E8C}
+.cp{font-weight:800;font-style:italic;color:#21579b}
 .qst{font-size:16.5px;margin:18px 0 14px}
 .qst b{font-weight:700}
 .vgr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0 4px}
@@ -500,6 +500,24 @@ img{max-width:100%}
 .rel.relv .pg img{width:40px!important;height:40px}
 .rel.relv .pg b{font-size:12.5px}
 .rel.relv .lb span{font-size:12px}
+
+/* 07/12/2026 : la simulation dans la fiche (skill tp-simulation) */
+.encm.modop{background:#e6f2fb}
+.encm.modop>.tt-doc.dans{display:inline-table;margin:0 12px 0 0!important;vertical-align:middle}
+.encm.modop>.idef{display:inline;margin:0!important;vertical-align:middle}
+.simint{margin:8px 0 6px}
+.simint iframe{display:block;width:100%;border:0}
+.simint.attend iframe{display:none}
+.simint .tpdattente{display:none}
+.simint.attend .tpdattente{display:block}
+html[data-copie="1"] .simint,html[data-copie="1"] .modop{display:none!important}
+@media print{.simint,.modop{display:none!important}}
+/* TP 2 : la couleur du tableau 1 vient de la simulation (pas besoin de la rechoisir) */
+html:not([data-copie="1"]) .modop~.qr .tb.ex1u .palb{pointer-events:none;width:auto;min-width:150px;padding:0 10px}
+html:not([data-copie="1"]) .modop~.qr .tb.ex1u .palb:not(.plein){border-style:dashed;border-color:#21579b;background:#fff}
+html:not([data-copie="1"]) .modop~.qr .tb.ex1u .palb:not(.plein)::after{content:"voir la simulation";position:static;display:block;width:auto;height:auto;border:0;margin:0;font:italic 700 16px/1.2 "Source Sans 3",sans-serif;color:#5b6b75}
+html:not([data-copie="1"]) .modop~.qr .tb.ex1u input[aria-label="pH"]{pointer-events:none;font-weight:700;text-align:center}
+html:not([data-copie="1"]) .modop~.qr .tb.ex1u input[aria-label="pH"]:placeholder-shown{border-style:dashed!important;border-color:#21579b!important;background:#fff!important}
 </style>
 
 <style>
@@ -549,7 +567,7 @@ table.tb input.saisie{width:100%;min-width:90px}
 .retenir .mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
 .retenir .mini3 div{border:2px solid #22323b;border-radius:12px;text-align:center;padding:8px 6px;font-weight:800;font-size:17px}
 .sub2{margin:8px 0 0 6px}
-.sub2 b.p{display:inline-block;background:#1F3E8C;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-weight:800}
+.sub2 b.p{display:inline-block;background:#21579b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-weight:800}
 .listep{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .listep span{border:2px solid #22323b;border-radius:20px;padding:3px 14px;background:#fff;font-weight:700}
 .rel .rw .phv{display:grid;place-items:center;height:42px;border:2.5px solid #22323b;border-radius:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;background:#fff}
@@ -666,7 +684,7 @@ table.tb .pt{display:block;min-width:0;width:100%;height:1.6em}
 @media print{.encm.sitc{grid-template-columns:1.2fr 1fr}}
 </style>
 <!--titres-docs-normaux-13-10-2026--><style>
-.tt-doc{font-weight:500!important;font-size:17px!important;color:#1F3E8C!important}
+.tt-doc{font-weight:500!important;font-size:17px!important;color:#21579b!important}
 .tt-doc b{font-weight:800}
 @media (max-width:520px){.tt-doc{font-size:15px!important}}
 </style>
@@ -691,8 +709,8 @@ table.tb td{text-align:center;vertical-align:middle}
 .g3 table.tb th:first-child,.g3 table.tb td:first-child{width:46%}
 .tt-doc.simlien{display:table;margin:6px auto 14px!important;padding:0!important;border:2.5px solid #14202b!important;border-radius:999px;box-shadow:3px 4px 0 #14202b;cursor:pointer;transition:transform .12s,box-shadow .12s}
 .tt-doc.simlien a{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;color:inherit;text-decoration:none;font-size:18px}
-.tt-doc.simlien .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#1F3E8C;flex:none}
-.tt-doc.simlien{background:#1F3E8C!important;color:#fff!important}
+.tt-doc.simlien .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#21579b;flex:none}
+.tt-doc.simlien{background:#21579b!important;color:#fff!important}
 .tt-doc.simlien b{color:#fff}
 .tt-doc.simlien .ico svg{width:18px;height:18px}
 .tt-doc.simlien:hover{background:#2A4FA8!important;transform:translate(-1px,-2px);box-shadow:4px 6px 0 #14202b}
@@ -707,8 +725,8 @@ table.tb td{text-align:center;vertical-align:middle}
 @media (max-width:980px){.g3{grid-template-columns:1fr}}
 
 /* 03/11/2026, 20 h 35 : TP découverte, réponses à écrire dans la fiche ; document caché tant que le tableau n’est pas rempli */
-.g3 input.tpd,.g3 select.tpd{width:100%;box-sizing:border-box;font:600 17px/1.2 "Source Sans 3",sans-serif;text-align:center;color:#1F3E8C;border:2px solid #14202b;border-radius:8px;padding:6px 4px;background:#fff}
-textarea.tpdc{display:block;width:100%;box-sizing:border-box;min-height:118px;margin-top:10px;font:600 17px/1.6 "Source Sans 3",sans-serif;color:#1F3E8C;border:2px solid #14202b;border-radius:10px;padding:8px 12px;background:#fff;resize:vertical}
+.g3 input.tpd,.g3 select.tpd{width:100%;box-sizing:border-box;font:600 17px/1.2 "Source Sans 3",sans-serif;text-align:center;color:#21579b;border:2px solid #14202b;border-radius:8px;padding:6px 4px;background:#fff}
+textarea.tpdc{display:block;width:100%;box-sizing:border-box;min-height:118px;margin-top:10px;font:600 17px/1.6 "Source Sans 3",sans-serif;color:#21579b;border:2px solid #14202b;border-radius:10px;padding:8px 12px;background:#fff;resize:vertical}
 .g3 input.tpd:focus,.g3 select.tpd:focus,textarea.tpdc:focus{outline:3px solid #E8661B;outline-offset:1px}
 .docbloc{display:none}
 .docbloc.ouvert{display:block}
@@ -721,7 +739,7 @@ textarea.tpdc{display:block;width:100%;box-sizing:border-box;min-height:118px;ma
 .tpdong{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
 .tpdong button{padding:12px 26px;border:2.5px solid #2E5266;border-radius:14px;background:#fff;color:#2E5266;box-shadow:3px 3px 0 #22323b;font:800 16px/1.2 "Bricolage Grotesque",sans-serif;cursor:pointer}
 .tpdong button[aria-selected="true"]{background:#2E5266;color:#fff}
-.tpdong button:focus-visible{outline:3px solid #1F3E8C;outline-offset:2px}
+.tpdong button:focus-visible{outline:3px solid #21579b;outline-offset:2px}
 .tpdaide{margin:8px auto 8px!important}
 .tpddem{margin:16px auto 0!important}
 .g3>div.grp{display:none}
@@ -730,7 +748,7 @@ textarea.tpdc{display:block;width:100%;box-sizing:border-box;min-height:118px;ma
 .tt-doc.simlien.inactif{animation:none!important;cursor:not-allowed}
 .tt-doc.simlien.inactif a{pointer-events:none}
 .tt-doc.simlien.inactif::before{display:none}
-.tpdattente{max-width:820px;margin:14px auto 6px!important;padding:22px 16px;border:2.5px dashed #1F3E8C;border-radius:14px;background:#F2F7FD;text-align:center;font:700 19px/1.3 "Source Sans 3",sans-serif;color:#1F3E8C}
+.tpdattente{max-width:820px;margin:14px auto 6px!important;padding:22px 16px;border:2.5px dashed #21579b;border-radius:14px;background:#F2F7FD;text-align:center;font:700 19px/1.3 "Source Sans 3",sans-serif;color:#21579b}
 
 /* 03/11/2026, 21 h 50 : en-tête aligné sur la carte du cours (même largeur, même bord gauche) ; cadre de l’introduction à la largeur du texte */
 @media screen{.hero>*{max-width:1028px;margin-left:auto!important;margin-right:auto!important}
@@ -742,12 +760,12 @@ textarea.tpdc{display:block;width:100%;box-sizing:border-box;min-height:118px;ma
 .intro>.encm:first-of-type{margin-bottom:0!important}
 .intro .tpddem,.intro .tpdaide,.intro .tpdong,.intro .tt-doc.simlien{margin-top:26px!important;margin-bottom:0!important}
 .intro .tt-doc.simlien{margin-bottom:14px!important}
-.tt-doc.tpddem,.tt-doc.tpdaide{background:#1F3E8C!important;color:#fff!important;border:2.5px solid #14202b!important}
+.tt-doc.tpddem,.tt-doc.tpdaide{background:#21579b!important;color:#fff!important;border:2.5px solid #14202b!important}
 .tt-doc.tpddem b,.tt-doc.tpdaide b{color:#fff}
-.intro .idef.intro-t{margin:0 0 4px!important;font:800 18px/1.2 "Bricolage Grotesque",sans-serif!important;color:#1F3E8C}
+.intro .idef.intro-t{margin:0 0 4px!important;font:800 18px/1.2 "Bricolage Grotesque",sans-serif!important;color:#21579b}
 
 /* 04/11/2026, 06 h 04 : fiche élève, réponses écrites dans les tableaux ; caractère de la solution au menu déroulant */
-.saisie{width:100%;min-width:110px;box-sizing:border-box;font:600 17px/1.2 "Source Sans 3",sans-serif;color:#1F3E8C;border:2px solid #14202b;border-radius:8px;padding:6px 8px;background:#fff;text-align:center}
+.saisie{width:100%;min-width:110px;box-sizing:border-box;font:600 17px/1.2 "Source Sans 3",sans-serif;color:#21579b;border:2px solid #14202b;border-radius:8px;padding:6px 8px;background:#fff;text-align:center}
 select.saisie{cursor:pointer;text-align-last:center}
 textarea.saisie{display:block;min-height:110px;text-align:left;resize:vertical;line-height:1.5}
 .saisie:focus{outline:3px solid #E8661B;outline-offset:1px}
@@ -761,37 +779,37 @@ textarea.saisie{display:block;min-height:110px;text-align:left;resize:vertical;l
   justify-content:center;padding:22px;z-index:60;overflow:auto}
 #tpeid .tpebx{background:#fff;border:2.5px solid #14202b;border-radius:20px;max-width:680px;width:100%;padding:28px 32px;
   box-shadow:6px 8px 0 #14202b}
-#tpeid h2{margin:0 0 10px;font:800 26px/1.2 "Bricolage Grotesque",sans-serif;color:#1F3E8C}
+#tpeid h2{margin:0 0 10px;font:800 26px/1.2 "Bricolage Grotesque",sans-serif;color:#21579b}
 #tpeid .tpesst{margin:0 0 16px;font-size:18px;color:#0d1a22}
 #tpeid .tpeet{display:none}#tpeid .tpeet.on{display:block}
-#tpeid label{display:block;font:700 13px/1.2 "Bricolage Grotesque",sans-serif;color:#1F3E8C;margin:0 0 4px}
+#tpeid label{display:block;font:700 13px/1.2 "Bricolage Grotesque",sans-serif;color:#21579b;margin:0 0 4px}
 #tpeid input{width:100%;box-sizing:border-box;font:600 18px/1.2 "Source Sans 3",sans-serif;padding:10px 12px;border:2px solid #14202b;
   border-radius:10px;background:#fff;color:#0d1a22}
 #tpeid input:focus{outline:3px solid #E8661B;outline-offset:1px}
 #tpeid #tpe4c{text-transform:uppercase;letter-spacing:.25em;text-align:center;font-size:24px;max-width:260px;display:block;margin:0 auto}
 #tpeid .tpeduo{display:grid;grid-template-columns:34px 1fr 1fr;gap:12px;align-items:end;margin:0 0 12px}
-#tpeid .tpenum{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1F3E8C;color:#fff;
+#tpeid .tpenum{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#21579b;color:#fff;
   font:800 16px/1 "Bricolage Grotesque",sans-serif;margin-bottom:6px}
 #tpeid .tpech{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 #tpeid .tpech button{font:800 17px/1.2 "Bricolage Grotesque",sans-serif;padding:11px 18px;min-width:56px;border:2.5px solid #2E5266;
   border-radius:14px;background:#fff;color:#2E5266;cursor:pointer;box-shadow:3px 3px 0 #22323b}
 #tpeid .tpech button.sel,#tpeid .tpech button:hover{background:#2E5266;color:#fff}
 #tpeid .tpech button.no{border-style:dashed}
-#tpeid .tpever{border:2px solid #1F3E8C;border-radius:12px;padding:10px 14px;margin:0 0 12px;background:#F2F7FD}
+#tpeid .tpever{border:2px solid #21579b;border-radius:12px;padding:10px 14px;margin:0 0 12px;background:#F2F7FD}
 #tpeid .tpever p{margin:0 0 4px;font-size:17px}
 #tpeid .tpecache{margin-top:12px}
 #tpeid .tpequi{font-size:17px;margin:0 0 14px;text-align:center}
 #tpeid .tpepr{display:block;margin:18px auto 0;font:800 17px/1.2 "Bricolage Grotesque",sans-serif;padding:12px 26px;border:2.5px solid #14202b;
-  border-radius:999px;background:#1F3E8C;color:#fff;cursor:pointer;box-shadow:3px 4px 0 #14202b}
+  border-radius:999px;background:#21579b;color:#fff;cursor:pointer;box-shadow:3px 4px 0 #14202b}
 .tpemsg{margin-top:14px;font-size:17px;color:#0d1a22;background:#FFF6E6;border:2px solid #E8661B;border-radius:12px;padding:10px 14px}
 .tpemsg.err{background:#FDECEA;border-color:#C1121F}
 .tpemsg.ok{background:#EAF7EE;border-color:#0B7A4B}
-#tperuban{display:none;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1028px;margin:0 auto 18px;border:2.5px solid #1F3E8C;
+#tperuban{display:none;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1028px;margin:0 auto 18px;border:2.5px solid #21579b;
   border-radius:14px;padding:10px 16px;background:#F2F7FD;font-size:17px}
 #tperuban b{font-family:"Bricolage Grotesque",sans-serif}
-#tperuban .tpeqt{font:800 14px/1.2 "Bricolage Grotesque",sans-serif;color:#fff;background:#1F3E8C;border-radius:999px;padding:4px 12px}
-#tperuban .tpecl{font-weight:700;color:#1F3E8C}
-#tperuban button{margin-left:auto;font:inherit;font-size:14px;background:none;border:0;color:#1F3E8C;text-decoration:underline;cursor:pointer}
+#tperuban .tpeqt{font:800 14px/1.2 "Bricolage Grotesque",sans-serif;color:#fff;background:#21579b;border-radius:999px;padding:4px 12px}
+#tperuban .tpecl{font-weight:700;color:#21579b}
+#tperuban button{margin-left:auto;font:inherit;font-size:14px;background:none;border:0;color:#21579b;text-decoration:underline;cursor:pointer}
 #tpeenv{max-width:820px;margin:26px auto 6px;text-align:center}
 #tpeenv .tpeenvt{font-size:18px;margin:0 0 12px}
 #tpeenvbt{font:800 19px/1.2 "Bricolage Grotesque",sans-serif;padding:14px 30px;border:2.5px solid #14202b;border-radius:999px;
@@ -807,7 +825,7 @@ html[data-copie="1"] select.tpd{pointer-events:none}
 .tpeetapes{text-align:left;margin:10px 0 6px 18px;padding:0}
 .tpeetapes li{margin:0 0 4px}
 a.tpenuage{display:inline-block;margin:8px 0 2px;font:800 18px/1.2 "Bricolage Grotesque",sans-serif;padding:12px 26px;border:2.5px solid #14202b;
-  border-radius:999px;background:#1F3E8C;color:#fff!important;text-decoration:none;box-shadow:3px 4px 0 #14202b}
+  border-radius:999px;background:#21579b;color:#fff!important;text-decoration:none;box-shadow:3px 4px 0 #14202b}
 a.tpenuage:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 #14202b}
 
 /* 05/11/2026, 02 h 15 : marche à suivre avant le bouton d'enregistrement */
@@ -815,7 +833,7 @@ a.tpenuage:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 #14202b}
 #tpeenv .tpeetapes li{margin:0 0 4px}
 
 /* 05/11/2026, 02 h 23 : cases de réponse sans bord noir, fond bleu pâle */
-@media screen{.saisie,.pan input.saisie.ligne,.pan textarea.saisie.rep,select.saisie,html:not([data-copie="1"]) .saisie{border:2px solid #1F3E8C!important;background:#EEF4FD!important}}
+@media screen{.saisie,.pan input.saisie.ligne,.pan textarea.saisie.rep,select.saisie,html:not([data-copie="1"]) .saisie{border:2px solid #21579b!important;background:#EEF4FD!important}}
 
 /* 05/11/2026, 02 h 51 : TP découverte présenté comme les activités */
 @media screen{.hero.tpdh{padding-top:16px!important;padding-bottom:16px!important}
@@ -825,19 +843,35 @@ a.tpenuage:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 #14202b}
 .hero.tpdh .tpdnote{font-size:16px;font-weight:600;color:#14202b;margin:4px 0 0}}
 .encm.tpdintro{background:#e6f2fb!important}
 .encm.tpdintro .tt-doc.dans{display:table;margin:0 0 10px!important}
-.tt-doc{border-color:#1F3E8C!important}
-table.tb,table.tb th,table.tb td{border-color:#1F3E8C!important}
+.tt-doc{border-color:#21579b!important}
+table.tb,table.tb th,table.tb td{border-color:#21579b!important}
 .rq.rqa{color:#C1121F!important}.rq.rqn{color:#0B7A4B!important}.rq.rqb{color:#1F4FB4!important}
 .tpbar{font-size:20px!important}
 .lign .rq{font-size:20px!important}
-@media screen{textarea.tpdc,.g3 input.tpd,.g3 select.tpd{border:2px solid #1F3E8C!important;background:#EEF4FD!important}}
+@media screen{textarea.tpdc,.g3 input.tpd,.g3 select.tpd{border:2px solid #21579b!important;background:#EEF4FD!important}}
 </style>
+<!-- REGLES sciences-cap : debut -->
+<style>
+/* M7 : rien sous 16 px a l'ecran (l'impression garde ses reglages) */
+@media screen{
+.kick{font-size:16px!important}
+.tpts{font-size:16px!important}
+.etpn{font-size:16px!important}
+header.hero .tpcode{font-size:16px!important}
+.ptsb{font-size:16px!important}
+}
+/* SG7, M10 : cadres de la fiche en bleu #21579b, jamais en noir ni gris-noir */
+.encm.tpdintro,.encm.modop,.tt-doc.tpddem,.tt-doc.tpdaide,.tpts,#tpeenvbt,.tpdong button,.tpd.palv,.ptsb{border-color:#21579b!important}
+</style>
+<!-- REGLES sciences-cap : fin -->
+<!-- BANDEAU largeur page : debut --><style>@media screen and (min-width:821px){header.hero{width:calc(100% - 52px);max-width:1028px;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;padding-left:30px!important;padding-right:30px!important;border-radius:0 0 18px 18px!important;overflow-x:clip}header.hero .sub{line-height:1.2!important}header.hero.avec-som .deco{right:96px}header.hero.avec-som h1{max-width:calc(100% - 300px)}}</style><!-- BANDEAU largeur page : fin -->
+<style>/* PHR FONCE */.phr{border:2px solid #21579b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>
 </head>
 <body>
 <header class="hero tpdh">
   <p class="kick">CAP - Sciences · Chimie</p>
   <h1>Chapitre : La notion de pH</h1>
-  <p class="sub">TP découverte · Mesurer le pH</p>
+  <p class="sub">TP 1 · TP découverte · Mesurer le pH avec un pH-mètre (simulation)</p>
   <p class="tpdnote">TP noté sur 8 points, note ramenée sur 10</p>
 
 </header>
@@ -851,14 +885,788 @@ table.tb,table.tb th,table.tb td{border-color:#1F3E8C!important}
 <p class="tt-doc tpddem"><b>Demander</b> votre groupe au professeur</p>
 <p class="tt-doc tpdaide" id="tpdaide"><b>Cliquer</b> sur votre groupe</p>
 <div class="tpdong" role="tablist"><button type="button" role="tab" aria-selected="false" data-grp="A">Groupe A</button><button type="button" role="tab" aria-selected="false" data-grp="B">Groupe B</button><button type="button" role="tab" aria-selected="false" data-grp="C">Groupe C</button></div>
-<p class="tt-doc simlien inactif"><a aria-disabled="true" tabindex="-1" href="Simulation%201%20-%20L%27%C3%A9chelle%20de%20pH.html" target="_blank"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>Ouvrir</b> la simulation 1 « L’échelle de pH »</span></a></p>
-<div class="qr"><p class="cons"><span class="cp">1. Réaliser.</span> <b>Mesurer</b> le pH de chaque produit de votre groupe à l’aide de la simulation 1.</p>
+<div class="qr"><p class="cons"><span class="cp">1. Réaliser.</span> <b>Mesurer</b> le pH de chaque produit de votre groupe à l’aide de la simulation ci-dessous.</p>
+</div>
+<div class="encm modop"><p class="tt-doc dans"><b>Mode opératoire</b></p>
+<div class="simint attend" id="simph1"><p class="tpdattente">La simulation s’ouvre quand vous avez cliqué sur votre groupe</p><iframe title="Simulation : l’échelle de pH" scrolling="no" style="height:760px" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Simulation 1 : l’échelle de pH&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--ink:#14202b;--fond:#F3FAFC;--turq:#00A5BF;--turq-l:#E0F6FA;--bleu:#1F6FB5;--acide:#C1121F;--neutre:#0B7A4B;--basique:#1F4FB4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fond);color:var(--ink);font-family:&quot;Source Sans 3&quot;,&quot;Segoe UI&quot;,sans-serif;font-size:18px;line-height:1.5}
+.bandeau{background:linear-gradient(120deg,#E0F6FA 0%,#E9F1FF 55%,#FFF3DE 100%);border-bottom:3px solid var(--ink);padding:24px 28px 20px}
+.bandeau p{margin:0;font-weight:700;color:#00778a;font-size:17px}
+.bandeau h1 .badge{display:inline-block;vertical-align:.18em;margin-right:14px;background:#E8661B;color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 16px;font-size:.5em;letter-spacing:0;box-shadow:0 4px 0 #F8C9A8}
+.bandeau h1{margin:4px 0 0;font-family:&quot;Bricolage Grotesque&quot;,&quot;Segoe UI&quot;,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em}
+main{max-width:1320px;margin:0 auto;padding:22px 20px 26px}
+.labo{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
+.produits{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px}
+.produits h2{display:table;margin:0 auto 14px;background:var(--turq);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 22px;font-family:&quot;Bricolage Grotesque&quot;,sans-serif;font-size:22px;box-shadow:0 4px 0 #9BE3EE}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.carte{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--p,#fff);border:2.5px solid var(--ink);border-radius:16px;padding:8px 6px 9px;cursor:pointer;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.carte svg{width:52px;height:52px}
+.carte span{font-family:&quot;Bricolage Grotesque&quot;,sans-serif;font-weight:700;font-size:13.5px;line-height:1.15;text-align:center}
+.carte:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--turq-l),0 0 0 3px var(--turq)}
+.carte:focus-visible{outline:4px solid var(--turq);outline-offset:2px}
+.carte:disabled{opacity:.5;cursor:not-allowed}
+.carte.hors{display:none!important}
+.carte.choisie{opacity:1;border-color:var(--turq);border-width:4px;box-shadow:0 0 0 3px var(--ink),0 12px 18px -10px rgba(20,32,43,.55);transform:translateY(-4px)}
+.paillasse{background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden}
+.message{--c:#FFC928;margin:16px 16px 14px;border:4px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 45%,#fff);padding:12px 18px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;transition:background .4s,border-color .4s,box-shadow .4s}
+.message .m-res{display:inline-flex;align-items:center;background:var(--acide);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 18px;font-family:&quot;Bricolage Grotesque&quot;,sans-serif;font-weight:800;font-size:22px}
+.message .m-res.neutre{background:var(--neutre)}.message .m-res.basique{background:var(--basique)}
+.message .m-cons{font-family:&quot;Bricolage Grotesque&quot;,sans-serif;font-weight:800;font-size:24px}
+svg.scene{display:block;width:100%;height:auto;border-top:3px solid var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
+svg.scene .sg{fill:#CFEEC1}svg.scene .sg.on{fill:#0F3D24}
+svg.scene .bt{cursor:pointer}
+svg.scene .bt.dis{opacity:.4;cursor:not-allowed}
+svg.scene .bt:not(.dis){animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+svg.scene .bt:focus-visible{outline:none}svg.scene .bt:focus-visible rect{stroke:var(--turq);stroke-width:5}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+svg.scene .sonde{cursor:pointer}
+svg.scene .bar.tourne{animation:tourne .45s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tourne{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.18)}}
+svg.scene .voy.on{fill:#22C55E}
+svg.scene .bouton-ag{transition:transform .4s;transform-origin:370px 452px}
+svg.scene .bul{animation:bul 2.4s linear infinite}
+@keyframes bul{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+svg.scene .jet circle{animation:jet .45s linear infinite}
+@keyframes jet{from{transform:translate(0,0)}to{transform:translate(-50px,4px)}}
+svg.scene .gt{animation:gt .7s ease-in infinite}
+@keyframes gt{from{transform:translateY(0);opacity:1}to{transform:translateY(110px);opacity:.2}}
+svg.scene .rep-x{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+footer{border-top:3px solid var(--ink);padding:14px 20px 16px;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;background:#fff}
+@media (max-width:1000px){.labo{grid-template-columns:1fr}.grille{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:560px){.grille{grid-template-columns:repeat(3,1fr)}.message .m-cons{font-size:20px}.message .m-res{font-size:18px}.bandeau{padding:20px 16px}main{padding:16px 12px 20px}}
+@media (prefers-reduced-motion:reduce){svg.scene .bt:not(.dis),svg.scene .bar.tourne,svg.scene .bul{animation:none}}
+&lt;/style&gt;&lt;!-- STYLE labo realiste (SG16) : debut --&gt;
+&lt;style&gt;
+svg.scene [stroke=&quot;#14202b&quot;]:not(text):not(.cab){stroke:#5B7A8C}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;2&quot;]:not(text):not(.cab){stroke-width:1.2px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;2.5&quot;]:not(text):not(.cab){stroke-width:1.4px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;3&quot;]:not(text):not(.cab){stroke-width:1.6px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;3.5&quot;]:not(text):not(.cab){stroke-width:1.8px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;4&quot;]:not(text):not(.cab){stroke-width:2px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;4.5&quot;]:not(text):not(.cab){stroke-width:2.2px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;5&quot;]:not(text):not(.cab){stroke-width:2.4px}
+svg.scene [stroke=&quot;#14202b&quot;][stroke-width=&quot;6&quot;]:not(text):not(.cab){stroke-width:2.6px}
+svg.scene .cab{stroke:#2B3640;stroke-width:4.5px}
+svg.scene path[d^=&quot;M816 320 V290&quot;]{stroke:#5B7A8C;stroke-width:3px}
+&lt;/style&gt;
+&lt;!-- STYLE labo realiste (SG16) : fin --&gt;
+&lt;!-- DEFILE paillasse (TS6) : debut --&gt;
+&lt;style&gt;
+.defile-sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
+.defile-sc&gt;svg.scene{min-width:745px;touch-action:pan-x pan-y}
+@media (max-width:560px){html.integre .ongl{flex-wrap:wrap!important}html.integre .ongl .et.on{flex:1 1 100%!important}}
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  /* 07/12 : la boîte suit les boutons à chaque changement (nouveau bouton ou bouton qui se déplace),
+     et montre tous les boutons visibles quand ils tiennent dans la boîte */
+  function suivre(){
+    var d = document.querySelector(&quot;.defile-sc&quot;); if(!d || d.scrollWidth &lt;= d.clientWidth + 2) return;
+    var sc = d.querySelector(&quot;svg.scene&quot;), s = sc.getBoundingClientRect();
+    var vus = [].filter.call(sc.querySelectorAll(&quot;.bt&quot;), function(b){ var r = b.getBoundingClientRect(), c = getComputedStyle(b);
+      return r.width &gt; 0 &amp;&amp; c.display !== &quot;none&quot; &amp;&amp; c.visibility !== &quot;hidden&quot; &amp;&amp; +c.opacity &gt; 0 &amp;&amp; !b.classList.contains(&quot;dis&quot;); });
+    var cle = vus.map(function(b){ var r = b.getBoundingClientRect(); return b.textContent + &quot;@&quot; + Math.round((r.left - s.left) / 12); }).join(&quot;|&quot;);
+    if(cle === d.dataset.suivi) return; d.dataset.suivi = cle; if(!vus.length) return;
+    var g = Infinity, dr = -Infinity;
+    vus.forEach(function(b){ var r = b.getBoundingClientRect(); g = Math.min(g, r.left); dr = Math.max(dr, r.right); });
+    var z = d.getBoundingClientRect();
+    if(dr - g &gt; z.width - 16){ var r0 = vus[0].getBoundingClientRect(); g = r0.left; dr = r0.right; }
+    if(g &lt; z.left + 8 || dr &gt; z.right - 8) d.scrollTo({left: d.scrollLeft + (g + dr) / 2 - (z.left + z.right) / 2, behavior: &quot;smooth&quot;});
+  }
+  setInterval(suivre, 300);
+})();
+&lt;/script&gt;
+&lt;!-- DEFILE paillasse (TS6) : fin --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;bandeau&quot;&gt;&lt;p&gt;Sciences CAP · Chimie · La notion de pH&lt;/p&gt;&lt;h1&gt;&lt;span class=&quot;badge&quot;&gt;Simulation 1&lt;/span&gt;L’échelle de pH&lt;/h1&gt;&lt;/header&gt;
+&lt;main id=&quot;sim1&quot;&gt;
+&lt;div class=&quot;labo&quot;&gt;
+ &lt;section class=&quot;produits&quot; aria-label=&quot;Produits&quot;&gt;&lt;h2&gt;Produits&lt;/h2&gt;&lt;div class=&quot;grille&quot;&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;0&quot; style=&quot;--p:#FFE3E3&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;rect x=&quot;18&quot; y=&quot;32&quot; width=&quot;64&quot; height=&quot;44&quot; rx=&quot;6&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;28&quot; y=&quot;24&quot; width=&quot;12&quot; height=&quot;8&quot; fill=&quot;#22303b&quot;/&gt;&lt;rect x=&quot;60&quot; y=&quot;24&quot; width=&quot;12&quot; height=&quot;8&quot; fill=&quot;#22303b&quot;/&gt;&lt;path d=&quot;M30 52 h12 M36 46 v12&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M58 52 h12&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;18&quot; y=&quot;64&quot; width=&quot;64&quot; height=&quot;12&quot; rx=&quot;0&quot; fill=&quot;#C0392B&quot; stroke=&quot;none&quot;/&gt;&lt;rect x=&quot;18&quot; y=&quot;32&quot; width=&quot;64&quot; height=&quot;44&quot; rx=&quot;6&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;acide de batterie&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;11&quot; style=&quot;--p:#E0F5F9&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M40 14 h20 v22 l18 40 c2 6 -2 12 -8 12 h-40 c-6 0 -10 -6 -8 -12 l18 -40 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M28 66 h44 l6 10 c2 6 -2 12 -8 12 h-40 c-6 0 -10 -6 -8 -12 z&quot; fill=&quot;#9fd3f5&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M40 14 h20 v22 l18 40 c2 6 -2 12 -8 12 h-40 c-6 0 -10 -6 -8 -12 l18 -40 z&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;text x=&quot;50&quot; y=&quot;60&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-weight=&quot;bold&quot; font-size=&quot;15&quot; fill=&quot;#22303b&quot;&gt;NH₃&lt;/text&gt;&lt;/svg&gt;&lt;span&gt;ammoniaque&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;9&quot; style=&quot;--p:#FFF8DA&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M20 52 c-4 -20 14 -30 28 -28 c10 -10 32 -6 32 14 c10 8 6 30 -12 30 c-10 10 -34 8 -38 -2 c-8 -2 -12 -8 -10 -14 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;52&quot; r=&quot;13&quot; fill=&quot;#fbbf24&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;blanc d’œuf&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;5&quot; style=&quot;--p:#F1E4D8&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M22 42 h48 v22 c0 12 -10 20 -24 20 c-14 0 -24 -8 -24 -20 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M70 48 c14 0 14 18 0 18&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M26 46 h40 v6 h-40z&quot; fill=&quot;#6b3d1f&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M36 34 c-4 -6 4 -10 0 -16 M50 34 c-4 -6 4 -10 0 -16&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;café&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;14&quot; style=&quot;--p:#EDE6F8&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M14 40 h72 v10 c0 12 -12 20 -24 20 h-24 c-12 0 -24 -8 -24 -20 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M44 70 v12 c0 4 4 6 8 6 h16&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M60 40 v-20 h-12&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;40&quot; width=&quot;72&quot; height=&quot;8&quot; fill=&quot;#5e35b1&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;/svg&gt;&lt;span&gt;déboucheur&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;13&quot; style=&quot;--p:#EEF8D8&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M36 22 h20 v10 c14 4 20 12 20 24 v28 c0 4 -3 6 -6 6 h-40 c-3 0 -6 -2 -6 -6 v-36 c0 -10 6 -14 12 -16 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;38&quot; y=&quot;12&quot; width=&quot;16&quot; height=&quot;10&quot; rx=&quot;2&quot; fill=&quot;#e53935&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;26&quot; y=&quot;58&quot; width=&quot;48&quot; height=&quot;18&quot; fill=&quot;#1e66c8&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M64 36 c8 2 12 8 12 14&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;eau de Javel&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;7&quot; style=&quot;--p:#DDF3FC&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M50 12 c14 22 26 34 26 50 c0 16 -12 26 -26 26 c-14 0 -26 -10 -26 -26 c0 -16 12 -28 26 -50 z&quot; fill=&quot;#5fc3e8&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M36 62 c0 8 6 14 12 14&quot; fill=&quot;none&quot; stroke=&quot;#ffffff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;eau pure&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;12&quot; style=&quot;--p:#E4EEFF&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;rect x=&quot;18&quot; y=&quot;52&quot; width=&quot;52&quot; height=&quot;30&quot; rx=&quot;10&quot; fill=&quot;#f6c453&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;66&quot; cy=&quot;34&quot; r=&quot;12&quot; fill=&quot;#e3f4fb&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;44&quot; cy=&quot;30&quot; r=&quot;8&quot; fill=&quot;#e3f4fb&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;80&quot; cy=&quot;56&quot; r=&quot;7&quot; fill=&quot;#e3f4fb&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;eau savonneuse&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;2&quot; style=&quot;--p:#FFF6BF&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;circle cx=&quot;50&quot; cy=&quot;52&quot; r=&quot;32&quot; fill=&quot;#fde047&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;52&quot; r=&quot;23&quot; fill=&quot;#fff7c2&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L73.0 52.0&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L66.3 68.3&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L50.0 75.0&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L33.7 68.3&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L27.0 52.0&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L33.7 35.7&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L50.0 29.0&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M50 52 L66.3 35.7&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;/svg&gt;&lt;span&gt;jus de citron&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;6&quot; style=&quot;--p:#EAF4FF&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M30 30 l8 -16 h24 l8 16 v58 h-40 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M30 30 h40&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;30&quot; y=&quot;46&quot; width=&quot;40&quot; height=&quot;26&quot; fill=&quot;#3d7fd1&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M50 50 c5 7 8 10 8 14 a8 8 0 0 1 -16 0 c0 -4 3 -7 8 -14 z&quot; fill=&quot;#ffffff&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M30 30 l8 -16 h24 l8 16 v58 h-40 z&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;lait&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;10&quot; style=&quot;--p:#ECE6FF&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g transform=&quot;rotate(-35 50 50)&quot;&gt;&lt;rect x=&quot;18&quot; y=&quot;36&quot; width=&quot;64&quot; height=&quot;28&quot; rx=&quot;14&quot; fill=&quot;#ffffff&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M50 36 v28&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M32 36 h18 v28 h-18 a14 14 0 0 1 0 -28 z&quot; fill=&quot;#4f8fe0&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&lt;span&gt;médicament contre les brûlures d’estomac&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;8&quot; style=&quot;--p:#FFDDE2&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M50 12 c14 22 26 34 26 50 c0 16 -12 26 -26 26 c-14 0 -26 -10 -26 -26 c0 -16 12 -28 26 -50 z&quot; fill=&quot;#c62828&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M36 62 c0 8 6 14 12 14&quot; fill=&quot;none&quot; stroke=&quot;#ffffff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;sang&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;3&quot; style=&quot;--p:#F5E6DA&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M42 10 h16 v12 c0 6 10 10 10 22 v42 c0 4 -3 6 -6 6 h-24 c-3 0 -6 -2 -6 -6 v-42 c0 -12 10 -16 10 -22 z&quot; fill=&quot;#7a2e1d&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;32&quot; y=&quot;50&quot; width=&quot;36&quot; height=&quot;16&quot; fill=&quot;#C0392B&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;3&quot;/&gt;&lt;rect x=&quot;42&quot; y=&quot;8&quot; width=&quot;16&quot; height=&quot;6&quot; fill=&quot;#C0392B&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;soda&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;1&quot; style=&quot;--p:#FFE4EC&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M44 14 v14 c0 8 -22 10 -22 34 c0 18 16 26 30 22 c12 -4 12 -14 22 -14 c8 0 12 -6 12 -12 c0 -10 -10 -12 -16 -8 c-8 6 -14 0 -14 -10 v-26&quot; fill=&quot;#f4a3b4&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M34 64 c4 6 12 8 18 6&quot; fill=&quot;none&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;suc gastrique&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;carte&quot; type=&quot;button&quot; data-i=&quot;4&quot; style=&quot;--p:#FFE1DB&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;circle cx=&quot;50&quot; cy=&quot;56&quot; r=&quot;30&quot; fill=&quot;#e53935&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M50 30 l-12 -8 l8 10 l-14 2 l14 4 l4 8 l4 -8 l14 -4 l-14 -2 l8 -10 z&quot; fill=&quot;#3f9c35&quot; stroke=&quot;#22303b&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;tomate&lt;/span&gt;&lt;/button&gt;
+ &lt;/div&gt;&lt;/section&gt;
+ &lt;section class=&quot;paillasse&quot;&gt;
+  &lt;div class=&quot;message&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;defile-sc&quot;&gt;&lt;svg class=&quot;scene&quot; viewBox=&quot;0 -120 1000 680&quot; role=&quot;img&quot; aria-label=&quot;Paillasse : pH-mètre, bécher sur agitateur magnétique, pissette, bidon de déchets&quot; font-family=&quot;Bricolage Grotesque, Segoe UI, sans-serif&quot;&gt;
+ &lt;defs&gt;
+  &lt;linearGradient id=&quot;verre&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;0&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#D7EEF6&quot; stop-opacity=&quot;.75&quot;/&gt;&lt;stop offset=&quot;.5&quot; stop-color=&quot;#FFFFFF&quot; stop-opacity=&quot;.25&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#C9E6F1&quot; stop-opacity=&quot;.7&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;reflet&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#FFFFFF&quot; stop-opacity=&quot;.35&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#FFFFFF&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;metal&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;0&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#1E4A5E&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#3D7590&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#1E4A5E&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;appareil&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#3A6F8A&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#245068&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;plaque&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#F4FAFC&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#D3E7EF&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;filter id=&quot;ombre&quot; x=&quot;-30%&quot; y=&quot;-30%&quot; width=&quot;160%&quot; height=&quot;160%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;7&quot;/&gt;&lt;/filter&gt;
+  &lt;filter id=&quot;halo&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;5&quot;/&gt;&lt;/filter&gt;
+  &lt;clipPath id=&quot;int&quot;&gt;&lt;path d=&quot;M394 168 V384 Q394 400 410 400 H574 Q590 400 590 384 V168 Z&quot;/&gt;&lt;/clipPath&gt;
+ &lt;/defs&gt;
+ &lt;rect x=&quot;0&quot; y=&quot;-120&quot; width=&quot;1000&quot; height=&quot;680&quot; fill=&quot;#F3FAFC&quot;/&gt;
+ &lt;ellipse cx=&quot;500&quot; cy=&quot;500&quot; rx=&quot;520&quot; ry=&quot;26&quot; fill=&quot;#DCEFF6&quot;/&gt;
+ &lt;g fill=&quot;#1B3A4B&quot; opacity=&quot;.22&quot; filter=&quot;url(#ombre)&quot;&gt;
+  &lt;ellipse cx=&quot;165&quot; cy=&quot;490&quot; rx=&quot;130&quot; ry=&quot;11&quot;/&gt;&lt;ellipse cx=&quot;490&quot; cy=&quot;490&quot; rx=&quot;150&quot; ry=&quot;11&quot;/&gt;&lt;ellipse cx=&quot;701&quot; cy=&quot;490&quot; rx=&quot;56&quot; ry=&quot;10&quot;/&gt;&lt;ellipse cx=&quot;816&quot; cy=&quot;490&quot; rx=&quot;44&quot; ry=&quot;10&quot;/&gt;&lt;ellipse cx=&quot;926&quot; cy=&quot;490&quot; rx=&quot;62&quot; ry=&quot;11&quot;/&gt;
+ &lt;/g&gt;
+ &lt;g class=&quot;mini&quot;&gt;
+  &lt;rect x=&quot;690&quot; y=&quot;-118&quot; width=&quot;296&quot; height=&quot;150&quot; rx=&quot;18&quot; fill=&quot;#F6F1FF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;rect x=&quot;768&quot; y=&quot;-112&quot; width=&quot;140&quot; height=&quot;28&quot; rx=&quot;14&quot; fill=&quot;#7C4BD8&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;text x=&quot;838&quot; y=&quot;-92&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-weight=&quot;800&quot; fill=&quot;#FFFFFF&quot;&gt;Échelle de pH&lt;/text&gt;
+  &lt;defs&gt;&lt;linearGradient id=&quot;gEch&quot; x1=&quot;0&quot; x2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#7A0A16&quot;/&gt;&lt;stop offset=&quot;.497&quot; stop-color=&quot;#F08A80&quot;/&gt;&lt;stop offset=&quot;.503&quot; stop-color=&quot;#8DB4EE&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#102C70&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;
+  &lt;rect x=&quot;712&quot; y=&quot;-48&quot; width=&quot;252&quot; height=&quot;22&quot; rx=&quot;11&quot; fill=&quot;url(#gEch)&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;rect x=&quot;834.0&quot; y=&quot;-53&quot; width=&quot;8&quot; height=&quot;32&quot; rx=&quot;3&quot; fill=&quot;#0B7A4B&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;g font-size=&quot;17&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;
+   &lt;text x=&quot;712.0&quot; y=&quot;-6&quot; fill=&quot;#14202b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;838.0&quot; y=&quot;-6&quot; fill=&quot;#0B7A4B&quot;&gt;7&lt;/text&gt;&lt;text x=&quot;964.0&quot; y=&quot;-6&quot; fill=&quot;#14202b&quot;&gt;14&lt;/text&gt;
+   &lt;text x=&quot;712.0&quot; y=&quot;20&quot; text-anchor=&quot;start&quot; fill=&quot;#C1121F&quot;&gt;acide&lt;/text&gt;&lt;text x=&quot;838.0&quot; y=&quot;20&quot; fill=&quot;#0B7A4B&quot;&gt;neutre&lt;/text&gt;&lt;text x=&quot;964.0&quot; y=&quot;20&quot; text-anchor=&quot;end&quot; fill=&quot;#1F4FB4&quot;&gt;basique&lt;/text&gt;
+  &lt;/g&gt;
+  &lt;g class=&quot;rep&quot; style=&quot;opacity:0&quot;&gt;&lt;g class=&quot;rep-x&quot;&gt;
+   &lt;path d=&quot;M712 -50 l-8 -10 h16 z&quot; fill=&quot;#14202b&quot;/&gt;
+   &lt;rect x=&quot;686&quot; y=&quot;-84&quot; width=&quot;52&quot; height=&quot;25&quot; rx=&quot;8&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+   &lt;text class=&quot;rep-v&quot; x=&quot;712&quot; y=&quot;-65&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-weight=&quot;800&quot; fill=&quot;#14202b&quot;&gt;&lt;/text&gt;
+  &lt;/g&gt;&lt;/g&gt;
+ &lt;/g&gt;
+ &lt;!-- pH-mètre --&gt;
+ &lt;g&gt;
+  &lt;text x=&quot;165&quot; y=&quot;236&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;22&quot; fill=&quot;#14202b&quot;&gt;pH-mètre&lt;/text&gt;
+  &lt;rect x=&quot;40&quot; y=&quot;250&quot; width=&quot;250&quot; height=&quot;236&quot; rx=&quot;30&quot; fill=&quot;url(#appareil)&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3.5&quot;/&gt;
+  &lt;rect x=&quot;52&quot; y=&quot;262&quot; width=&quot;226&quot; height=&quot;10&quot; rx=&quot;5&quot; fill=&quot;#FFFFFF&quot; opacity=&quot;.18&quot;/&gt;
+  &lt;rect x=&quot;64&quot; y=&quot;284&quot; width=&quot;202&quot; height=&quot;104&quot; rx=&quot;14&quot; fill=&quot;#DDF5D0&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;g class=&quot;lcd&quot;&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0a&quot; points=&quot;81.1,300.0 108.9,300.0 105.5,306.8 84.5,306.8&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0d&quot; points=&quot;84.5,355.2 105.5,355.2 108.9,362.0 81.1,362.0&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0g&quot; points=&quot;81.1,331.0 84.5,327.6 105.5,327.6 108.9,331.0 105.5,334.4 84.5,334.4&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0f&quot; points=&quot;76.0,305.1 82.8,308.5 82.8,325.9 76.0,329.3&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0b&quot; points=&quot;114.0,305.1 114.0,329.3 107.2,325.9 107.2,308.5&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0e&quot; points=&quot;76.0,332.7 82.8,336.1 82.8,353.5 76.0,356.9&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;0c&quot; points=&quot;114.0,332.7 114.0,356.9 107.2,353.5 107.2,336.1&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1a&quot; points=&quot;129.1,300.0 156.9,300.0 153.4,306.8 132.5,306.8&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1d&quot; points=&quot;132.5,355.2 153.4,355.2 156.9,362.0 129.1,362.0&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1g&quot; points=&quot;129.1,331.0 132.5,327.6 153.4,327.6 156.9,331.0 153.4,334.4 132.5,334.4&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1f&quot; points=&quot;124.0,305.1 130.8,308.5 130.8,325.9 124.0,329.3&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1b&quot; points=&quot;162.0,305.1 162.0,329.3 155.2,325.9 155.2,308.5&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1e&quot; points=&quot;124.0,332.7 130.8,336.1 130.8,353.5 124.0,356.9&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;1c&quot; points=&quot;162.0,332.7 162.0,356.9 155.2,353.5 155.2,336.1&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2a&quot; points=&quot;187.1,300.0 214.9,300.0 211.4,306.8 190.6,306.8&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2d&quot; points=&quot;190.6,355.2 211.4,355.2 214.9,362.0 187.1,362.0&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2g&quot; points=&quot;187.1,331.0 190.6,327.6 211.4,327.6 214.9,331.0 211.4,334.4 190.6,334.4&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2f&quot; points=&quot;182.0,305.1 188.8,308.5 188.8,325.9 182.0,329.3&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2b&quot; points=&quot;220.0,305.1 220.0,329.3 213.2,325.9 213.2,308.5&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2e&quot; points=&quot;182.0,332.7 188.8,336.1 188.8,353.5 182.0,356.9&quot;/&gt;&lt;polygon class=&quot;sg&quot; data-s=&quot;2c&quot; points=&quot;220.0,332.7 220.0,356.9 213.2,353.5 213.2,336.1&quot;/&gt;&lt;path d=&quot;M168 353 h9 v9 l-6 12 h-5 l4 -12 h-2 z&quot; fill=&quot;#0F3D24&quot;/&gt;&lt;/g&gt;
+  &lt;text x=&quot;256&quot; y=&quot;378&quot; text-anchor=&quot;end&quot; font-weight=&quot;800&quot; font-size=&quot;20&quot; fill=&quot;#0F3D24&quot;&gt;pH&lt;/text&gt;
+  &lt;circle cx=&quot;98&quot; cy=&quot;430&quot; r=&quot;20&quot; fill=&quot;#0B7A4B&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;&lt;circle cx=&quot;98&quot; cy=&quot;430&quot; r=&quot;8&quot; fill=&quot;#6FD39A&quot;/&gt;
+  &lt;rect x=&quot;136&quot; y=&quot;416&quot; width=&quot;122&quot; height=&quot;30&quot; rx=&quot;15&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+ &lt;/g&gt;
+ &lt;!-- agitateur magnétique --&gt;
+ &lt;g&gt;
+  &lt;rect x=&quot;340&quot; y=&quot;414&quot; width=&quot;300&quot; height=&quot;72&quot; rx=&quot;18&quot; fill=&quot;url(#plaque)&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3.5&quot;/&gt;
+  &lt;rect x=&quot;356&quot; y=&quot;404&quot; width=&quot;268&quot; height=&quot;16&quot; rx=&quot;6&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;circle cx=&quot;370&quot; cy=&quot;452&quot; r=&quot;16&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path class=&quot;bouton-ag&quot; d=&quot;M370 452 L370 438&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;circle class=&quot;voy-halo&quot; cx=&quot;602&quot; cy=&quot;452&quot; r=&quot;12&quot; fill=&quot;#5BE08A&quot; filter=&quot;url(#halo)&quot; opacity=&quot;0&quot;/&gt;
+  &lt;circle class=&quot;voy&quot; cx=&quot;602&quot; cy=&quot;452&quot; r=&quot;8&quot; fill=&quot;#1F4D2E&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;text x=&quot;396&quot; y=&quot;459&quot; font-weight=&quot;800&quot; font-size=&quot;17&quot; fill=&quot;#245068&quot;&gt;agitateur magnétique&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;!-- 05/11/2026 : support de la sonde (potence), à côté du bécher : la sonde au repos n’est plus au-dessus du bécher --&gt;
+ &lt;g class=&quot;support&quot;&gt;
+  &lt;rect x=&quot;618&quot; y=&quot;484&quot; width=&quot;46&quot; height=&quot;10&quot; rx=&quot;4&quot; fill=&quot;#5B6B76&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;rect x=&quot;647&quot; y=&quot;-62&quot; width=&quot;8&quot; height=&quot;548&quot; rx=&quot;3&quot; fill=&quot;#B7C3CB&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;rect x=&quot;634&quot; y=&quot;-45&quot; width=&quot;20&quot; height=&quot;11&quot; rx=&quot;3&quot; fill=&quot;#B7C3CB&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;circle cx=&quot;660&quot; cy=&quot;-39.5&quot; r=&quot;5.5&quot; fill=&quot;#5B6B76&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2&quot;/&gt;
+ &lt;/g&gt;
+ &lt;!-- câble --&gt;
+ &lt;path class=&quot;cab cab1&quot; d=&quot;&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;/&gt;
+ &lt;path class=&quot;cab cab2&quot; d=&quot;&quot; fill=&quot;none&quot; stroke=&quot;#3D7590&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+ &lt;!-- bécher (se déplace pour être vidé) --&gt;
+ &lt;g class=&quot;bech&quot;&gt;
+  &lt;rect x=&quot;394&quot; y=&quot;168&quot; width=&quot;196&quot; height=&quot;232&quot; fill=&quot;url(#verre)&quot; clip-path=&quot;url(#int)&quot;/&gt;
+  &lt;g clip-path=&quot;url(#int)&quot;&gt;
+   &lt;path class=&quot;liq&quot; d=&quot;&quot; fill=&quot;#F3FAFC&quot;/&gt;
+   &lt;path class=&quot;surf&quot; d=&quot;&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-opacity=&quot;.35&quot; stroke-width=&quot;2.5&quot;/&gt;
+   &lt;g class=&quot;buls&quot;&gt;&lt;/g&gt;
+   &lt;g class=&quot;barw&quot; transform=&quot;translate(492 390)&quot;&gt;&lt;rect class=&quot;bar&quot; x=&quot;-30&quot; y=&quot;-6&quot; width=&quot;60&quot; height=&quot;12&quot; rx=&quot;6&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;&lt;/g&gt;
+  &lt;/g&gt;
+  &lt;path d=&quot;M394 156 V384 Q394 404 412 404 H572 Q590 404 590 384 V172 Q590 160 606 156&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;4.5&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M404 180 V380&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot;/&gt;
+  &lt;g stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; font-family=&quot;Source Sans 3, sans-serif&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; fill=&quot;#14202b&quot;&gt;
+   &lt;path d=&quot;M394 360 H424&quot;/&gt;&lt;path d=&quot;M394 320 H414&quot;/&gt;&lt;path d=&quot;M394 280 H424&quot;/&gt;&lt;path d=&quot;M394 240 H414&quot;/&gt;&lt;path d=&quot;M394 200 H424&quot;/&gt;
+   &lt;text x=&quot;430&quot; y=&quot;365&quot; stroke=&quot;none&quot;&gt;50&lt;/text&gt;&lt;text x=&quot;430&quot; y=&quot;285&quot; stroke=&quot;none&quot;&gt;150&lt;/text&gt;&lt;text x=&quot;430&quot; y=&quot;205&quot; stroke=&quot;none&quot;&gt;250 mL&lt;/text&gt;
+  &lt;/g&gt;
+  &lt;g class=&quot;etq&quot;&gt;&lt;/g&gt;
+  &lt;path class=&quot;jetv&quot; d=&quot;&quot; fill=&quot;none&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot; opacity=&quot;0&quot;/&gt;
+ &lt;/g&gt;
+ &lt;!-- flacon (remplissage) --&gt;
+ &lt;g class=&quot;flacon&quot; style=&quot;opacity:0&quot;&gt;
+  &lt;g class=&quot;fl-r&quot;&gt;
+   &lt;rect x=&quot;-26&quot; y=&quot;-50&quot; width=&quot;52&quot; height=&quot;86&quot; rx=&quot;10&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+   &lt;rect class=&quot;fl-liq&quot; x=&quot;-23&quot; y=&quot;-20&quot; width=&quot;46&quot; height=&quot;53&quot; rx=&quot;7&quot; fill=&quot;#F8E36A&quot;/&gt;
+   &lt;rect x=&quot;-12&quot; y=&quot;-68&quot; width=&quot;24&quot; height=&quot;20&quot; rx=&quot;3&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+   &lt;rect x=&quot;-20&quot; y=&quot;-6&quot; width=&quot;40&quot; height=&quot;22&quot; rx=&quot;4&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;/g&gt;
+ &lt;/g&gt;
+ &lt;path class=&quot;coule&quot; d=&quot;&quot; fill=&quot;none&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; opacity=&quot;0&quot;/&gt;
+ &lt;!-- sonde --&gt;
+ &lt;g class=&quot;sonde&quot;&gt;
+  &lt;rect class=&quot;sh&quot; x=&quot;545&quot; y=&quot;172&quot; width=&quot;30&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#1F6FB5&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;rect x=&quot;550&quot; y=&quot;176&quot; width=&quot;6&quot; height=&quot;26&quot; rx=&quot;3&quot; fill=&quot;#FFFFFF&quot; opacity=&quot;.35&quot;/&gt;
+  &lt;rect x=&quot;550&quot; y=&quot;208&quot; width=&quot;20&quot; height=&quot;92&quot; rx=&quot;4&quot; fill=&quot;url(#metal)&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;rect x=&quot;553&quot; y=&quot;300&quot; width=&quot;14&quot; height=&quot;42&quot; fill=&quot;#E3F4FA&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;circle cx=&quot;560&quot; cy=&quot;352&quot; r=&quot;12&quot; fill=&quot;#E3F4FA&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;circle cx=&quot;556&quot; cy=&quot;348&quot; r=&quot;3.5&quot; fill=&quot;#FFFFFF&quot;/&gt;
+  &lt;text class=&quot;sl&quot; x=&quot;538&quot; y=&quot;196&quot; text-anchor=&quot;end&quot; font-weight=&quot;800&quot; font-size=&quot;20&quot; fill=&quot;#14202b&quot;&gt;sonde&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;!-- bécher de rinçage --&gt;
+ &lt;g&gt;
+  &lt;path d=&quot;M664 350 V470 Q664 482 676 482 H734 Q746 482 746 470 V350&quot; fill=&quot;url(#verre)&quot;/&gt;
+  &lt;rect class=&quot;rliq&quot; x=&quot;667&quot; y=&quot;456&quot; width=&quot;76&quot; height=&quot;23&quot; rx=&quot;4&quot; fill=&quot;#CDEEF8&quot;/&gt;
+  &lt;path d=&quot;M656 342 Q664 344 664 352 V470 Q664 484 678 484 H732 Q746 484 746 470 V342&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M672 360 V466&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot;/&gt;
+  &lt;text x=&quot;705&quot; y=&quot;514&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;16&quot; fill=&quot;#14202b&quot;&gt;rinçage&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;!-- pissette --&gt;
+ &lt;g class=&quot;pisg&quot;&gt;
+  &lt;g class=&quot;pis&quot;&gt;
+   &lt;path d=&quot;M780 352 Q780 334 796 334 H836 Q852 334 852 352 V472 Q852 484 840 484 H792 Q780 484 780 472 Z&quot; fill=&quot;#F2FAFD&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3.5&quot;/&gt;
+   &lt;rect x=&quot;787&quot; y=&quot;392&quot; width=&quot;58&quot; height=&quot;52&quot; rx=&quot;6&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+   &lt;text x=&quot;816&quot; y=&quot;414&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;12.5&quot; fill=&quot;#1F6FB5&quot;&gt;eau&lt;/text&gt;
+   &lt;text x=&quot;816&quot; y=&quot;431&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;12.5&quot; fill=&quot;#1F6FB5&quot;&gt;distillée&lt;/text&gt;
+   &lt;path d=&quot;M790 350 V382&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.9&quot;/&gt;
+  &lt;/g&gt;
+  &lt;rect x=&quot;798&quot; y=&quot;320&quot; width=&quot;36&quot; height=&quot;18&quot; rx=&quot;4&quot; fill=&quot;#1F6FB5&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M816 320 V290 H776 L766 304&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M816 320 V290 H776 L766 304&quot; fill=&quot;none&quot; stroke=&quot;#F2FAFD&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;g class=&quot;jet&quot;&gt;&lt;/g&gt;
+ &lt;/g&gt;
+ &lt;!-- bidon de déchets --&gt;
+ &lt;g&gt;
+  &lt;path d=&quot;M870 372 Q870 356 886 356 H966 Q982 356 982 372 V474 Q982 486 970 486 H882 Q870 486 870 474 Z&quot; fill=&quot;#FFE8A3&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3.5&quot;/&gt;
+  &lt;rect class=&quot;bouchon&quot; x=&quot;902&quot; y=&quot;338&quot; width=&quot;30&quot; height=&quot;20&quot; rx=&quot;4&quot; fill=&quot;#C1121F&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M950 356 V342 Q950 334 958 334 H968 Q976 334 976 342 V356&quot; fill=&quot;none&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;4&quot;/&gt;
+  &lt;rect x=&quot;882&quot; y=&quot;394&quot; width=&quot;88&quot; height=&quot;54&quot; rx=&quot;6&quot; fill=&quot;#FFFFFF&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;text x=&quot;926&quot; y=&quot;418&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;15&quot; fill=&quot;#C1121F&quot;&gt;Déchets&lt;/text&gt;
+  &lt;text x=&quot;926&quot; y=&quot;437&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;12&quot; fill=&quot;#14202b&quot;&gt;acides / bases&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;!-- résultat --&gt;
+ &lt;g class=&quot;resb&quot; style=&quot;opacity:0;transition:opacity .35s&quot;&gt;
+  &lt;rect class=&quot;resf&quot; x=&quot;690&quot; y=&quot;40&quot; width=&quot;296&quot; height=&quot;78&quot; rx=&quot;18&quot; fill=&quot;#C1121F&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;rect x=&quot;702&quot; y=&quot;47&quot; width=&quot;272&quot; height=&quot;10&quot; rx=&quot;5&quot; fill=&quot;#FFFFFF&quot; opacity=&quot;.22&quot;/&gt;
+  &lt;text class=&quot;res1&quot; x=&quot;838&quot; y=&quot;78&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;30&quot; fill=&quot;#FFFFFF&quot;&gt;&lt;/text&gt;
+  &lt;text class=&quot;res2&quot; x=&quot;838&quot; y=&quot;105&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;19&quot; fill=&quot;#FFFFFF&quot;&gt;&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;!-- boutons de la scène --&gt;
+ &lt;g class=&quot;bt pw&quot; role=&quot;button&quot; tabindex=&quot;0&quot;&gt;
+  &lt;rect class=&quot;bf&quot; x=&quot;448&quot; y=&quot;-118&quot; width=&quot;224&quot; height=&quot;46&quot; rx=&quot;23&quot; fill=&quot;#1F6FB5&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path class=&quot;bi&quot; d=&quot;M476 -105 V-86 M467 -95 L476 -84 L485 -95&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;text class=&quot;bx&quot; x=&quot;496&quot; y=&quot;-88&quot; font-weight=&quot;800&quot; font-size=&quot;19&quot; fill=&quot;#fff&quot;&gt;Plonger la sonde&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;g class=&quot;bt ri&quot; role=&quot;button&quot; tabindex=&quot;0&quot; style=&quot;display:none&quot;&gt;
+  &lt;rect x=&quot;770&quot; y=&quot;226&quot; width=&quot;96&quot; height=&quot;44&quot; rx=&quot;22&quot; fill=&quot;#2FB6D8&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;text x=&quot;818&quot; y=&quot;255&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;18&quot; fill=&quot;#14202b&quot;&gt;Rincer&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;g class=&quot;bt rb&quot; role=&quot;button&quot; tabindex=&quot;0&quot; style=&quot;display:none&quot;&gt;
+  &lt;rect x=&quot;369&quot; y=&quot;92&quot; width=&quot;164&quot; height=&quot;44&quot; rx=&quot;22&quot; fill=&quot;#2FB6D8&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;text x=&quot;451&quot; y=&quot;121&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;17&quot; fill=&quot;#14202b&quot;&gt;Rincer le bécher&lt;/text&gt;
+ &lt;/g&gt;
+ &lt;g class=&quot;bt vi&quot; role=&quot;button&quot; tabindex=&quot;0&quot; style=&quot;display:none&quot;&gt;
+  &lt;rect x=&quot;380&quot; y=&quot;92&quot; width=&quot;142&quot; height=&quot;44&quot; rx=&quot;22&quot; fill=&quot;#C1121F&quot; stroke=&quot;#14202b&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;text x=&quot;451&quot; y=&quot;121&quot; text-anchor=&quot;middle&quot; font-weight=&quot;800&quot; font-size=&quot;17&quot; fill=&quot;#fff&quot;&gt;Vider le bécher&lt;/text&gt;
+ &lt;/g&gt;
+&lt;/svg&gt;&lt;/div&gt;
+ &lt;/section&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;span&gt;Sciences 1CAP EPC&lt;/span&gt;&lt;b&gt;Mme Talbaut&lt;/b&gt;&lt;span&gt;Simulation 1 : l’échelle de pH&lt;/span&gt;&lt;/footer&gt;
+&lt;script&gt;
+(function(){
+ var P=[[&quot;acide de batterie&quot;,0.5,&quot;#EAF4FA&quot;,0],[&quot;suc gastrique&quot;,1.5,&quot;#EEF2C6&quot;,0],[&quot;jus de citron&quot;,2.4,&quot;#F8E36A&quot;,0],[&quot;soda&quot;,2.5,&quot;#6B3A1E&quot;,1],[&quot;tomate&quot;,4.3,&quot;#D9442C&quot;,0],[&quot;café&quot;,5.0,&quot;#4A2A17&quot;,0],[&quot;lait&quot;,6.5,&quot;#FFFDF4&quot;,0],[&quot;eau pure&quot;,7.0,&quot;#D6EFFA&quot;,0],[&quot;sang&quot;,7.4,&quot;#9E1220&quot;,0],[&quot;blanc d’œuf&quot;,9.0,&quot;#FBF4D2&quot;,0],[&quot;médicament contre les brûlures d’estomac&quot;,10.0,&quot;#F4F1FF&quot;,0],[&quot;ammoniaque&quot;,11.5,&quot;#E4F5FB&quot;,0],[&quot;eau savonneuse&quot;,10.0,&quot;#E2EEFF&quot;,2],[&quot;eau de Javel&quot;,11.5,&quot;#F1F6CF&quot;,0],[&quot;déboucheur&quot;,14.0,&quot;#E7E0F6&quot;,0]];
+ var EX0=712, EW=252;
+ var root=document.getElementById(&#x27;sim1&#x27;), svg=root.querySelector(&#x27;svg.scene&#x27;), NS=&#x27;http://www.w3.org/2000/svg&#x27;;
+ function q(c){return svg.querySelector(c);}
+ var lcd=q(&#x27;.lcd&#x27;), liq=q(&#x27;.liq&#x27;), surf=q(&#x27;.surf&#x27;), buls=q(&#x27;.buls&#x27;), etq=q(&#x27;.etq&#x27;), bar=q(&#x27;.bar&#x27;), bech=q(&#x27;.bech&#x27;);
+ var sonde=q(&#x27;.sonde&#x27;), cab1=q(&#x27;.cab1&#x27;), cab2=q(&#x27;.cab2&#x27;), rep=q(&#x27;.rep&#x27;), repx=q(&#x27;.rep-x&#x27;), repv=q(&#x27;.rep-v&#x27;);
+ var pw=q(&#x27;.pw&#x27;), ri=q(&#x27;.ri&#x27;), vi=q(&#x27;.vi&#x27;), rb=q(&#x27;.rb&#x27;), jet=q(&#x27;.jet&#x27;), rliq=q(&#x27;.rliq&#x27;), pis=q(&#x27;.pis&#x27;), pisg=q(&#x27;.pisg&#x27;);
+ var flacon=q(&#x27;.flacon&#x27;), flr=q(&#x27;.fl-r&#x27;), flliq=q(&#x27;.fl-liq&#x27;), coule=q(&#x27;.coule&#x27;), jetv=q(&#x27;.jetv&#x27;), bouchon=q(&#x27;.bouchon&#x27;);
+ var msg=root.querySelector(&#x27;.message&#x27;), cartes=root.querySelectorAll(&#x27;.carte&#x27;);
+ var UP=-230, DOWN=0, PLEIN=238, VIDE=402;
+ var REPOS=64;   // 05/11/2026 : sonde au repos sur son support, à côté du bécher
+ var cur=-1, dx=REPOS, dy=UP, val=null, anim=null, mv=null, nrinc=0, niv=VIDE, agite=false;
+ var etape=&#x27;choix&#x27;, resultat=&#x27;&#x27;, classe=&#x27;&#x27;;
+
+ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+ function fmt(v){return v.toFixed(1).replace(&#x27;.&#x27;,&#x27;,&#x27;);}
+ function ajuste(t,fs,max){t.setAttribute(&#x27;font-size&#x27;,fs);while(t.getBBox().width&gt;max&amp;&amp;fs&gt;12){fs-=.5;t.setAttribute(&#x27;font-size&#x27;,fs);}}
+ function lisse(k){return k&lt;.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
+ function tween(ms,f,fin){var t0=null;function pas(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/ms);f(k);if(k&lt;1)requestAnimationFrame(pas);else if(fin)fin();}requestAnimationFrame(pas);}
+
+ // ---- afficheur 7 segments
+ var DIG={&#x27;0&#x27;:&#x27;abcdef&#x27;,&#x27;1&#x27;:&#x27;bc&#x27;,&#x27;2&#x27;:&#x27;abged&#x27;,&#x27;3&#x27;:&#x27;abgcd&#x27;,&#x27;4&#x27;:&#x27;fgbc&#x27;,&#x27;5&#x27;:&#x27;afgcd&#x27;,&#x27;6&#x27;:&#x27;afgedc&#x27;,&#x27;7&#x27;:&#x27;abc&#x27;,&#x27;8&#x27;:&#x27;abcdefg&#x27;,&#x27;9&#x27;:&#x27;abcdfg&#x27;,&#x27;-&#x27;:&#x27;g&#x27;,&#x27; &#x27;:&#x27;&#x27;};
+ var segs=lcd.querySelectorAll(&#x27;.sg&#x27;);
+ function affiche(t){
+  var c;
+  if(t===&#x27;--,-&#x27;)c=[&#x27;-&#x27;,&#x27;-&#x27;,&#x27;-&#x27;];
+  else{var p=t.split(&#x27;,&#x27;),e=p[0];c=[e.length&gt;1?e[0]:&#x27; &#x27;,e[e.length-1],p[1]];}
+  segs.forEach(function(s){var sl=+s.dataset.s[0],sg=s.dataset.s[1];s.classList.toggle(&#x27;on&#x27;,DIG[c[sl]].indexOf(sg)&gt;=0);});
+  lcd.dataset.val=t;
+ }
+
+ // ---- sonde et câble
+ function cable(){
+  var tx=560+dx, ty=172+dy, d=&#x27;M250 252 C250 90 &#x27;+(tx-60)+&#x27; &#x27;+Math.max(Math.min(ty-150,60),-100)+&#x27; &#x27;+tx+&#x27; &#x27;+ty;
+  cab1.setAttribute(&#x27;d&#x27;,d);cab2.setAttribute(&#x27;d&#x27;,d);
+ }
+ function place(){sonde.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+dx+&#x27; &#x27;+dy+&#x27;)&#x27;);q(&#x27;.sl&#x27;).style.opacity=(dy&gt;UP+30||Math.abs(dx-REPOS)&gt;1)?0:1;cable();}
+ function dedans(){return cur&gt;=0&amp;&amp;dy&gt;-130&amp;&amp;dx===0;}
+
+ // ---- liquide
+ function surface(L){
+  if(!agite||L&gt;VIDE-20)return &#x27;M394 &#x27;+L+&#x27; H590&#x27;;
+  return &#x27;M394 &#x27;+L+&#x27; Q440 &#x27;+(L-2)+&#x27; 470 &#x27;+(L+8)+&#x27; Q492 &#x27;+(L+20)+&#x27; 514 &#x27;+(L+8)+&#x27; Q546 &#x27;+(L-2)+&#x27; 590 &#x27;+L;
+ }
+ function niveau(L){niv=L;var s=surface(L);liq.setAttribute(&#x27;d&#x27;,s+&#x27; V404 H394 Z&#x27;);surf.setAttribute(&#x27;d&#x27;,s);surf.style.opacity=(L&lt;VIDE-1)?1:0;liq.dataset.niveau=Math.round(L);}
+ function agitateur(on){
+  agite=on;q(&#x27;.voy&#x27;).classList.toggle(&#x27;on&#x27;,on);q(&#x27;.voy-halo&#x27;).setAttribute(&#x27;opacity&#x27;,on?.9:0);
+  q(&#x27;.bouton-ag&#x27;).style.transform=on?&#x27;rotate(70deg)&#x27;:&#x27;&#x27;;bar.classList.toggle(&#x27;tourne&#x27;,on);niveau(niv);
+ }
+ function etiquette(nom){
+  etq.innerHTML=&#x27;&#x27;;if(!nom)return;
+  var mots=nom.split(&#x27; &#x27;),lg=[],l=&#x27;&#x27;;
+  mots.forEach(function(m){if((l+&#x27; &#x27;+m).trim().length&gt;13&amp;&amp;l){lg.push(l);l=m;}else l=(l+&#x27; &#x27;+m).trim();});lg.push(l);
+  var fs=lg.length&gt;2?16:19, lh=fs+3, h=16+lg.length*lh, y0=318-h/2;
+  el(&#x27;rect&#x27;,{x:410,y:y0,width:132,height:h,rx:10,fill:&#x27;#FFFFFF&#x27;,stroke:&#x27;#14202b&#x27;,&#x27;stroke-width&#x27;:2.5},etq);
+  lg.forEach(function(s,i){var t=el(&#x27;text&#x27;,{x:476,y:y0+8+lh*(i+1)-4,&#x27;text-anchor&#x27;:&#x27;middle&#x27;,&#x27;font-size&#x27;:fs,&#x27;font-weight&#x27;:800,fill:&#x27;#14202b&#x27;},etq);t.textContent=s;});
+ }
+ function effets(type){
+  buls.innerHTML=&#x27;&#x27;;if(!type)return;
+  if(type===2){for(var j=0;j&lt;11;j++)el(&#x27;circle&#x27;,{cx:400+j*18,cy:PLEIN+2+(j%2)*5,r:9+(j%3)*2,fill:&#x27;#FFFFFF&#x27;,stroke:&#x27;#14202b&#x27;,&#x27;stroke-width&#x27;:1.5},buls);return;}
+  for(var i=0;i&lt;9;i++){var c=el(&#x27;circle&#x27;,{cx:410+i*20,cy:392,r:3+(i%3),fill:&#x27;none&#x27;,stroke:&#x27;#FFFFFF&#x27;,&#x27;stroke-width&#x27;:2,&#x27;class&#x27;:&#x27;bul&#x27;},buls);c.style.animationDelay=(i*0.27)+&#x27;s&#x27;;}
+ }
+
+ // ---- messages et boutons
+ var COUL={choix:&#x27;#FFC928&#x27;,remplir:&#x27;#FFC928&#x27;,plonger:&#x27;#1F6FB5&#x27;,mesure:&#x27;#7C4BD8&#x27;,sortir:&#x27;#0B7A4B&#x27;,rincer:&#x27;#0097B2&#x27;,rincage:&#x27;#0097B2&#x27;,vider:&#x27;#E8661B&#x27;,vidage:&#x27;#E8661B&#x27;,rincerb:&#x27;#0097B2&#x27;,rincageb:&#x27;#0097B2&#x27;};
+ var TXT={choix:&#x27;Choisir un produit.&#x27;,remplir:&#x27;Le bécher se remplit…&#x27;,plonger:&#x27;Plonger la sonde dans le bécher.&#x27;,mesure:&#x27;Mesure en cours…&#x27;,sortir:&#x27;Sortir la sonde.&#x27;,
+          rincer:&#x27;Rincer la sonde à l’eau distillée.&#x27;,rincage:&#x27;Rinçage en cours…&#x27;,vider:&#x27;Vider le bécher.&#x27;,vidage:&#x27;Le bécher se vide…&#x27;,
+          rincerb:&#x27;Rincer le bécher à l’eau distillée.&#x27;,rincageb:&#x27;Rinçage du bécher en cours…&#x27;};
+ function bouton(g,actif,visible){g.style.display=visible?&#x27;&#x27;:&#x27;none&#x27;;g.classList.toggle(&#x27;dis&#x27;,!actif);g.setAttribute(&#x27;aria-disabled&#x27;,actif?&#x27;false&#x27;:&#x27;true&#x27;);}
+ function maj(){
+  var bas=(etape===&#x27;mesure&#x27;||etape===&#x27;sortir&#x27;);
+  pw.querySelector(&#x27;.bx&#x27;).textContent=bas?&#x27;Sortir la sonde&#x27;:&#x27;Plonger la sonde&#x27;;
+  pw.querySelector(&#x27;.bf&#x27;).setAttribute(&#x27;fill&#x27;,bas?&#x27;#0B7A4B&#x27;:&#x27;#1F6FB5&#x27;);
+  pw.querySelector(&#x27;.bi&#x27;).setAttribute(&#x27;transform&#x27;,bas?&#x27;rotate(180 476 -94.5)&#x27;:&#x27;&#x27;);
+  bouton(pw,etape===&#x27;plonger&#x27;||etape===&#x27;mesure&#x27;||etape===&#x27;sortir&#x27;,true);
+  bouton(ri,etape===&#x27;rincer&#x27;,etape===&#x27;rincer&#x27;);
+  bouton(vi,etape===&#x27;vider&#x27;,etape===&#x27;vider&#x27;);
+  bouton(rb,etape===&#x27;rincerb&#x27;,etape===&#x27;rincerb&#x27;);
+  cartes.forEach(function(b){b.disabled=(etape!==&#x27;choix&#x27;);});
+  msg.innerHTML=&#x27;&#x27;;
+  var b=document.createElement(&#x27;span&#x27;);b.className=&#x27;m-cons&#x27;;b.textContent=TXT[etape];msg.appendChild(b);
+  msg.style.setProperty(&#x27;--c&#x27;,COUL[etape]);msg.dataset.etape=etape;
+ }
+ function va(e){etape=e;maj();}
+
+ // ---- choisir un produit : le flacon verse
+ function remplir(){
+  var p=P[cur];
+  flliq.setAttribute(&#x27;fill&#x27;,p[2]);coule.setAttribute(&#x27;stroke&#x27;,p[2]);liq.setAttribute(&#x27;fill&#x27;,p[2]);
+  flacon.style.opacity=1;
+  var X0=330,Y0=-90,X1=430,Y1=60;
+  function pose(x,y,a){flacon.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+x+&#x27; &#x27;+y+&#x27;)&#x27;);flr.setAttribute(&#x27;transform&#x27;,&#x27;rotate(&#x27;+a+&#x27;)&#x27;);}
+  function bec(x,y,a){var r=a*Math.PI/180;return [x+68*Math.sin(r),y-68*Math.cos(r)];}
+  pose(X0,Y0,0);
+  tween(450,function(k){var e=lisse(k);pose(X0+(X1-X0)*e,Y0+(Y1-Y0)*e,0);},function(){
+   tween(350,function(k){pose(X1,Y1,115*lisse(k));},function(){
+    agitateur(true);
+    tween(1000,function(k){
+     niveau(VIDE-(VIDE-PLEIN)*k);
+     var b=bec(X1,Y1,115);coule.setAttribute(&#x27;d&#x27;,&#x27;M&#x27;+b[0].toFixed(1)+&#x27; &#x27;+b[1].toFixed(1)+&#x27; Q&#x27;+(b[0]+12).toFixed(1)+&#x27; &#x27;+(b[1]+30).toFixed(1)+&#x27; &#x27;+(b[0]+14).toFixed(1)+&#x27; &#x27;+niv.toFixed(1));
+     coule.setAttribute(&#x27;opacity&#x27;,1);flliq.setAttribute(&#x27;height&#x27;,Math.max(4,53*(1-k)));
+    },function(){
+     coule.setAttribute(&#x27;opacity&#x27;,0);effets(p[3]);
+     tween(350,function(k){pose(X1,Y1,115*(1-lisse(k)));},function(){
+      tween(400,function(k){var e=lisse(k);pose(X1+(X0-X1)*e,Y1+(Y0-Y1)*e,0);flacon.style.opacity=1-k;},function(){flliq.setAttribute(&#x27;height&#x27;,53);va(&#x27;plonger&#x27;);});
+     });
+    });
+   });
+  });
+ }
+ cartes.forEach(function(b){b.addEventListener(&#x27;click&#x27;,function(){
+  if(b.disabled||etape!==&#x27;choix&#x27;)return;
+  cur=+b.dataset.i;cartes.forEach(function(x){x.classList.toggle(&#x27;choisie&#x27;,x===b);});
+  etiquette(P[cur][0]);va(&#x27;remplir&#x27;);remplir();
+ });});
+
+ // ---- mesure
+ function mesure(){
+  if(anim)cancelAnimationFrame(anim);
+  var p=P[cur][1], dep=(val===null?7:val), t0=null;
+  va(&#x27;mesure&#x27;);
+  function pas(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);
+   val=dep+(p-dep)*e;affiche(fmt(val));
+   if(k&lt;1){anim=requestAnimationFrame(pas);return;}
+   anim=null;val=p;affiche(fmt(p));
+   repv.textContent=fmt(p);rep.style.opacity=1;repx.style.transform=&#x27;translateX(&#x27;+(EW*p/14)+&#x27;px)&#x27;;
+   classe=p&lt;7?&#x27;acide&#x27;:(p===7?&#x27;neutre&#x27;:&#x27;basique&#x27;);
+   resultat=&#x27;pH = &#x27;+fmt(p)+&#x27; : la solution est &#x27;+classe+&#x27;.&#x27;;
+   var mot=(p!==7&amp;&amp;Math.abs(p-7)&lt;1?&#x27;légèrement &#x27;:&#x27;&#x27;)+classe;
+   resultat=&#x27;pH = &#x27;+fmt(p)+&#x27; : la solution est &#x27;+mot+&#x27;.&#x27;;
+   q(&#x27;.res1&#x27;).textContent=&#x27;pH = &#x27;+fmt(p);q(&#x27;.res2&#x27;).textContent=&#x27;La solution est &#x27;+mot+&#x27;.&#x27;;ajuste(q(&#x27;.res1&#x27;),30,268);ajuste(q(&#x27;.res2&#x27;),19,268);
+   q(&#x27;.resf&#x27;).setAttribute(&#x27;fill&#x27;,{acide:&#x27;#C1121F&#x27;,neutre:&#x27;#0B7A4B&#x27;,basique:&#x27;#1F4FB4&#x27;}[classe]);q(&#x27;.resb&#x27;).style.opacity=1;
+   va(&#x27;sortir&#x27;);}
+  anim=requestAnimationFrame(pas);
+ }
+ function bouge(to,fin){
+  if(mv)cancelAnimationFrame(mv);
+  var d0=dy,t0=null;
+  function pas(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/550),e=lisse(k);
+   dy=d0+(to-d0)*e;place();if(k&lt;1)mv=requestAnimationFrame(pas);else{mv=null;fin();}}
+  mv=requestAnimationFrame(pas);
+ }
+ function versx(x,ms,fin){var x0=dx;mv=1;tween(ms,function(k){dx=x0+(x-x0)*lisse(k);place();},function(){dx=x;place();mv=null;if(fin)fin();});}
+ function plonger(){va(&#x27;mesure&#x27;);if(Math.abs(dx)&gt;0.5)versx(0,650,function(){bouge(DOWN,mesure);});else bouge(DOWN,mesure);}
+ function sortir(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  val=null;affiche(&#x27;--,-&#x27;);
+  if(!resultat){va(&#x27;plonger&#x27;);bouge(UP,function(){versx(REPOS,600);});return;}
+  va(&#x27;rincer&#x27;);bouge(UP,function(){maj();});
+ }
+ pw.addEventListener(&#x27;click&#x27;,function(){
+  if(pw.classList.contains(&#x27;dis&#x27;)||mv)return;
+  if(etape===&#x27;plonger&#x27;)plonger();else if(etape===&#x27;mesure&#x27;||etape===&#x27;sortir&#x27;)sortir();
+ });
+
+ // ---- rinçage
+ ri.addEventListener(&#x27;click&#x27;,function(){
+  if(ri.classList.contains(&#x27;dis&#x27;)||etape!==&#x27;rincer&#x27;)return;
+  va(&#x27;rincage&#x27;);
+  var RX=141, RY=-40;
+  tween(700,function(k){var e=lisse(k);dx=RX*e;dy=UP+(RY-UP)*e;place();},function(){
+   pis.style.transform=&#x27;scaleX(.9)&#x27;;pis.style.transformOrigin=&#x27;816px 410px&#x27;;
+   for(var i=0;i&lt;5;i++){var c=el(&#x27;circle&#x27;,{cx:764,cy:306,r:3.5,fill:&#x27;#2FB6D8&#x27;},jet);c.style.animationDelay=(i*0.09)+&#x27;s&#x27;;}
+   for(var j=0;j&lt;3;j++){var g=el(&#x27;circle&#x27;,{cx:701,cy:366,r:4,fill:&#x27;#2FB6D8&#x27;,&#x27;class&#x27;:&#x27;gt&#x27;},jet);g.style.animationDelay=(j*0.23)+&#x27;s&#x27;;}
+   tween(1800,function(k){dy=RY-40*Math.pow(Math.sin(2*Math.PI*k),2);place();
+    jet.querySelectorAll(&#x27;.gt&#x27;).forEach(function(g){g.setAttribute(&#x27;cy&#x27;,364+dy-RY);});},function(){
+    pis.style.transform=&#x27;&#x27;;jet.innerHTML=&#x27;&#x27;;nrinc=Math.min(nrinc+1,4);
+    rliq.setAttribute(&#x27;y&#x27;,456-nrinc*5);rliq.setAttribute(&#x27;height&#x27;,23+nrinc*5);
+    tween(700,function(k){var e=lisse(k);dx=RX+(REPOS-RX)*e;dy=RY+(UP-RY)*e;place();},function(){dx=REPOS;dy=UP;place();va(&#x27;vider&#x27;);});
+   });
+  });
+ });
+
+ // ---- vidage : le bécher se penche au-dessus du bidon
+ var PIV=[606,156], CIBLE=[905,330], ANG=115;
+ var COINS=[[394,168],[590,168],[590,400],[394,400]];
+ function monde(p,a,t){var r=a*Math.PI/180,x=p[0]-PIV[0],y=p[1]-PIV[1];return [PIV[0]+t[0]+x*Math.cos(r)-y*Math.sin(r),PIV[1]+t[1]+x*Math.sin(r)+y*Math.cos(r)];}
+ function local(p,a,t){var r=-a*Math.PI/180,x=p[0]-PIV[0]-t[0],y=p[1]-PIV[1]-t[1];return [PIV[0]+x*Math.cos(r)-y*Math.sin(r),PIV[1]+x*Math.sin(r)+y*Math.cos(r)];}
+ function coupe(poly,W){ // partie du polygone sous la ligne y = W (y vers le bas)
+  var out=[];for(var i=0;i&lt;poly.length;i++){var a=poly[i],b=poly[(i+1)%poly.length],ia=a[1]&gt;=W,ib=b[1]&gt;=W;
+   if(ia)out.push(a);if(ia!==ib){var k=(W-a[1])/(b[1]-a[1]);out.push([a[0]+k*(b[0]-a[0]),W]);}}return out;}
+ function aire(p){var s=0;for(var i=0;i&lt;p.length;i++){var a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+ function eau(poly,A){var lo=-2000,hi=2000;for(var n=0;n&lt;50;n++){var m=(lo+hi)/2;if(aire(coupe(poly,m))&gt;A)lo=m;else hi=m;}return coupe(poly,(lo+hi)/2);}
+ // bascule le bécher au-dessus du bidon et verse tout son contenu, puis le remet en place
+ function bascule(couleur,fin){
+  var ordre=bech.nextSibling;svg.insertBefore(bech,pw);
+  var vol=196*Math.max(0,400-niv);
+  function filet(s){coule.setAttribute(&#x27;stroke&#x27;,couleur);coule.setAttribute(&#x27;d&#x27;,&#x27;M&#x27;+s[0].toFixed(1)+&#x27; &#x27;+s[1].toFixed(1)+&#x27; Q&#x27;+(s[0]+6).toFixed(1)+&#x27; &#x27;+(s[1]+20).toFixed(1)+&#x27; &#x27;+(CIBLE[0]+12)+&#x27; 352&#x27;);coule.setAttribute(&#x27;opacity&#x27;,1);}
+  function dessine(a,t){
+   var poly=COINS.map(function(c){return monde(c,a,t);});
+   var cap=aire(coupe(poly,monde(PIV,a,t)[1]+1));
+   var verse=vol&gt;cap;if(verse)vol=cap;
+   var w=vol&gt;1?eau(poly,vol):[];
+   if(w.length&gt;2){liq.setAttribute(&#x27;d&#x27;,&#x27;M&#x27;+w.map(function(p){var l=local(p,a,t);return l[0].toFixed(1)+&#x27; &#x27;+l[1].toFixed(1);}).join(&#x27; L&#x27;)+&#x27; Z&#x27;);}
+   else liq.setAttribute(&#x27;d&#x27;,&#x27;&#x27;);
+   surf.style.opacity=0;
+   if(verse&amp;&amp;vol&gt;1)filet(monde(PIV,a,t));else coule.setAttribute(&#x27;opacity&#x27;,0);
+  }
+  tween(900,function(k){var e=lisse(k),t=[(CIBLE[0]-PIV[0])*e,(CIBLE[1]-PIV[1])*e];bech.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+t[0]+&#x27; &#x27;+t[1]+&#x27;) rotate(&#x27;+(ANG*e)+&#x27; &#x27;+PIV[0]+&#x27; &#x27;+PIV[1]+&#x27;)&#x27;);dessine(ANG*e,t);},function(){
+   var t=[CIBLE[0]-PIV[0],CIBLE[1]-PIV[1]],v0=vol;
+   tween(1100,function(k){vol=v0*(1-k);dessine(ANG,t);if(vol&gt;1)filet(monde(PIV,ANG,t));},function(){
+    coule.setAttribute(&#x27;opacity&#x27;,0);
+    tween(900,function(k){var e=1-lisse(k),tt=[t[0]*e,t[1]*e];bech.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+tt[0]+&#x27; &#x27;+tt[1]+&#x27;) rotate(&#x27;+(ANG*e)+&#x27; &#x27;+PIV[0]+&#x27; &#x27;+PIV[1]+&#x27;)&#x27;);},function(){
+     bech.removeAttribute(&#x27;transform&#x27;);svg.insertBefore(bech,ordre);niveau(VIDE);fin();
+    });
+   });
+  });
+ }
+ vi.addEventListener(&#x27;click&#x27;,function(){
+  if(vi.classList.contains(&#x27;dis&#x27;)||etape!==&#x27;vider&#x27;)return;
+  va(&#x27;vidage&#x27;);agitateur(false);buls.innerHTML=&#x27;&#x27;;rep.style.opacity=0;q(&#x27;.resb&#x27;).style.opacity=0;
+  var xv=dx;tween(500,function(k){dx=xv+(-250-xv)*lisse(k);place();});
+  bouchon.style.transition=&#x27;transform .4s&#x27;;bouchon.style.transform=&#x27;translate(-40px,-18px) rotate(-30deg)&#x27;;
+  bascule(P[cur][2],function(){etq.innerHTML=&#x27;&#x27;;liq.setAttribute(&#x27;fill&#x27;,&#x27;#F3FAFC&#x27;);va(&#x27;rincerb&#x27;);});
+ });
+
+ // ---- rincer le bécher à l&#x27;eau distillée (l&#x27;eau de rinçage part dans le bidon)
+ var EAU=&#x27;#BFE6F4&#x27;, BEC=[766,304], RB=[480,120], RINCEAU=VIDE-30;
+ function pissette(x,y,a){pisg.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+(x-BEC[0]).toFixed(1)+&#x27; &#x27;+(y-BEC[1]).toFixed(1)+&#x27;) rotate(&#x27;+a.toFixed(1)+&#x27; &#x27;+BEC[0]+&#x27; &#x27;+BEC[1]+&#x27;)&#x27;);}
+ rb.addEventListener(&#x27;click&#x27;,function(){
+  if(rb.classList.contains(&#x27;dis&#x27;)||etape!==&#x27;rincerb&#x27;)return;va(&#x27;rincageb&#x27;);
+  tween(700,function(k){var e=lisse(k);pissette(BEC[0]+(RB[0]-BEC[0])*e,BEC[1]+(RB[1]-BEC[1])*e,-35*e);},function(){
+   pis.style.transform=&#x27;scaleX(.9)&#x27;;pis.style.transformOrigin=&#x27;816px 410px&#x27;;
+   liq.setAttribute(&#x27;fill&#x27;,EAU);
+   var gt=[];for(var i=0;i&lt;5;i++)gt.push(el(&#x27;circle&#x27;,{cx:RB[0],cy:RB[1],r:4,fill:&#x27;#2FB6D8&#x27;,&#x27;class&#x27;:&#x27;gtb&#x27;},svg));
+   tween(1500,function(k){
+    niveau(VIDE-(VIDE-RINCEAU)*k);
+    var h=niv-RB[1];gt.forEach(function(c,i){c.setAttribute(&#x27;cy&#x27;,(RB[1]+((k*1500/600+i/5)%1)*h).toFixed(1));});
+   },function(){
+    gt.forEach(function(c){c.remove();});pis.style.transform=&#x27;&#x27;;
+    tween(700,function(k){var e=1-lisse(k);pissette(BEC[0]+(RB[0]-BEC[0])*e,BEC[1]+(RB[1]-BEC[1])*e,-35*e);},function(){
+     pisg.removeAttribute(&#x27;transform&#x27;);
+     bascule(EAU,function(){
+      bouchon.style.transform=&#x27;&#x27;;liq.setAttribute(&#x27;fill&#x27;,&#x27;#F3FAFC&#x27;);
+      tween(450,function(k){dx=-250+(REPOS+250)*lisse(k);place();},function(){dx=REPOS;place();});
+      cur=-1;resultat=&#x27;&#x27;;classe=&#x27;&#x27;;cartes.forEach(function(x){x.classList.remove(&#x27;choisie&#x27;);});setTimeout(function(){va(&#x27;choix&#x27;);},460);
+     });
+    });
+   });
+  });
+ });
+
+ // ---- 05/11/2026 : un clic sur la sonde fait comme le bouton « Plonger / Sortir la sonde » (plus de glisser)
+ sonde.addEventListener(&#x27;click&#x27;,function(){pw.dispatchEvent(new MouseEvent(&#x27;click&#x27;));});
+ [pw,ri,vi,rb].forEach(function(b){b.addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Enter&#x27;||e.key===&#x27; &#x27;){e.preventDefault();b.dispatchEvent(new MouseEvent(&#x27;click&#x27;));}});});
+ affiche(&#x27;--,-&#x27;);niveau(VIDE);place();maj();
+})();
+/* 03/11/2026, 22 h 18 : ouverte depuis le cours avec ?groupe=A, B ou C (TP découverte), seuls les 5 produits du groupe ; sans groupe, les 15 */
+(function(){var G={A:[&quot;acide de batterie&quot;,&quot;tomate&quot;,&quot;eau pure&quot;,&quot;blanc d’œuf&quot;,&quot;déboucheur&quot;],
+ B:[&quot;suc gastrique&quot;,&quot;café&quot;,&quot;lait&quot;,&quot;médicament contre les brûlures d’estomac&quot;,&quot;eau de Javel&quot;],
+ C:[&quot;jus de citron&quot;,&quot;soda&quot;,&quot;sang&quot;,&quot;eau savonneuse&quot;,&quot;ammoniaque&quot;]};
+ var g=((new URLSearchParams(location.search).get(&quot;groupe&quot;)||(window.frameElement&amp;&amp;window.frameElement.getAttribute(&quot;data-groupe&quot;)))||&quot;&quot;).toUpperCase();if(!G[g])return;
+ document.querySelectorAll(&quot;#sim1 .carte&quot;).forEach(function(c){var n=c.querySelector(&quot;span&quot;).textContent.trim();if(G[g].indexOf(n)&lt;0)c.classList.add(&quot;hors&quot;);});
+ var t=document.querySelector(&quot;#sim1 .produits h2&quot;);if(t)t.textContent=&quot;Produits du groupe &quot;+g;})();
+
+&lt;/script&gt;
+&lt;!-- ADAPTATION tp-simulation : debut --&gt;
+&lt;style&gt;
+/* les etapes en onglets */
+.ongl{display:grid;gap:8px;margin:16px 16px 0}
+.ongl .et{display:flex;align-items:center;gap:8px;border:2.5px solid #B8C7D1;border-radius:14px;padding:8px 10px;background:#F6F9FB;
+  color:#5b6b75;font-size:17px;line-height:1.2;font-family:&quot;Source Sans 3&quot;,&quot;Segoe UI&quot;,sans-serif}
+.ongl .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D5DEE4;color:#14202b;
+  font-family:&quot;Bricolage Grotesque&quot;,sans-serif;font-weight:800;font-size:17px}
+.ongl .tx b{color:inherit}
+.ongl .plus{display:block;font-size:16px;font-weight:500;margin-top:2px}
+.ongl .plus b{font-weight:800}
+.ongl .plus:empty{display:none}
+@media (max-width:700px){html:not(.integre) .ongl{grid-template-columns:1fr!important}}
+.ongl .et.on{border-color:#14202b;background:#1F5FA8;color:#fff;box-shadow:3px 3px 0 #14202b}
+.ongl .et.on .n{background:#fff;color:#1F5FA8}
+.ongl .et.fait{border-color:#7fbf9b;background:#EAF6EC;color:#1c6a34}
+.ongl .et.fait .n{background:#1c6a34;color:#fff}
+.finale{margin:12px 16px 0;background:#EAF6EC;border:3px solid #1c6a34;border-radius:16px;padding:12px 18px;text-align:center;
+  font-size:21px;font-weight:600;color:#14202b}
+.finale b{font-weight:800;color:#1c6a34}
+.finale[hidden]{display:none}
+.message{display:none!important}
+/* boutons d&#x27;action : bleu canard du badge, texte blanc */
+svg.scene .bt rect{fill:#0F9BAA!important}
+svg.scene .bt text{fill:#fff!important}
+/* un bouton n&#x27;apparait que quand on peut cliquer */
+svg.scene .bt.dis{display:none!important}
+/* noms des produits lisibles */
+.carte span{font-size:17px!important}
+.message .m-res{display:none!important}
+.resb .res2{display:none!important}
+.resb .resf{fill:#2E5266!important}
+/* dans la fiche */
+html.integre body{background:transparent}
+html.integre header.bandeau,html.integre footer{display:none}
+html.integre main{max-width:none;padding:14px 16px 10px;background:#fff;border:2.5px solid #14202b;border-radius:20px}
+html.integre .labo{grid-template-columns:1fr;gap:10px}
+html.integre .produits,html.integre .paillasse{border:0;border-radius:0;padding:0}
+html.integre main{padding:10px 12px 8px}
+html.integre .grille{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+html.integre .produits h2{font-size:19px;margin-bottom:8px;padding:2px 18px}
+/* tout tient sur la page (07/12/2026) : cartes basses, onglets sur une ligne, paillasse a la hauteur qui reste */
+html.integre .carte{gap:2px;padding:5px 4px 6px;min-height:0}
+html.integre .carte svg{width:34px;height:34px;flex:none}
+html.integre .carte span{font-size:16px!important;line-height:1.12;text-align:center}
+html.integre .ongl{margin:8px 0 0;gap:6px}
+html.integre .ongl .et{padding:6px 8px;font-size:16px;gap:6px}
+html.integre .ongl .n{width:26px;height:26px;font-size:16px}
+html.integre .finale{margin:8px 0 0;padding:8px 14px;font-size:19px}
+html.integre svg.scene{margin:0 auto}
+html.integre .produits h2{font-size:18px;margin:0 auto 6px;padding:1px 16px;box-shadow:0 3px 0 #9BE3EE}
+html.integre .grille{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+html.integre .carte svg{width:28px;height:28px}
+/* onglets sur une ligne : l&#x27;etape en cours en entier, les autres par leur numero */
+html.integre .ongl{display:flex!important}
+html.integre .ongl .et{flex:0 0 auto}
+html.integre .ongl .et.on{flex:1 1 auto}
+html.integre .ongl .et:not(.on) .tx{display:none}
+/* regles du skill sciences-cap (07/12/2026, soir) : consignes en 18 px (TS16), bordures bleues #21579b (SG7) */
+html.integre .ongl .et{font-size:18px}
+html.integre .ongl .n{width:28px;height:28px;font-size:18px}
+html.integre .ongl .plus{font-size:17px}
+html.integre main,html.integre .carte,html.integre .produits h2{border-color:#21579b}
+html.integre .ongl .et.on{border-color:#21579b;box-shadow:3px 3px 0 #21579b}
+html.integre .ongl .et:not(.on):not(.fait){border-color:#21579b}
+svg.scene.vide .gradn{opacity:0;transition:opacity .2s}
+/* les onglets et le message de fin ne touchent pas le trait du haut de la paillasse (elle 07/12 « attention ca se touche ») */
+html.integre .ongl,html.integre .finale{margin-bottom:10px}
+/* M7 : une formule dessinee dans la petite icone d&#x27;une carte (« NH3 », 4 px) ne se lit pas : elle est retiree, le nom est ecrit dessous */
+.carte svg text{display:none}
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  var ONG = [[&quot;&lt;b&gt;Cliquer&lt;/b&gt; sur un produit&quot;, {&quot;choix&quot;: &quot;&quot;, &quot;remplir&quot;: &quot;Le bécher se remplit…&quot;}], [&quot;&lt;b&gt;Plonger&lt;/b&gt; la sonde&quot;, {&quot;plonger&quot;: &quot;&quot;, &quot;mesure&quot;: &quot;Mesure en cours…&quot;}], [&quot;&lt;b&gt;Lire&lt;/b&gt; le pH, &lt;b&gt;compléter&lt;/b&gt; le tableau, puis &lt;b&gt;sortir&lt;/b&gt; la sonde&quot;, {&quot;sortir&quot;: &quot;&quot;}], [&quot;&lt;b&gt;Rincer&lt;/b&gt; la sonde à l’eau distillée&quot;, {&quot;rincer&quot;: &quot;&quot;, &quot;rincage&quot;: &quot;Rinçage en cours…&quot;}], [&quot;&lt;b&gt;Vider&lt;/b&gt; et &lt;b&gt;rincer&lt;/b&gt; le bécher&quot;, {&quot;vider&quot;: &quot;&lt;b&gt;Vider&lt;/b&gt; le bécher&quot;, &quot;vidage&quot;: &quot;Le bécher se vide…&quot;, &quot;rincerb&quot;: &quot;&lt;b&gt;Rincer&lt;/b&gt; le bécher à l’eau distillée&quot;, &quot;rincageb&quot;: &quot;Rinçage du bécher en cours…&quot;}]], FIN = &quot;Les produits du groupe sont testés. &lt;b&gt;Noter&lt;/b&gt; les pH dans le tableau.&quot;;
+  if(window.frameElement) document.documentElement.classList.add(&quot;integre&quot;);
+  var msg = document.querySelector(&quot;.message&quot;); if(!msg) return;
+  var z = document.createElement(&quot;div&quot;); z.className = &quot;ongl&quot;; z.setAttribute(&quot;role&quot;, &quot;status&quot;);
+  z.style.gridTemplateColumns = &quot;repeat(&quot; + ONG.length + &quot;,minmax(0,1fr))&quot;;
+  ONG.forEach(function(o, i){ var d = document.createElement(&quot;div&quot;); d.className = &quot;et&quot;; d.dataset.e = i + 1;
+    d.innerHTML = &#x27;&lt;span class=&quot;n&quot;&gt;&#x27; + (i + 1) + &#x27;&lt;/span&gt;&lt;span class=&quot;tx&quot;&gt;&#x27; + o[0] + &#x27;&lt;small class=&quot;plus&quot;&gt;&lt;/small&gt;&lt;/span&gt;&#x27;; z.appendChild(d); });
+  var f = document.createElement(&quot;div&quot;); f.className = &quot;finale&quot;; f.hidden = true; f.innerHTML = FIN;
+  msg.parentNode.insertBefore(z, msg); msg.parentNode.insertBefore(f, msg);
+  var vus = {}, avant = &quot;&quot;, courant = null;
+  function cartesDuGroupe(){ return [].slice.call(document.querySelectorAll(&quot;.carte&quot;)).filter(function(c){ return !c.classList.contains(&quot;hors&quot;); }); }
+  function maj(){
+    var e = msg.dataset.etape || &quot;choix&quot;, n = 0, plus = &quot;&quot;;
+    ONG.forEach(function(o, i){ if(e in o[1]){ n = i + 1; plus = o[1][e]; } });
+    var ch = document.querySelector(&quot;.carte.choisie&quot;);
+    if(e !== &quot;choix&quot; &amp;&amp; ch) courant = ch.dataset.i;
+    if(avant &amp;&amp; avant !== &quot;choix&quot; &amp;&amp; e === &quot;choix&quot; &amp;&amp; courant !== null){ vus[courant] = 1; courant = null; }   // un produit vient d&#x27;etre fini
+    avant = e;
+    var tous = cartesDuGroupe(), finis = Object.keys(vus).length;
+    var fini = e === &quot;choix&quot; &amp;&amp; tous.length &amp;&amp; finis &gt;= tous.length;   // tout le groupe est fait : toutes les etapes en vert
+    [].forEach.call(z.children, function(d){ var k = +d.dataset.e; d.classList.toggle(&quot;on&quot;, !fini &amp;&amp; k === n); d.classList.toggle(&quot;fait&quot;, fini || k &lt; n);
+      d.querySelector(&quot;.plus&quot;).innerHTML = !fini &amp;&amp; k === n ? plus : &quot;&quot;; });
+    f.hidden = !fini;
+  }
+  new MutationObserver(maj).observe(msg, {attributes: true, attributeFilter: [&quot;data-etape&quot;]});
+  maj();
+  /* dans la fiche : la paillasse prend la hauteur qui reste dans la fenetre, pour que tout tienne sur la page */
+  if(window.frameElement){
+    var h2 = document.querySelector(&quot;.produits h2&quot;); if(h2) h2.textContent = &quot;Produits à tester&quot;;
+    var ajuste = function(){ var sc = document.querySelector(&quot;svg.scene&quot;), m = document.querySelector(&quot;main&quot;); if(!sc || !m) return;
+      var gr = document.querySelector(&quot;.grille&quot;), nc = cartesDuGroupe().length;   // les produits du groupe sur une seule ligne
+      if(gr &amp;&amp; nc &amp;&amp; nc &lt;= 6){ var co = Math.max(1, Math.min(nc, Math.floor(gr.clientWidth / 125))), rg = Math.ceil(nc / co); co = Math.ceil(nc / rg);
+        gr.style.gridTemplateColumns = &quot;repeat(&quot; + co + &quot;,minmax(0,1fr))&quot;; }   // une ligne si la place suffit, sinon des lignes egales
+      var hb = 0; try{ [].forEach.call(window.parent.document.querySelectorAll(&quot;#essaibandeau&quot;), function(b){ hb += b.offsetHeight; }); }catch(e){}
+      var hp = 0; try{ hp = window.parent.innerHeight; }catch(e){} if(!hp) return;
+      var autre = m.getBoundingClientRect().height - sc.getBoundingClientRect().height;
+      var vb = sc.viewBox &amp;&amp; sc.viewBox.baseVal, plancher = vb &amp;&amp; vb.width ? vb.height * (16.4 / (window.SCENE_MIN || 22)) : 220;   // taille minimale imposee
+      var mh = Math.max(plancher, hp - hb - autre - 125) + &quot;px&quot;; if(sc.style.maxHeight !== mh) sc.style.maxHeight = mh; };
+    addEventListener(&quot;load&quot;, ajuste); addEventListener(&quot;resize&quot;, ajuste); setTimeout(ajuste, 300);
+    try{ window.parent.addEventListener(&quot;resize&quot;, ajuste); }catch(e){}
+    new MutationObserver(function(){ setTimeout(ajuste, 0); }).observe(msg, {attributes: true, attributeFilter: [&quot;data-etape&quot;]});
+  }
+})();
+/* ecritures du dessin : TAILLE MINIMALE imposee (07/12/2026) - toutes au moins 22 unites ; la paillasse ne
+   descend jamais sous l&#x27;echelle ou 22 unites = 16 px affiches ; les cadres (pastilles, boutons, etiquettes) s&#x27;agrandissent */
+(function(){
+  var sc = document.querySelector(&quot;svg.scene&quot;); if(!sc) return;
+  var MIN = 22, NS = &quot;http://www.w3.org/2000/svg&quot;;
+  window.SCENE_MIN = MIN;
+  // TS16 (skill sciences-cap) : noms sous le materiel 27 unites, etiquettes des bechers 30
+  var NOM = 27, ETQ = 30, NOMS = {&quot;pH-mètre&quot;:1, &quot;sonde&quot;:1, &quot;agitateur magnétique&quot;:1, &quot;rinçage&quot;:1, &quot;Déchets&quot;:1, &quot;eau&quot;:1, &quot;distillée&quot;:1,
+    &quot;tube à essai&quot;:1, &quot;coupelle&quot;:1, &quot;poubelle&quot;:1, &quot;papier pH&quot;:1, &quot;agitateur&quot;:1, &quot;en verre&quot;:1};
+  function txt(p, x, y, s){ var t = document.createElementNS(NS, &quot;text&quot;); t.setAttribute(&quot;x&quot;, x); t.setAttribute(&quot;y&quot;, y);
+    t.setAttribute(&quot;text-anchor&quot;, &quot;middle&quot;); t.setAttribute(&quot;font-weight&quot;, &quot;800&quot;); t.setAttribute(&quot;font-size&quot;, NOM);
+    t.setAttribute(&quot;fill&quot;, &quot;#14202b&quot;); t.textContent = s; p.appendChild(t); return t; }
+  // une seule fois : ce qui se deplace ou se cache
+  [].forEach.call(sc.querySelectorAll(&quot;text&quot;), function(t){
+    var k = t.textContent.trim(), a = t.getAttribute(&quot;font-size&quot;);
+    if(k === &quot;pH&quot; &amp;&amp; a === &quot;14&quot;){ t.style.display = &quot;none&quot;; return; }                 // « pH » repete dans chaque case de l&#x27;etalon
+    if(k === &quot;eau&quot; || k === &quot;distillée&quot; || k === &quot;acides / bases&quot;){ t.style.display = &quot;none&quot;; return; }
+    if(k === &quot;Déchets&quot;){ t.setAttribute(&quot;y&quot;, +t.getAttribute(&quot;y&quot;) + 9); }
+    if(k === &quot;neutre&quot; &amp;&amp; t.getAttribute(&quot;x&quot;) === &quot;838.0&quot;){ t.setAttribute(&quot;x&quot;, 828); }   // place pour « basique » agrandi
+    if(k === &quot;Échelle de pH&quot;){ var pr = t.previousElementSibling; t.setAttribute(&quot;y&quot;, +t.getAttribute(&quot;y&quot;) - 7);   // au-dessus du repere du pH
+      if(pr &amp;&amp; pr.tagName.toLowerCase() === &quot;rect&quot;) pr.setAttribute(&quot;y&quot;, +pr.getAttribute(&quot;y&quot;) - 7); }
+    if(k === &quot;Couleur du papier pH&quot;){ t.setAttribute(&quot;x&quot;, 642); }                        // loin de « agitateur en verre »
+    if(k === &quot;agitateur magnétique&quot;){ t.setAttribute(&quot;x&quot;, 470); t.setAttribute(&quot;y&quot;, 516); t.setAttribute(&quot;text-anchor&quot;, &quot;middle&quot;); t.setAttribute(&quot;fill&quot;, &quot;#14202b&quot;); }
+    if(k === &quot;en verre&quot; &amp;&amp; t.classList.contains(&quot;tl&quot;)){ t.setAttribute(&quot;y&quot;, +t.getAttribute(&quot;y&quot;) + 11); }
+    // noms agrandis a 27 unites (TS16) : espaces pour ne pas se toucher ni toucher le materiel
+    if(k === &quot;sonde&quot; &amp;&amp; t.classList.contains(&quot;sl&quot;)){ t.setAttribute(&quot;x&quot;, 530); t.setAttribute(&quot;y&quot;, 252); }   // sous le cable, a gauche du corps de la sonde
+    if(k === &quot;tube à essai&quot;){ t.setAttribute(&quot;x&quot;, 440); }
+    if(k === &quot;coupelle&quot;){ t.setAttribute(&quot;x&quot;, 588); }
+    if(k === &quot;poubelle&quot;){ t.setAttribute(&quot;x&quot;, 714); }
+    // graduations du becher (TP 1) : les nombres sortent a gauche du verre, l&#x27;etiquette du produit (30 unites) ne les cache plus
+    if((k === &quot;50&quot; || k === &quot;150&quot; || k === &quot;250 mL&quot;) &amp;&amp; t.getAttribute(&quot;x&quot;) === &quot;430&quot;){ t.setAttribute(&quot;x&quot;, 384); t.setAttribute(&quot;text-anchor&quot;, &quot;end&quot;); t.classList.add(&quot;gradn&quot;); }
+    // echelle de pH : 0 / 7 / 14 et acide / neutre / basique descendent, le « 7 » ne touche plus le repere vert
+    if(t.closest(&quot;.mini&quot;) &amp;&amp; !t.closest(&quot;.rep&quot;)){ if(k === &quot;0&quot; || k === &quot;7&quot; || k === &quot;14&quot;) t.setAttribute(&quot;y&quot;, 4);
+      if(k === &quot;acide&quot; || k === &quot;neutre&quot; || k === &quot;basique&quot;) t.setAttribute(&quot;y&quot;, 34); }   // interligne pour la taille agrandie
+  });
+  var mr = sc.querySelector(&quot;.mini &gt; rect&quot;); if(mr &amp;&amp; mr.getAttribute(&quot;height&quot;) === &quot;150&quot;) mr.setAttribute(&quot;height&quot;, 166);
+  // de l&#x27;air en haut de la paillasse : le bouton du haut et le badge « Echelle de pH » ne touchent plus le trait du cadre (elle 07/12 « attention ca se touche »)
+  if(sc.getAttribute(&quot;viewBox&quot;) === &quot;0 -120 1000 680&quot;){ sc.setAttribute(&quot;viewBox&quot;, &quot;0 -138 1000 698&quot;);
+    var fd = sc.querySelector(&#x27;rect[y=&quot;-120&quot;][height=&quot;680&quot;]&#x27;); if(fd){ fd.setAttribute(&quot;y&quot;, -138); fd.setAttribute(&quot;height&quot;, 698); } }
+  var pis = sc.querySelector(&quot;.pisg&quot;);                                                   // le nom de la pissette sous la pissette
+  if(pis){ txt(pis.parentNode, 816, 518, &quot;eau&quot;); txt(pis.parentNode, 816, 546, &quot;distillée&quot;); }
+  function echelle(e){ var m = e.getScreenCTM(), s = sc.getScreenCTM(); return (m &amp;&amp; s) ? Math.hypot(m.a, m.b) / Math.hypot(s.a, s.b) : 1; }
+  function etiquette(g){                                                                // l&#x27;etiquette du produit, refaite en grand
+    var ts = [].slice.call(g.querySelectorAll(&quot;text&quot;)), r = g.querySelector(&quot;rect&quot;); if(!ts.length || !r || r.dataset.fait === ts.map(function(x){ return x.textContent; }).join(&quot;|&quot;) + (document.fonts ? document.fonts.status : &quot;&quot;)) return;
+    // 30 unites (TS16) ; un nom trop long pour la place prevue dans le becher (entre la paroi et la sonde) descend juste
+    // ce qu&#x27;il faut, jamais sous 22 unites
+    // becher (TP 1) : le TEXTE tient entre la paroi (x 405) et la sonde plongee (x 545) ; la sonde peut passer devant le bord du cadre
+    var becher = !g.querySelector(&quot;path&quot;), PAD = becher ? 12 : 22, T = ETQ, w0 = 0;
+    ts.forEach(function(x){ x.removeAttribute(&quot;textLength&quot;); x.removeAttribute(&quot;lengthAdjust&quot;); x.style.fontSize = ETQ + &quot;px&quot;; w0 = Math.max(w0, x.getComputedTextLength()); });
+    // trop long meme a 22 unites (« suc gastrique ») : coupe en deux lignes a l&#x27;espace le plus central (l&#x27;etiquette est refaite a chaque produit)
+    if(becher &amp;&amp; ts.length === 1 &amp;&amp; ETQ * 122 / w0 &lt; MIN &amp;&amp; ts[0].textContent.trim().indexOf(&quot; &quot;) &gt; 0){
+      var s = ts[0].textContent.trim(), m = s.length / 2, k = -1;
+      for(var j = 0; j &lt; s.length; j++) if(s[j] === &quot; &quot; &amp;&amp; (k &lt; 0 || Math.abs(j - m) &lt; Math.abs(k - m))) k = j;
+      var t2 = ts[0].cloneNode(false); ts[0].textContent = s.slice(0, k); t2.textContent = s.slice(k + 1); ts[0].parentNode.appendChild(t2); ts.push(t2);
+      w0 = 0; ts.forEach(function(x){ w0 = Math.max(w0, x.getComputedTextLength()); });
+    }
+    if(becher &amp;&amp; w0 &gt; 122) T = Math.max(MIN, Math.floor(ETQ * 122 / w0 * 10) / 10);
+    var lh = T + 3, h = 14 + ts.length * lh, cy = +r.getAttribute(&quot;y&quot;) + +r.getAttribute(&quot;height&quot;) / 2, y0 = cy - h / 2, w = 0;
+    ts.forEach(function(x, i){ x.style.fontSize = T + &quot;px&quot;; x.setAttribute(&quot;y&quot;, y0 + 7 + lh * (i + 1) - 5); w = Math.max(w, x.getComputedTextLength()); });
+    w += PAD; var rx = +r.getAttribute(&quot;x&quot;), rw = +r.getAttribute(&quot;width&quot;), cx;
+    if(g.querySelector(&quot;path&quot;)){ var dr = rx + rw; r.setAttribute(&quot;x&quot;, dr - Math.max(w, rw)); cx = dr - Math.max(w, rw) / 2; }   // relie au tube : bord droit fixe
+    else { if(!r.dataset.rx) r.dataset.rx = rx;   // becher : etiquette collee a la paroi gauche (les nombres sont hors du verre), loin de la sonde
+      var gauche = 399; cx = gauche + w / 2; r.setAttribute(&quot;x&quot;, gauche);
+    }
+    r.setAttribute(&quot;width&quot;, becher ? w : Math.max(w, rw)); r.setAttribute(&quot;y&quot;, y0); r.setAttribute(&quot;height&quot;, h);
+    ts.forEach(function(x){ x.setAttribute(&quot;x&quot;, cx); });
+    r.dataset.fait = ts.map(function(x){ return x.textContent; }).join(&quot;|&quot;) + (document.fonts ? document.fonts.status : &quot;&quot;);
+  }
+  function agrandir(){
+    [].forEach.call(sc.querySelectorAll(&quot;.etq&quot;), etiquette);
+    [].forEach.call(sc.querySelectorAll(&quot;text&quot;), function(t){
+      if(t.style.display === &quot;none&quot;) return;
+      var k = echelle(t), u = parseFloat(getComputedStyle(t).fontSize) * k;           // taille en unites de la paillasse
+      var cible = NOMS[t.textContent.trim()] &amp;&amp; !t.closest(&quot;.etq&quot;) ? NOM : MIN;
+      if(u &gt; 0 &amp;&amp; u &lt; cible - 0.05) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * cible / u).toFixed(2) + &quot;px&quot;;
+    });
+    // les cadres arrondis grandissent pour contenir leurs ecritures (a partir de leur taille d&#x27;origine)
+    [].forEach.call(sc.querySelectorAll(&quot;rect[rx]&quot;), function(r){
+      if(r.closest(&quot;.etq&quot;)) return;
+      var o = r.dataset.o; if(!o){ o = r.dataset.o = [r.getAttribute(&quot;x&quot;), r.getAttribute(&quot;y&quot;), r.getAttribute(&quot;width&quot;), r.getAttribute(&quot;height&quot;)].join(&quot;,&quot;); }
+      o = o.split(&quot;,&quot;).map(Number); if(o.some(isNaN)) return;
+      var els = [], n = r.nextElementSibling;                                            // ecritures (et fleche) qui suivent le cadre
+      while(n &amp;&amp; n.tagName.toLowerCase() !== &quot;rect&quot;){ els.push(n); n = n.nextElementSibling; }
+      if(!els.some(function(e){ return e.tagName.toLowerCase() === &quot;text&quot;; })) return;
+      var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9, vu = 0;
+      els.forEach(function(t){ var b; try{ b = t.getBBox(); }catch(e){ return; } if(!b.width) return;
+        var cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+        if(cx &lt; o[0] || cx &gt; o[0] + o[2] || cy &lt; o[1] - 6 || cy &gt; o[1] + o[3] + 6) return;   // pas dans ce cadre
+        if(t.tagName.toLowerCase() === &quot;text&quot;) vu = 1;
+        x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); });
+      if(!vu) return;
+      var px = 10, py = 3, nx = Math.min(o[0], x1 - px), nr = Math.max(o[0] + o[2], x2 + px), ny = Math.min(o[1], y1 - py), nb = Math.max(o[1] + o[3], y2 + py);
+      r.setAttribute(&quot;x&quot;, nx); r.setAttribute(&quot;width&quot;, nr - nx); r.setAttribute(&quot;y&quot;, ny); r.setAttribute(&quot;height&quot;, nb - ny);
+    });
+  }
+  // un bouton agrandi ne passe jamais sous l&#x27;encadre « Echelle de pH » : on le decale a gauche
+  function ecarter(){
+    var mini = sc.querySelector(&quot;.mini &gt; rect&quot;); if(!mini) return; var M = mini.getBoundingClientRect(), k = Math.hypot(sc.getScreenCTM().a, sc.getScreenCTM().b);
+    [].forEach.call(sc.querySelectorAll(&quot;.bt&quot;), function(b){
+      var d = b.querySelector(&quot;:scope &gt; g.decal&quot;); if(!d){ d = document.createElementNS(NS, &quot;g&quot;); d.setAttribute(&quot;class&quot;, &quot;decal&quot;); while(b.firstChild) d.appendChild(b.firstChild); b.appendChild(d); }
+      d.removeAttribute(&quot;transform&quot;); var B = d.getBoundingClientRect(); if(!B.width) return;
+      if(B.right &gt; M.left - 6 &amp;&amp; B.left &lt; M.right &amp;&amp; B.bottom &gt; M.top &amp;&amp; B.top &lt; M.bottom) d.setAttribute(&quot;transform&quot;, &quot;translate(&quot; + (-(B.right - M.left + 12) / k).toFixed(1) + &quot;,0)&quot;);
+    });
+  }
+  var ag0 = agrandir; agrandir = function(){ ag0(); ecarter(); };
+  agrandir(); window.agrandirEcritures = agrandir;
+  if(document.fonts &amp;&amp; document.fonts.ready) document.fonts.ready.then(agrandir);
+  var msg = document.querySelector(&quot;.message&quot;);
+  if(msg) new MutationObserver(function(){ setTimeout(agrandir, 0); setTimeout(agrandir, 700);
+    sc.classList.toggle(&quot;vide&quot;, msg.dataset.etape === &quot;vidage&quot;);   // becher retourne : ses nombres (hors du verre) ne passent pas sur l&#x27;echelle de pH
+  }).observe(msg, {attributes: true, attributeFilter: [&quot;data-etape&quot;]});
+})();
+&lt;/script&gt;
+&lt;!-- ADAPTATION tp-simulation : fin --&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+<script>/* la simulation prend la hauteur de son contenu ; le groupe choisi lui est transmis */(function(){var z=document.getElementById("simph1"),f=z.querySelector("iframe");function h(){try{var d=f.contentDocument,b=d&&d.body;if(b){var x=0,w=d.defaultView,cs=w.getComputedStyle(b);[].forEach.call(b.children,function(c){var q=c.getBoundingClientRect();if(q.height)x=Math.max(x,q.bottom);});x=Math.ceil(x+w.scrollY+parseFloat(cs.marginBottom)+parseFloat(cs.paddingBottom));if(x>50&&Math.abs(f.offsetHeight-x)>2)f.style.height=x+"px";}}catch(e){}}f.addEventListener("load",function(){h();try{new ResizeObserver(h).observe(f.contentDocument.body);}catch(e){}setTimeout(h,500);setTimeout(h,1500);});addEventListener("resize",h);document.querySelectorAll(".tpdong button").forEach(function(b){b.addEventListener("click",function(){f.setAttribute("data-groupe",b.getAttribute("data-grp"));z.classList.remove("attend");f.srcdoc=f.getAttribute("srcdoc");});});})();</script>
 </div>
 <div class="qr"><p class="cons"><span class="cp">2. Réaliser.</span> <b>Compléter</b> le tableau ci-dessous.<span class="tpts">5 points</span></p>
 <p class="tpdattente" id="tpdattente">En attente du choix de votre groupe</p>
 <div class="g3"><div class="grp" data-grp="A"><p class="tt-doc"><b>Groupe A</b> : mes résultats</p><div class="tbw"><table class="tb "><tr><th>Produit</th><th>pH mesuré</th><th>Caractère de la solution</th></tr><tr><td class="h">acide de batterie</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">tomate</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">eau pure</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">blanc d’œuf</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">déboucheur</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr></table></div></div><div class="grp" data-grp="B"><p class="tt-doc"><b>Groupe B</b> : mes résultats</p><div class="tbw"><table class="tb "><tr><th>Produit</th><th>pH mesuré</th><th>Caractère de la solution</th></tr><tr><td class="h">suc gastrique</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">café</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">lait</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">médicament contre les brûlures d’estomac</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">eau de Javel</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr></table></div></div><div class="grp" data-grp="C"><p class="tt-doc"><b>Groupe C</b> : mes résultats</p><div class="tbw"><table class="tb "><tr><th>Produit</th><th>pH mesuré</th><th>Caractère de la solution</th></tr><tr><td class="h">jus de citron</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">soda</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">sang</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">eau savonneuse</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr><tr><td class="h">ammoniaque</td><td class="c"><input class="tpd" type="text" inputmode="decimal" aria-label="pH mesuré"></td><td class="c"><select class="tpd saisie" aria-label="Caractère de la solution"><option value=""></option><option>acide</option><option>neutre</option><option>basique</option></select></td></tr></table></div></div></div>
 </div>
-<div class="qr"><p class="cons"><span class="cp">3. Analyser / Raisonner.</span> <b>Conclure</b> : à l’aide de vos résultats, indiquer le caractère de la solution selon la valeur de son pH.<span class="tpts">3 points</span></p>
+<div class="qr"><p class="cons"><span class="cp">3. Analyser / Raisonner.</span> <b>Conclure</b> : à l’aide de vos résultats, <b>indiquer</b> le caractère de la solution selon la valeur de son pH.<span class="tpts">3 points</span></p>
 <textarea class="tpdc" aria-label="Conclusion"></textarea>
 </div>
 <div id="tpeenv"><p class="tpeenvt">Quand les trois questions sont faites, pour envoyer la copie du groupe :</p><ol class="tpeetapes"><li><b>Cliquer</b> sur « Enregistrer notre copie ».</li><li>Dans la page du Nuage qui s’ouvre, <b>cliquer</b> sur « Téléverser » et <b>choisir</b> la copie du groupe.</li></ol><button type="button" id="tpeenvbt">Enregistrer notre copie</button><div id="tpeenvm"></div></div>
@@ -914,7 +1722,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){
    réponses gardées sur le poste, copie du groupe à déposer dans le Nuage. */
 (function(){
 "use strict";
-var ELEVES_H = {"02b4027ffda69c31f24d5dd1":{"s":"LW+23gXUSzLEYaJQdZclew==","i":"pxATSG580eVHRCLp","d":"yVz+Iqisv0MyPZsC46zamKsVIpN8Idt4hnLRC67yZFwP2u4GWo0qvpgzUpBA9VgUILdJ7UhCDTUa","n":20000},"06114c0199f1e62257441c2c":{"s":"L5tsx4u9pIghuCd8ye4P/A==","i":"gMz/GdUXO5IQZ3dH","d":"NJtBy+NQ+dtsmXenGJdHv6hZdBloQNFP7H6dAljJxavEGX4YuxaPVo3vFXhi0K5OdfU=","n":20000},"0bd0e021fc89955686184c74":{"s":"Cb4bhLKnQ8QXiCAybwoCmQ==","i":"FwJhGfloOvjghnfv","d":"YPlJAE+w1SIkIfetLCrCaJYFSwQhzN8gisHv3W+f/DvgCEQQzDvHYDQIniaUWfRV","n":20000},"0c28e5a9e45e8ecdd532b976":{"s":"Li2PR72v6JX0XrudB5RgTA==","i":"+iqMBkvGy9kX+9vY","d":"tNlqDE5hgdVt/6FApYk/ZId185K8qC8vRO8WEZ2AetFsXGQNlw+yJbOw+RHDq35IH5oSK6c=","n":20000},"0c6b7a9db75d3770825fdebb":{"s":"1wEndm5sVWLhOx7fFkiBaw==","i":"wI5hfes3SoxHvm6n","d":"59Ok6oswAyEypBzZuCoJmJK6MWe6dGSxp6swOpdtZ4E9OmMciN+/DX/9InZZ2WqQ","n":20000},"12bd036a7d8e187cced5a2b5":{"s":"ijv0uQEy9vvuyfJ0A5btZA==","i":"2XomFqVoe9Y0UNwW","d":"hjxt7j2ZMwMfAwUyK53r/WNNB63hku7zWD4SynarlvXSfy2v/DxipRROmDIvjHN7TIP8","n":20000},"16cccada6f029ada5d07479d":{"s":"vquIIrfucrSAYbhMc6jLJw==","i":"QnIbRcz6nbs5DBQY","d":"sJGH9M6Ukg2fsx/xB14IBVJQ87rKcOjgOUodSp+F9ii/85NRBqjITx0dflsJfvQTldcguA==","n":20000},"17d5831b04602bbbfdb0729e":{"s":"LuIJGFkrwMKZ4Quhr7CMZQ==","i":"Tv95TMkxb3Exxqn0","d":"FzuvfLNlTjVocwFKs9WUg7JclqmqWivCsajf31VWhwifDUxMSWlkxw/RlGg3rZ7gDnkO","n":20000},"1cda4b5c823c5fc9927b088a":{"s":"jyQQA5nFVGIcDqJgxb20vQ==","i":"CKxkk11nYFw155oX","d":"zF2F8/QvtHv3BIexxt6SEs5hSMWd2EYoNlM4yap1QaKTktlg4lSW1+Lj5Wxk4rYN+AYFyg==","n":20000},"1d644c60b8236dc8dce0baa7":{"s":"p8XXTQFRiaqOSxlW+J32GA==","i":"YhlwAz9mT6RzR0LL","d":"OZhnmQwONmcMv7pOJk99s7V1SVQO0wtoUNCablJEuSNrwVZMcjubb4Lv1USMQ1BrrQ==","n":20000},"1f1ceca80a7ac3c71f6a6b00":{"s":"5bEMb9PB09kEcuD0skkvGQ==","i":"8xb8OsSq3If8i0wt","d":"6Hin4PSpX+1vlb04tdAtayie+d7G3huhTvhOCOo/MrM+/711VyfsH++eKrMMU6m2XHdlMQuL4w==","n":20000},"206c95d1d5bbe0ef96e99727":{"s":"nfJveHrZPDZ69ixz/TTKuQ==","i":"4e78WS0MAD5Tp/F7","d":"GkbAaMkiq6GhZYzzH5TWz7XlYBx3NM7sVi+0VErWnFvqttsl9lKo9poF+nowe+MLc0X+","n":20000},"23948be55bb2a9df57ee3fb9":{"s":"jvSnYlDUGILAgt3gw5OVzA==","i":"IJR4IrJvW3vwCdn9","d":"2rCtUJQEYLxKq6eJUCKWj8S6EUXMxBoyU31tXMQOEMUgE8BK0yCo/cCY8lLyRK145Xc=","n":20000},"24d48ce12659f9103843db1d":{"s":"Ria04EvXHD3fTrmo5QDNQA==","i":"RevrBmr+EPBd5cWJ","d":"VjirdctJVQKhxMAniwu9tVxq1Zluuq+nxeAJLi4dHXy2OToaFessnXnuRrQrJLz/jw==","n":20000},"253a780954fc5e63a7c744a1":{"s":"Szgqck1LYVTFFD0rXhFEuw==","i":"THszFWyxgMYWlX4p","d":"9Mw0S2tg5zVp6osstJp49aouEuJUimZznQd1cypdaUBELQ3Ex0nmFA4bIvXJZOeWQKNN","n":20000},"27db3826404bd87e1f6c8b1b":{"s":"JDYFEuX2lxxQGFArgXI3hA==","i":"y3ei9PBOZgqOb7hn","d":"SoXU/PszD5HiIBHPXssGQMsJjTwZa4xvI/yZ0a2ponauBeIzq7WyB4bDa6QbKIAOIw==","n":20000},"28cc27ea99ef53266b5f9629":{"s":"IvtQOrSLJCHZM8nbveekIg==","i":"IhcycKiiIzJJIbCW","d":"PqPnhg20kFXyrL9hIBXZJEt6og4+lRpP9t7Yy44+zJVZ6bot2k4QZwqiYZW8Op3wjQ==","n":20000},"2be20df900853853c6b25094":{"s":"Gjntj43aoF36ydQhmak2wA==","i":"LwO53JYYBsg3vpJ5","d":"a9xnt1Yr8c47KyTn8TDi34H4+vETuZas3J4x5T2ImkS4DNtfIlw0O7fB5EDQA0D9jDSK+8j7aeA=","n":20000},"2c96c2d6898b6de1ccf67f42":{"s":"hnKMyto4bxV/GbaqG3CcSw==","i":"Clr1NKDxHRvDBLuZ","d":"Ez8ByGUkiCwUMmrh7FOU/+hQcjaOYBW+tf20aHvR6oY58dcsLkapz7/RtjQrucDtAbOW3hofauOVgHs=","n":20000},"30434c0087bfba6939496462":{"s":"y3eBha7fngQbbL2J7L9GqA==","i":"2vpzt1N5RHXKWyah","d":"+dnNhLc8LPiGJge2Vit87OmGph0s5VZ6ltYne2LM03/nLw/9q3+u0velPqAjjQ==","n":20000},"32257c7d177d602d8cb2dce6":{"s":"1EvqgNC+Li44bc/HW+UgrA==","i":"1aiLZk5zmC4jZlRW","d":"4+Neq38+WiUsRXqmohfeBHtpDwMVcoja+C4QFkO4RwkCNKlotmsYDHNBLZEmj+IFnqzSpvw=","n":20000},"326021db81ab5251ce064c1d":{"s":"sTSsUhb6LQYw0mUs8YRHvw==","i":"nX7tHEfUxrFqbUf+","d":"I71qz8k03azOetB6kwP3C5GlTwUa3zjh+7zsK2cV7vIU+Gz73N8Fin2wA4X8CglwsLSXcHh0bpsz","n":20000},"3412de307800a3bace154ab3":{"s":"q7GqAs5ZiSvgE83rfB/AhA==","i":"D/Y91T33Z5ea99gd","d":"OQ6WypJ69ogkbyMiwiHuiVFfxDm/nYP/7tXkw0MeAKepcYPJ49uQIFkKsqujGoNKq+SH5EFRhA==","n":20000},"34cb042ead67b24ef2f6e58c":{"s":"q7l5lN4JipXQTFRcHY1vrA==","i":"8mduq/GhasrONCwh","d":"UBULfm+PdHu//3/GjhbtkLgXKF71WukPDs9Gg1HQFyIOV+aaoUaBbe5lT+x2pn1sewgBx5M=","n":20000},"3513764245bebe2b67450113":{"s":"PM8FsTrwrAxwVe7LF5iKkg==","i":"XXFmynCJkS7FJPpf","d":"f37IEUJMYaYKZkknnj9sNKqArHUlo4+5rd+FgAp3ajee61Wa1hLyh1pDtoXl4we76QjT","n":20000},"3635de77073ccd689ac49025":{"s":"ZsiDGexUUg1RRUXJ8kRlPw==","i":"XuGi+VThB2vGaZ4T","d":"OkzXm4N/fI0AbQLaLg9hGPExGXHb9S+cpgexV4Lod6iErZiqww6s1RddTn8ooCQ5+FBznQ==","n":20000},"3d35b10e6233e4ca1a9cbbbc":{"s":"zTRMkljOdW/zrcgtXmZYug==","i":"ed3Wrn1y9asKkbVu","d":"pPfDREbvrcuEvzJXCIAFVEjbFVwF0CbDHvPvZAOGnk9kmZfPx8Yg38F2qtI7G1V0nowiWuUJO8xTN9RKKXgB","n":20000},"3f7c1d6d1208f0f5ff445b4e":{"s":"negvF/ZFwSl1eNFYovAaIg==","i":"YRHqNquKQCANAwv9","d":"JYr+rYNn3E/64Fz1BeyEM9/NjNa3jUMVWFE71LCt64wrRT5uskWcLUnwjXNCbfhjB02yqqRIv75tmVpcpGz7","n":20000},"3fc97b10bc8ceb104c55f528":{"s":"ArZvSdSi31KZFSCF78zR5g==","i":"PLpz26uKfxbJEA76","d":"ZUBEw2Q0TcFz4KkyDenLyRSKu3zBxwAfoSc70afTUl0g1chscLVwpUtGx5fWkuCFqUQZQlN7hW3/aKs=","n":20000},"415b4a022090f57c87cb7dde":{"s":"t4YKLna5cI+3RSYcb+yvpw==","i":"BuHWeRTat4kdm5Hq","d":"rQLReR80N9Ho2CmJdyqZMUsYloE24u0tWrgYFHHNYLF3jUbXfMEnGpyjGc6rZCI6ouVlc/Q=","n":20000},"42a3dbb772d885d519181ce8":{"s":"eTTXetwyaeIPDFkFVelapw==","i":"/4d9Q65QcfmjLJ9H","d":"krFnqjoawY7wN5F5V2r3x40qB5CDXrTVHpB378x5SYc24KpDrg8AtB7sEK5ZGqdLX8JlEnI9zIJ8UKc=","n":20000},"449ba6c67b5b48f880c40d2f":{"s":"B/VwNw38MITUYVCSjZvKyA==","i":"oQTgyTb7n54EhaoU","d":"0F3KQWLto2et47xmP1LIdCQFNXntnUQe33vu2rhSA/9cyc/+L5kbfL8oLtNO17qk","n":20000},"478719efb52e8d69c811a77e":{"s":"7gC3ID0h7i0Y47wkvZ+Wpw==","i":"SbiX29lUR7jdCuQh","d":"5X9KZkFgtqKnH8dMVl8ZreKQpF+fiPrwXSnI85yuh/hfxXzmj7RYPzHYbtah9g==","n":20000},"4842865f3a2b7cb666aa0592":{"s":"oPevta5V6x9PAAqWJ8iVhw==","i":"ro+PZFYZMeCFxFsV","d":"lofSHz7nU8liQe4dkPDbEjA5mjLZvEkce+U2INvETp56EBs3BkKVR6uearXtUkIddBYI","n":20000},"487718ed9bc8d961277de8f3":{"s":"wGxMQqYyIkZRARISGmSgTQ==","i":"sDwU4VVxLFm6oWxR","d":"sU4Yh6MGLDxUiTRQilPXBnsyDQoXCGMFWcRTdJD8Xywa+z93GkAB1XrBHkmmqbUg5hu2dHOTHDJGBPI=","n":20000},"50a014790df9f91e2ad680b0":{"s":"Gu1orvrdNGQXh55I1uKulg==","i":"CvNaWSJIatLy60Q0","d":"1HaWJ+uTP+TS0sB9osc+Zv70fU+lU0G/r7JlYHMiUOb7GjZyaeAflxfbz4yR616WwQ==","n":20000},"5196f2c4a05d9f54b27d60da":{"s":"fUDueq7MVu0DAayyrk6BZg==","i":"Z7yPOOFmiFNf/16R","d":"DPos2o7a5WpWaepljy+HQBUkcTSyf1/GrIKtdSB20EPFU/qVirAarSEn7HMocTacAEO3","n":20000},"52ecd07c62f092cf408c756e":{"s":"cEq8MIYpMqFmAnJ1MyDnzg==","i":"T/19lYZ2zpz8h8Ro","d":"HVgG0UUcVqMzRVu/S0LIl+U4J8Z/bZHTlV4zY2B9FNPJ6gyVUAK7YTz67qq9G5/SDUsSKo0=","n":20000},"53214bd944e07ceee283c237":{"s":"stFWkVbFgZm8nmZCIlSKdQ==","i":"M236OPKxjxdnPm6f","d":"KCw0gDKLAsphSx+k/2sVMUa5s78bpF+/9NlnPBg5JxXfbe3rYYY/ve4qw7aWK/09KtqUdqJuJX42Z98=","n":20000},"574b5af2a828e849d66a356c":{"s":"W/1KsA/zTKDOwNfZXP8Uag==","i":"MKvyKu+xt01qcwY4","d":"OLNRaCv4vHr9bMTjJbWgW+qSJyzC8ZX5NgnRaKxDAppEXF0+pNvfIMNKGKIPWbsVxzbmSt7Ehu6b","n":20000},"576834f050ecf29cc149aebf":{"s":"a+jk0kaOSi5gDuuZg13l3A==","i":"GM1sGtRIYcvwBmFz","d":"8/z9DHhbf5qiny+2AozhfsEjSwboqVFoegVj0izG5bYQTtGqgGO0uYvK0hb6l5mHMei5zAxbNhCrWzbJ6PBj","n":20000},"5930de0fac5b8788bdf3774d":{"s":"TL6rOboE417VkQO0EuuZrQ==","i":"G8OEi7ZiT9AGNg8S","d":"Zqw4aJ1TYKxTL6nmLRCwzp5UHv9UYZlbz0M2F8wOSvL+AgN/MHLiO5LcXtPKrxk=","n":20000},"5ad2118933ea469677a6471c":{"s":"dUqehr3s2mDPJjv2ATBqBg==","i":"V73zyY9kDCOFvhMh","d":"Ko7M/SaUXVzELq3yRlM1kxgPnRG2MRmtoSEWbokN/zrahiAcftN2rghxSTP4hWA=","n":20000},"5c1e1252f3ab1dbdc3e37e30":{"s":"MLQaNUy+6p22lZjvwKE9Gw==","i":"zXx0bXVBCSIPCz8W","d":"YQNGMdApshrH6yMHkz+AAxe+47HGLRYAuqzthdMwS3k+fLD2Jq/rMBdK3sH0Zxm95+4KEyYt","n":20000},"5d1234cbb76376d30480c76c":{"s":"TAD3d3we/eUUg3eZlNSlng==","i":"6Ghkpyj+T9zad8nr","d":"ZZJIgI+0KJM50Bow68m+GS5543cK63qfu8Vw/2lLaKMuNRalzSYIiAjkti8Y7KqWP2aV","n":20000},"606994628cc018cc5465a57e":{"s":"3PntXIZW5phPqeHebu3MGA==","i":"CnZLCzF4oQ2yMFtc","d":"hfSGnXcuwf/YjycLAaYh+imBLlDURc/wv6RtbJH8s0vYHZ5h56noM7rBMV6FQ1akl99Gt+fdqV7w+dV19WQ=","n":20000},"627248e584fc00629d4f949c":{"s":"Hx61RE4plBeNxw6pSbkNQQ==","i":"8jgeyK1VuI/LCdaJ","d":"qLqTnfXJWOF0qbMc134e4DIt8reL9gT0h1it8S2lZKTHmYBoRnKhBdg0T8LKwFyE5JL2cdAJUgYqiEI=","n":20000},"696b5df52a9d036cbdf4ea99":{"s":"pqbmCWDRPozv0QTZ6O/i+w==","i":"dP0iivjdTiQWtfKc","d":"qL5n8Rj4X4S1zaX/dRDDTajWy/VRvZyJsu4YXURJqKomSrZlgbhAkdAK26b0gXlZTMdP3qmHDraO","n":20000},"6f33b916dbe81c2ddceb12ea":{"s":"Og1hTIuxIJ/9rbAnKI0a5Q==","i":"8/eSgrQaRt/bGINl","d":"VEj7+3Pu2f+YHom1YxtpC4w1ncuWFzBrVhd2vKj+0tgaQCmUpzAA6QkA63JG4fYh/QJ4gkIzvdTWcx1e8qk=","n":20000},"78a3725d1ba132ed99f73c29":{"s":"KAm7dt0POhL7jjzZ0xRvrw==","i":"rt9jQb0/UQA8mbZw","d":"e7h9B2OIW/m3fCkGOv9GvSzYaPD+krIvtTAI6Cy7F1pyXScLOeIjBBpthkI/naRjvQ11DEzbb9V2","n":20000},"7d253bf8a29e7567a478ad98":{"s":"sxYK85phuHqUq8NXwecHsQ==","i":"5D3d62augDYH+9An","d":"ovD7f19Gb2+7nqVz7wJ5CVuTpKy8Xqd3ZPK+FjjYkHneI99rsMt1AeVZbQnGdIk2PVw=","n":20000},"7df716f2694f543697290392":{"s":"YtP6fYvaFn8rOWZzJHRBZQ==","i":"0IGiei+/djWcC1Gs","d":"GhIqt9216o1NbWa8GUhASnVRCg5sTvv2Kpog2aTP5FJS9oPx/4Hn9dnxl8yBREKssnz7Q2k=","n":20000},"7f7feb1ce541af578d2800a2":{"s":"vNtpEIRP57IPWtfsuH3rpA==","i":"KZ24BVi+8ijw0bkV","d":"XfpimV5cqE5iEGjk2GoHRvEIGAL0nJDbMvc1OI7QAfKoXTotVlGiTSDeHus1jdJF","n":20000},"7feb73ab354aa490e10036fc":{"s":"MPblMs8Ct2cpBJRWyaJzgw==","i":"OGYUmmuZsqkck5eY","d":"PxIwsEiGuDrXNfTCphgOg7vadkfSLzeQFbU+jN2PKbfmcIcwiElTXYR+ZIMDTXbITsZyFLk=","n":20000},"8774c41dfa6d61e94e053719":{"s":"CKC+6i7ZPrsfQYCJB5+nLQ==","i":"UKpt48aMWOvPXic3","d":"gDvwGeZX1cJrWItNdDnrNMV4OvLTCqGW/5Y2gWt+AE9UmsoRAkoVY+GZli8WTAwbcLs=","n":20000},"8aba3bbae43de0a4941ecfa7":{"s":"1RoK+C7FwtbpzrfoVB3LwA==","i":"oZUWYF1gGOW/f5s8","d":"jYAGrXAyJEPmAUFUIt7lHRPeLZfenDUj6gJ+Cs3fiKlULjOsElgbiBpLXBD4+iQ=","n":20000},"8ce2847e5da04c8c6bd081b1":{"s":"kLwB0TME0YfQYnl7T2ReHg==","i":"RZp3299i0KuIkqe4","d":"MSk01X2RAY8iQC6VR5Iw45BFIGrt4DTMNtLVwbVcRHJ/Fvu4RWvGfZgWqGNvxGrdkrYO4ngsDBs=","n":20000},"91e1e7897dfbf260813120c1":{"s":"stDLlTixuPU9e1xHVZNHLQ==","i":"664y1E1GspEfZOdl","d":"JdkoGxmmOXOCZXYflGsEjClq0DQhI7AwLIMSsFdVTx2E9Hceozng6hb14QyIJGLC","n":20000},"933e822f199aeac1ee6495c1":{"s":"AAaPBtAT7vx8KgnsXnCMYQ==","i":"ul2tNPwqcCWHoiZv","d":"c9A297JbWGFxSvz0XOWQQp4qVNzWKv1u2zlP5YG+UgO2kskEh5eWp2u18DsSglR+gjs=","n":20000},"93f08cb27a5d218811a8f9c0":{"s":"YhwMt64TJ3plFoufeVel/g==","i":"Kh+Nd9N1vQc6g2KE","d":"ZgNLup/3hGChLHqCmUTiuEhKNERMA12twNG3Hvrn6BnjGndNcQNGOnMpIYjoMB/X","n":20000},"94af32ea32cad72b0b42004b":{"s":"4kgHjlG4dAIEXBh9QAo4JA==","i":"WQ8vr2HbXmj0FgV1","d":"AVo+CZk+IHBQMKZs2X8nT6e12kTcLgqW9mJfmbejfSdIPMu+RVqPCg9YW57eJGeXuB1lV6yt07nMVoQ=","n":20000},"94c037ccea80c18e6a7c13a5":{"s":"+HuASqG0Bzq05Sz/qcmytw==","i":"4sFOsApMtN90P8G8","d":"2a3A/fcB9uv8mgkSOkKFxoS7OWu6Mvb905viRKRYKtGp/ec4JTLo7xXv+skNnUvBIiAY","n":20000},"9551814c425fb40dbf9c7851":{"s":"4QHn4P6L3Y987t/nnv9Tbg==","i":"3kUVSiplX6Xz7HDr","d":"6haCYbnd97Dn/6pj+RNaUELZFvemACV7r7iqFV+LGMlCeQRc7ZuaJQMuAti0FE50Pi6PB6LbzTRCp7fCRinE","n":20000},"9be9c6fba797064849a6e13f":{"s":"IJIPq85Q4wWPaoHk3cwcTQ==","i":"tLBgcPyRYzY5Vp7t","d":"B9Ki3bBV/AnSjT/sRhpL8iyMyWKpuPx00OJ9wzXRuVnk+MNg2NfoHs9ipHw+axtK4w==","n":20000},"9d3c1b153c793961b9a57475":{"s":"oonOtCCt2XOzt0uJhV1lig==","i":"POcocERG9LKA8dBH","d":"QHDO4tZJrr/AUqhF+AIe8wL+GoMMMTMx8bAJ/UbaqVGgvyBRg7uJyCxM2tw7N5GFHNZytzDjcNs0xJvYcppIZQ==","n":20000},"9ff47f3d5777f3f73c88fc4b":{"s":"dV4usrwGiJnLe/yX2xmHHQ==","i":"jSAGLpXBxr+J3jcQ","d":"9TAd71DBx1zr4j2+TzhaFTrE4NM7JRySx9bVD4hugDXJFCmEw5uO3csxTz5MIg==","n":20000},"a5c8459f07d91379f43fe5db":{"s":"HZNrwicPebmUkHuRpWNtKw==","i":"OTEL0V9imekuADkV","d":"stMuJ2r/QqB9J3+RG7IzHgq9ARGkEeJ6LfBGstoIFQH0Pt7eF6XUv76qQLMS/G4=","n":20000},"a7bf70d699959c4e3a5c5119":{"s":"HaARZqlX4aDYpweBPwycdA==","i":"2dTBeUC33IlpUkrL","d":"OrHHJnf5mz++WxdYC9u7vvTVg4HMtZoPhfhKgplxk7ZdzpB+HlkyTXZZ0VAb3B5o7sI=","n":20000},"a8be8ce6e13526d1115bc258":{"s":"ODVOwnSN12RpWNrpgV9YsA==","i":"2rv5avCBErswsrz3","d":"WOk3zi5YAagsxYD2jY2wc9NhGhK66qsRHsxaCe++hKQnAiV9kFn95QoFIGuuDgkY","n":20000},"a940b1770ea642ef39538b09":{"s":"fOJ1z1AzeTry+cdp2q+owQ==","i":"ais29aA/uboyXXtL","d":"AqFsAwxAq+kZWf245J1A2zemvwtYCXEaZMtnKuxm+E0EK5Kcz0AkkBmR5W5e0w==","n":20000},"afb660ed1d2530ad34f53dad":{"s":"fRk3zDuCpQoDgB9JhJUwJw==","i":"vyW8VRfMedDm4ABe","d":"8dzUWpcLEQPVa2dMcKS9M15iaP7wDHIbCQgB6ehUYNKyUE6S8u1wl18+wJZfH94=","n":20000},"b2b4cb5e2a1733201074dae9":{"s":"SauDGATR+hp93zqPUPobgQ==","i":"rQklUYFazb8F3ydq","d":"8RIhya3/3jTvsHoVBzwtNeu6sA0Zf9PbzMAOxyELwhFiEVP6Uin4wmth9SvPbuE9MChGugTniQ==","n":20000},"b68cfc6b89dfe4cea17d8e47":{"s":"Wf1EvL9hfzlSUShAiNp3oA==","i":"F4AGsSuY7spGlGxT","d":"xijOXLN7szlJ/lRVojPZGMwPprRR2jfMCG6NY2RF52wtQfAFIDXbG5psCUQmPgDfHqE=","n":20000},"b889509036b54c1cc000a68e":{"s":"nZBL0sxK8cSqQxCgUBOGDQ==","i":"VRavGk6arqTnAhmE","d":"rRoxZAAiWUTAZzU3tLuF/YukI7iq8lvv02a0WSCCN6gppECn4HaZo2xfNeJ3lWDJ5sYd","n":20000},"bafba4b4f2dd079f97ddb3cd":{"s":"pTok6k3xqp7xEN1sYIafOA==","i":"mfaYR7tb1Gx4bXus","d":"dXuTMLTK0mlryU5mpftXt3uFwZ8SvcBm/3HEsHFJMdcnHjFEYeGI3MCM/zK32Q==","n":20000},"bbefb40df3d3e30db090fe6b":{"s":"kZFNNuVHkWXmzfWVlBKSog==","i":"aRBGOGJQXVV8Y0fW","d":"eol+9vMbMoBRWKQqhTTsxs8iMspTHd19sYU5gZAA1yrKbenI/vwvIWsclNIvUxq+jw==","n":20000},"bbf071dd28936fe986388fb6":{"s":"/XP+UL6UYOgd3xBm6W2y/A==","i":"lweGCwFzHFHLAAT7","d":"L0hFpcolhtTgr4VJa9iBGV8g11CP9fdwlB3AbOCQzsbjJvf+zobzqYVYju9TBg==","n":20000},"bc710bfbb8fe170d14857876":{"s":"T8hTwiVorOSr6jNDy5vQXA==","i":"Yb3s3+t475kk+REI","d":"nsllg0Tau/bFnNdImbA8A5UI82taFq36cJb0hIa9lOSdk86geZOzdcFHQpRTSJF4bUR94cSa51i+","n":20000},"bf44729e297649532f3873b9":{"s":"4Tf+/n5IHSgOP7DYlf2UXA==","i":"BIUGtMjIAKz1Anlv","d":"GTnqcpTAT4PiWUOHuRUPoBydfgp/Uxf4mGZiPnB8fDWivQaC63pVg1ZRYzDIG8Y5DmSF4bqEX8+4xQ==","n":20000},"c47f7da3148c4da4246ffccd":{"s":"AjKwi05eNTXwutR2xFgoug==","i":"GbOYfmsOmelOjX5y","d":"ORpXPogRUKsA7baMoKIeNJ4q821I67Je+knYbswVPo6iGR/BBvXp9mDpX4Qkm2cLHnAn+RumVIxGfC0JkoZV","n":20000},"cbec1cb28d30350f8bc40880":{"s":"Vw7swpmW4YkeGVS8ccSmYA==","i":"ruumUoQ4/LCyT/V3","d":"OH+C67KN/uh16XNMpECTjJbjmS/dGfGmChiZgMmZBmNSa0NoSEpP0s0Gf+9+yrFOmvM=","n":20000},"cecf07224072cad247f8e113":{"s":"VJPAZuEvS/xXVPOTT/mPXw==","i":"WaSMDMWXjj40WONW","d":"FrJC+CUkFPY/7vp+iOub/JxWnNPCIZnCK98q9ArS5NWQn6pBsN+RkMpT3d7h48JgYgkKQZEw","n":20000},"cf5d74192de3ffe1f6070d4c":{"s":"sGzVafDrilsbgh+iQXHJww==","i":"stnnKH2Z37qP8Kty","d":"v77tNkLd04ZFHvy/UPJAafd7HyC7CHtkAYua7PVCdJ9mYbD++6FBaZ1tphBO6lPwzHwft7Y=","n":20000},"d6ad56f0951124cdcea46295":{"s":"lRs10KRi9CHKg3Pb0VMtKA==","i":"GywLSzsjnTfsbY1v","d":"qLbFjpWuKM/nWBRpQ3XHUmBJbujAaZ878eYSNFOPJsw4TOco8GSTMzEiOgeKeqW4fg==","n":20000},"d77c440ec889f06949681c0c":{"s":"/GTB7hKIx7oa9w13Vo3kbA==","i":"2HCzKEzXRHvuFKqH","d":"QSemtKOs7rk41wtEwdSfoCFl4mNkQJZ5NilHAcW5PGc0O816bdtDIS4+Iox5fafSmA==","n":20000},"dd90fce64a029f66b8ec1608":{"s":"Ci7zUlpMsLN5KkgGemULIA==","i":"cSNKeBXNeLougL+g","d":"BTYylfuNvLJs6qSdXKqp7lTlXMcZFnUyIY7PKFAZbD+1x4vWayQ7Q2ogggRQM04MJo8ETuWIIMlq","n":20000},"de909cdd7cbaca13098215fa":{"s":"VZ5TRCG1OugMAAfAsy6d+Q==","i":"lQVJG/8RN4TtnWmb","d":"x5uia6AjCPEgRC/60ZLTxI+BasyX6dcl4YXELhhrudrG5A3OThlk/cJFPqf/eMTslw==","n":20000},"e030b5e562853f1297c1cec7":{"s":"jcMNbbaKRIhPFuRciGbefw==","i":"Zc5FPXhVUzOphklG","d":"S0qztuqHx9hEAICFLV9XYYIv1akRu2zvm3HuAxNRrWl6ugu/BJvsea0Xe3NbnJXLcAT1M88oLQpQ","n":20000},"e1b763430f1a2c5631142aed":{"s":"pIvB7Gj9cceiY+WUnJGfyw==","i":"Xt3LC3GaPqWUujad","d":"Gq0z058pyPI/xhlAMVOnmTjX/sDuWjorLQJKvmF4ZaOF6Vcm1Yk6Dir8yUH0puYs8uKEdCo=","n":20000},"e2af7c89eae43878aa15d9e1":{"s":"q9zblOzVXoJf+Nblp3T13g==","i":"qJYXq3t7U0nokf65","d":"vOskcBSeGyNeGHFr0lEAve01qIp+CD1YjO8vabZMaq73LSGSCg/YeTK81Jpf8BEr","n":20000},"e7f49d350d1c71bd743457b2":{"s":"nlHYpxaVjBtLV6QGk/Yhig==","i":"Byz+kGSgj1RKvoNl","d":"JbISvhdh95x1bJVQY70E0T4E/6W0yRYKEoaZCRbrejqJ3Sz5BqgBTRA0BtNDcUhTJXs+aocTJw==","n":20000},"ecdbb9c4b0d61018b6e9883f":{"s":"TW1sow+f6gusMj5n0HqApQ==","i":"71zG4+fEL0nJzUi7","d":"T9sGua03NjWkEA2y8+4WJpQEJrf9zEclfZSkkT5mnSgHGnpPNGGtAAf1K/MBa0WvTubdczzoa1+mGntG6mjE","n":20000},"eea7b955fb418467bfbd6e7c":{"s":"q5TBV8eY11soLdoWNVPzug==","i":"Io6fiwYKNshgo3X+","d":"XZvEvOV6QBQSQ+vWDtfFJmZ3F8eRbYLQKu5yiqnwwIOdbJus3D59hbVccmJfn+Wl9kiyDQU24oF4HgY=","n":20000},"efc027b9986cac8b004b6886":{"s":"sl1UAYHKNP/evEAVJ+w5DQ==","i":"SPEMYURrDC1hcFcP","d":"XSKbpY2wM6OKFTwBKNld8MOoGaxDExnjqWNNqtnYzjKjUweAEWT7kODleh7mjDbg1OsQzA==","n":20000},"f15d72b6e1e983289339ff38":{"s":"/cCShPPxhoFx7f3XDCBafA==","i":"LJNt6oenyvhxrteM","d":"bh9tHpX2Sie/ndO6NjcMjlBbiXUIcEd5RRLiwodpCereFMCf6qHZQALefPs8nqI=","n":20000},"f3d4bab5187128975bade0c8":{"s":"1nA5zLbQ1mnZMOXC9w6z+Q==","i":"5lUt+WKmRcPbEChh","d":"4Wuqz06QOtAwImu/5hXr00rfmvJiGylnW10H6z+gZa6K0fB8by+uaSjrV6uyHiXKtw0B","n":20000},"f681fa396ce539a17585fb6e":{"s":"HQbhkwRUztVpAUJtZOZf5A==","i":"oAAqyoQ5PoTeYWMI","d":"eAZMje07KEBdQkks/VCLH02LvoXUBpVXpJUqCd/lSXMePSczHTmGismf5INDzgbkNzpsfNU=","n":20000},"f7590d11927301cfbe17548f":{"s":"ey2sUbXbH3Y7F4+kNRHquQ==","i":"ZtxvmrAw3mWx6xo6","d":"HJ04ezq2sO0fbpUpYG+PTEEgSE+gtWQ8htMz3XNhOS8Set2QGFleAILnLjRU8V/o0fnXlKekZ/MJBGivjTD6Mw==","n":20000},"fa9abbb98d8befc786b05f1f":{"s":"d/pccLXAd/OBQAqbehPq1Q==","i":"VlBbVG03uG3PLt71","d":"igp6mvoQniLCqX+BzDoV2ICiu3mesDPGnOEfRaGrKH4HiYZHdGfd0TWKlAJwm3aHqfB6","n":20000},"fb2492eeee3a78b46bc2dcc5":{"s":"45JjmRWkS3NE1Tr7tEMjOg==","i":"R876B8+pYxHQZ/6W","d":"rtaUR8NvSLZBaUXYtqy4LbgcqkSg7Pi4uWl5H2NQIQzn7eB3s5FfPrtToOFN1/Ipszq7/uCexKmyaA==","n":20000}}, DEPOT_C = {"1CAP EPC1":{"s":"Xeacyd9k5EAheaQAqv6X4Q==","i":"l0uhYR9kJjOrtyAb","d":"FYI6T21wWVptEKooyRhfow9JULaO3ZZNPATAJYoCm7wrrVMc8HDKqMsyhouDgM2gv9U6RrCziLnV0+10qPkjD3kwuhF/9hnpc8T127o=","n":20000},"1CAP EPC2":{"s":"4WkfzUmODHRqa8OC9zuLaQ==","i":"YtpPUpIjgPsLdiKc","d":"L3CU4xOdqH4nl/YSlV0rIYXiZ0YCWumS9X2IhPrLEsj+JeOiEB9V7YLUAD641TrnSDDSdFNZSN0B+IP8MC26tE66Z49Cx7hSBNOoVkw=","n":20000}}, HCODE = "99643601ceb16940d3d182b85edd81447e2b17440e558ccd847805271bd2ee3f", SEL = "TALBAUT-EVALUATIONS-2026",
+var ELEVES_H = {"02b4027ffda69c31f24d5dd1":{"s":"H1JhbZHssG6jB8S6qsTP/w==","i":"9a2BNdiC8BR9U4+k","d":"3HWH8bkwck0oS8alPVpDYYK/RVU0vr6kJfndVJLGFuEdycfl40NOBe/godthtXimSc+kmO0ddmo1","n":20000},"06114c0199f1e62257441c2c":{"s":"h12MNceQxbdbgGLx9GghPA==","i":"zO/+3c3iroq0Wuxp","d":"jwIq3GuIQ2ZVNXvdviBkfsno0bWUwiuf3Vyh7YZweBBe0eE7Lip1PZrwyt71RVtSm48=","n":20000},"0bd0e021fc89955686184c74":{"s":"ViqK4+Ok86itP2UYrEwhQg==","i":"Mct3XTfAJoZnvcJy","d":"MNMhMypH6xqCPuPE5PHkL3ittPRxWoZIJPYfTmgCgENHjkQkOXYlAsK78u3vLpcM","n":20000},"0c28e5a9e45e8ecdd532b976":{"s":"epS6lNDU1kPMjFuz/6xSyg==","i":"FMDk0FB8sYkA102X","d":"pbtTd3LORJ2Rt+5OO581w9JrmRFqHhl8y/8sj8nA8TYHpKv8QeVs1fbMNcl/+2tX0px9/oA=","n":20000},"0c6b7a9db75d3770825fdebb":{"s":"WQ0t1kaxbdfqPSl80UACaw==","i":"VwFKAbTTsMPP4Lx6","d":"gYQSeBzymsH6Mym4Yn2CizdEjGq53yC+jRdOPigtUF3bi9zGRsTWyXeGpCpof6DM","n":20000},"12bd036a7d8e187cced5a2b5":{"s":"xDECKCf2SChnmgSNzkQCBQ==","i":"Uxeb27XMhjN7I24H","d":"n06btuzGydlkWgQEZwWpocJ71+DVHA8RNTe9cWCEKBGlexX9twbVI8ve9e+FLK7HtKSB","n":20000},"16cccada6f029ada5d07479d":{"s":"net4Ynl3kZfOtxzmfymPfw==","i":"VdH3wEEQC3AQmBgT","d":"9Q8qoN/3JxwQOI0PFjNWzaKR34QMkXKDWx4tP/+DFdfdvCENAfGiuon67YaU969yaNPosg==","n":20000},"17d5831b04602bbbfdb0729e":{"s":"0JgmiqbdJzSJpr2Xwf42sA==","i":"XaiOsn1zK31AxTH2","d":"xKOIrBHmed7T+Xv6Np1IuGuOhpVdMTG5PyElLl3r2i/Y4riA1FWCpj7+YIFsLgHn3GJa","n":20000},"1cda4b5c823c5fc9927b088a":{"s":"VYB0tMXYEmZdIP/yFbBFwQ==","i":"zkub8LqVQWjEIJao","d":"4DU7BFDkOyu8XcLGAU5ulvmGsCHItCSNzBTES3Uveeyj1foaaBAT98lPxZ+E15BBo88BKQ==","n":20000},"1d644c60b8236dc8dce0baa7":{"s":"BXHYPxklFLYC9sPoEHrekA==","i":"c4A5Z6sV+bFNtyj5","d":"gRP7l0HYH+VdQQmD/QK/Gm0tdId+WCjCqEas4B62ALK59UCqNMDlNsKm9FTLcjAlSQ==","n":20000},"1f1ceca80a7ac3c71f6a6b00":{"s":"l572+5m4FM+wIS50dv6YCQ==","i":"476pkpMXpkamcOmb","d":"pcakyu5DNcH1YzGEuTuCRk8geK7jCpzcT9m5DbyhBGY6AusxckeRxTSjyvH0uSOEsk0A+5qRjg==","n":20000},"206c95d1d5bbe0ef96e99727":{"s":"gqdJm7S1tDHbZcoHZMAm8g==","i":"uqJdQQ82IFHvVgdq","d":"N1URYXYBtpkCLuGMpUzRRPO1hZfCgR3TBjszXipJ+Lb17p0Tcjm908Hi5GseWRNA0jmX","n":20000},"23948be55bb2a9df57ee3fb9":{"s":"roy66eZ0K3l/1vipWRPNKA==","i":"/HiICu2GnnHAcs/J","d":"PA79UXzJHsTkiOGSIBPoknWGjWthkJA8XMTDPKzSpMMX29o+FiXt/pOo0VE+eCrMrik=","n":20000},"24d48ce12659f9103843db1d":{"s":"6Dj5UYjSc7BXgbDgH791DA==","i":"HBNbzu/o3O1GWblU","d":"m3nGpccvS1MZcMQacy5g5EmERXX5LpawHAgvdOo2rSWT7/dlrgWEfgxrqVGXo7xVyA==","n":20000},"253a780954fc5e63a7c744a1":{"s":"yIMC0stYNBf/dnnfGpUQcg==","i":"TcNigFdtMJILdQSi","d":"9kSzkBsL02VM3aVWrPGhSymOTv8WIABNe/UycVlgaPjd5/OSaBpzobIb51/Fi8HMFSaH","n":20000},"27db3826404bd87e1f6c8b1b":{"s":"96zyAXfSFgvpDPEtCCF3vw==","i":"AHZYrq/9FHV1QLyZ","d":"dmc8QYeHey6fmk2l4l0HS48xCEUy7XtOgd2FxsO2CEmpfaK5YwxXcxV+6/sdQ0E9Zg==","n":20000},"28cc27ea99ef53266b5f9629":{"s":"+WsSAUQF/fHwa+j+qjztCA==","i":"/KOn4jWqkrNsPKBq","d":"KL0WchXj0W+WFg1xm1gMOGZWSiP9NPpj+9+AkeXsh/3pGNFR/Tl2sO+lai4o0M3Q6w==","n":20000},"2be20df900853853c6b25094":{"s":"dyVKGMnPW1sJcLCtDjp9Iw==","i":"uWIn2wd6EjGY9oZn","d":"T2pYcmzV+qkF/Im68Zq5eNP614v1s5cpKNNDWIg+1ns0fWavgHS1UQYG3JvxOaNhTV4PjTQVOiE=","n":20000},"2c96c2d6898b6de1ccf67f42":{"s":"v2FCMpO3CGWMWM6O+5Q7BQ==","i":"XswWVEiLFXmo8Ffk","d":"nF71r8SD5mdKcY8IUSP9Fnce/ZsR+xfuGAkqTCdvSD6aoIBWvBEYDjZeYu4Xo1Ggu0vSM+ATOz1XLIU=","n":20000},"30434c0087bfba6939496462":{"s":"4aRBueEqmY7ZdC3Goo1Lqg==","i":"Mx/zVRvyTZeYM8Xe","d":"/T9Z+mg8llck/nFZCE0F8JEbZvqqtDJx7qihZ1pPplXySzAiw589zMHdpXKaLw==","n":20000},"32257c7d177d602d8cb2dce6":{"s":"5oA2XyPZqpxYIFJGuPlvPw==","i":"1HW5reorXq5IsnXH","d":"BTerLCweuEdEx+28WEjzTAeNeUe28r5EmAsM2/HN1Eyj+0p3muvtWWKQfq4mtYoqxsphdZ4=","n":20000},"326021db81ab5251ce064c1d":{"s":"/ZHlRnWvkAecsNYc9Z9Q4Q==","i":"6DtcG0qHOEnIO9KJ","d":"9Yc91MVy0b8HiTZp8oRU3niOO7+WHG+c60fNWeOdhARvX9q5bqm42OerFX73HHqJh9XUwag94+cs","n":20000},"3412de307800a3bace154ab3":{"s":"PuN6TP7+1N79cUIgf9twnA==","i":"ei9r15WzH534iWvT","d":"nZujI7CQTXAfliQN3vkL+RXnPaH2SQ0+PUZg6cg6SEqC+BATz4bKd2tFjAyElaIi/YGYvqljGA==","n":20000},"34cb042ead67b24ef2f6e58c":{"s":"jxyC/NYcP+sDyURN4Dg00A==","i":"c39cr78V9mcKtwA4","d":"ukJGZckCJLR3RqFROdDFJmSlbA66NWL60dzjgLaR9SB3reO/LoEpuFrj5HV1z//mDrruu9c=","n":20000},"3513764245bebe2b67450113":{"s":"56LnewN0pGRgPQnpf0yLFw==","i":"5HrTVs2FpQfK1RW0","d":"uWvt7jWCVVkqY9qcIyNG4o2gX+8mrE4m1ChLgUbpXsiL4k/COxOTh8xJPv8ErHS0gJCa","n":20000},"3635de77073ccd689ac49025":{"s":"SnmYhU4fnvX//wb4vx/JAg==","i":"4hdXiwvjIEfhy7HC","d":"Vs+1hpoAlqJFBbQCP2xeM0zImntubBJKfWgY+eIaJGrTVY+XM14P5xWnePm+B+gx3jbWiQ==","n":20000},"3d35b10e6233e4ca1a9cbbbc":{"s":"w9bmHnQW9O76m6L1Ds5gLw==","i":"l/1HZ7GMTkXJ2gqc","d":"tzyr1/ETyUIZQoYAW4/qllIf+woTSPdrD4QDugiu3n7AMN2gs+tTwBXyCRcC1abu3/awqCt4shUtspItx1aC","n":20000},"3f7c1d6d1208f0f5ff445b4e":{"s":"oVBszUAd0kDEfpxvSAO1zA==","i":"k57R/tQL8vgeaRrc","d":"1sWnsgfjA6l9mu41Vwd2AUfQoec9TuaCS9UZQFaYxLqMDLIAICZyW1s1y624xIho3ff+sjmT6yFfqhvEC5XB","n":20000},"3fc97b10bc8ceb104c55f528":{"s":"f+ytEJSk3cFP9V7dA9/m/g==","i":"xEZ8LmV/R7J4IVaQ","d":"zdY4f75xPAPV4vxjo4sDccmp+tJLG4Z190FprGsyIWr4flxbRfE3DfbAL4GNqlUJyQcQItL0Qo2asEs=","n":20000},"415b4a022090f57c87cb7dde":{"s":"n0eN8hD6HRXYsAhr148dmw==","i":"8majLX+e57Ni7r9x","d":"r1kLtH5gVP79uxquuS5OLiOUrfgbED+LuaIv6FEWtSEgkgTfGajrTW0CAVdS79BQL7e180M=","n":20000},"42a3dbb772d885d519181ce8":{"s":"sZZslm8ob8W7RkejeBOxgA==","i":"59Q8gkSYdFDzzd4N","d":"ZnvKiDvoy0I6tfjipk/+mflwvG6OY+0di4yzGYdaJjfuNJTHgCv4RgUI6BBNq1MgHFYvIBPcVrjkXhU=","n":20000},"449ba6c67b5b48f880c40d2f":{"s":"ERPjRmTBk7ghQU/3b5bNsQ==","i":"gdHQXG2flfbU7ssy","d":"lx14WJK71d9dFGMiJoMUKZ55s7yJAzTUT8Lm2l820ND6xdgquPDCHn3xDBhQ/0I6","n":20000},"478719efb52e8d69c811a77e":{"s":"kQUDpe6qwmCfY6c4LyJbFw==","i":"8Nf9HWqQSkZbtspA","d":"2thcTUTkpFrWl/VPfVwJ4l17DhmYm4qOuCHfKPbo3NRPN7DPKnXmJfNdzwnICw==","n":20000},"4842865f3a2b7cb666aa0592":{"s":"I3KymJhPmaeml14Uxj3wMA==","i":"E0N3Imi86ISbgWOY","d":"6Ix4xJaR04L6ntOfY+rAb4cqOBMokyJsQ/XgI00YSubZTtkun6+EdUmKQvrlgVHyHzjV","n":20000},"487718ed9bc8d961277de8f3":{"s":"0iFZz+m1HS9vsGpAPURhrw==","i":"HxiyF6LUyF2k7Qsc","d":"L3M2iODn14aT8/qHWYeEJaIgMYkgb9pOUV8Ulv0br5HA/LbZq3pd57YgVp31rvCoi1WQeRGIdSu6bWQ=","n":20000},"50a014790df9f91e2ad680b0":{"s":"SIWSCeRyZKVrWmyTDLR66g==","i":"4c/cWQU/cmOEoAVx","d":"eHChJXOi3synX1aaPuFxmb51Ugyu2OIycu61d7Yr2S+5E7JB7sRhgioXUxcbgAZLCw==","n":20000},"5196f2c4a05d9f54b27d60da":{"s":"14NU2hcY7HbE7DS1pzE7uA==","i":"UpLWrTNtDApjADaA","d":"TD2x48Cqt1cY77LQpl6LpLZq/+km3SRMUBNsJAFN9iJLEJ+7dPtBU/BkYJIwDraRI7q/","n":20000},"52ecd07c62f092cf408c756e":{"s":"rj6sOCHINVQfw4YEuclrVA==","i":"xrV+1DKSURawCulo","d":"EzboePHkh4SjJcaruFekTWeCiYEiMTu5J2ZclrDAgUQRpf5mQKcW6dw7QwQ0QJr77MSAqTE=","n":20000},"53214bd944e07ceee283c237":{"s":"T4ZOojMLOshad5RS4q+wNg==","i":"JuXNQ1JAz+fnhDe3","d":"riwZx9v+q/PQHfQiA+RzuKaXXkD/EFzKABTwRCl819C7uSUA2aJV9Oh7FRqJB2N+19QRX8xxEmCtaLw=","n":20000},"574b5af2a828e849d66a356c":{"s":"P9bMGMAddL3g8TbxjgvFDw==","i":"04sjawM00u0bf64Z","d":"4bJeAhJEDBUgkxC4t/3pNY1KkD7sG16PnTU/r7L6bnaLB3500wJ/C7/+z/UKsQpYsgDf7f5eG0OE","n":20000},"576834f050ecf29cc149aebf":{"s":"fFxN4G30se/K3Y80OD6vFw==","i":"g3I4W8IWqMnClLWG","d":"AogruTKevs5TR5vfMfabJynIsUMjwuUDQ8HC94lqSAJxjhLUNK14KkG6ilObhTWzo7CZsjg8dl6X42j1+5/o","n":20000},"5930de0fac5b8788bdf3774d":{"s":"x3IlT9Lk6q3CqlEAY+R0IQ==","i":"F+wF8BCJXjPlpnJY","d":"/BPUDYpn9KX44w3xETw0YNdE1/I2mC/aNRED1cI5Wtia3b/dqG30EGAYLTJNX3Q=","n":20000},"5ad2118933ea469677a6471c":{"s":"1qvUlrfR62s6ehEsqa978Q==","i":"/DDZCr/W6g47jD1j","d":"lPWDk6TsuBz/8clr7EoWDMdJKFy7JvNyLcnpDyyDGXrTK4/oxxDhuOVPbwx68Zs=","n":20000},"5c1e1252f3ab1dbdc3e37e30":{"s":"xtixLLJ1pLLjnShvaRFhug==","i":"WO4pWbGcZj8er5cX","d":"PfMhhbpGazZDbjno3kYvI3rhMPFZVroHwAxELGHQdFcS9tNiolz3NQT2ro2UraRktAXJ+/s0","n":20000},"5d1234cbb76376d30480c76c":{"s":"wRfDNoBAZgk3wpHl6W9s4g==","i":"TaG1FFD1KJRDY1A0","d":"gPjdbyRpZI432ZCxL1vdWeMiZCy2LqvKjTtBi7TA4UMZcpEfylvsVvOf0l0luLvj327+","n":20000},"606994628cc018cc5465a57e":{"s":"97+Ive2ZCmD1rLqVy9b1kw==","i":"FfdZ38sZFkaXQiIy","d":"xrMFIx3Lihmh27SI1f0OPHD1gcCwRLuhzE49eVUf0pfgN7xFj9EtsOCBxR+LE7vHBLKicxCdIvBvx4XTrs8=","n":20000},"627248e584fc00629d4f949c":{"s":"9Nwe4+O+P1WAuoH0EeBn2w==","i":"YjLAGfq3Dr0Q2awH","d":"GC0S+L+wcXhxmBCV25Yi7W2scWUoRH0Yuxyaccou1KcT+lNFHlTdNkVRia/xfYNnZOqF6O/146x3kZU=","n":20000},"696b5df52a9d036cbdf4ea99":{"s":"LtP8RE3vpqwlhsQSleABqg==","i":"FYCtfDVCt9TlKoim","d":"xKfjDLf4KlVSBMHk7IF3axsgux9kDV5JogHqkCsRrQS7sVNoZ6KBj2/ZZcyuk2onni2IRZAmT4x5","n":20000},"6f33b916dbe81c2ddceb12ea":{"s":"SNIqjLe9Wvejkld9CiLsTw==","i":"FQ3JJbtH5rU5A5Nv","d":"bBPa+KbI5LgokcGHRWER4cNCF7y8HGS9MHn8syYwzLJTpggcq68kuyPy6a0Bj92VhxdcuuanLVSjCSiN7vM=","n":20000},"78a3725d1ba132ed99f73c29":{"s":"wfU/oh74D3Lzc59J8/H31w==","i":"pEwxJuPTNzznC8cw","d":"fNdwqXw0Xl8xjodFtmU8eGiyaEOgGjAnOjxU+xsC42ZWuelxQM7IJH2XJROct5kkSQXZuABYl4tI","n":20000},"7d253bf8a29e7567a478ad98":{"s":"RRmIjiGBw48QqnQ4dtoNhQ==","i":"QRNEa8EIPVLvwbmV","d":"QStvDG/LwqnfpJ6VyxbDBfh74HS5Ah2Q4JcloetrAc7q+GAxGclfUWcdOKOU3450u4Y=","n":20000},"7df716f2694f543697290392":{"s":"Q+y3ubNDYZQp34h6cDthXw==","i":"LoSXdGeNN0lMi1mD","d":"kBCuw7mgF6vTMGoHzXfrLSyX97bo8MiWc+nNKY8WuAhV+dnA3jYIHuHlhQw1RsWo5w4cg78=","n":20000},"7f7feb1ce541af578d2800a2":{"s":"7L28YgPOKPoR/OocSK+avw==","i":"6BXUxViS3IlU2quS","d":"cVcRRhkpOw4ty2H8Z+YGECViFvWGLW9nq4jzLamUoBsIQmlPufdqZJxvT/WczokZ","n":20000},"7feb73ab354aa490e10036fc":{"s":"X3CAVEOoOB5lptUE1JGk2Q==","i":"RpYvGnxpCMhCQ6Nw","d":"2WwUYjK6SnE6gZ2KRuCRfANR4WoiiwqTeezeiYvD9sjAuVCwY1RZHsqmYD/SM5NCLhEK0xI=","n":20000},"8774c41dfa6d61e94e053719":{"s":"e/Dp5rs85iwHkMCd58iDYw==","i":"IYz7DKLtBuxu3/vd","d":"Htn0W1t/V2Cwe6fcJSk86pewbYIvhHhMUZU0Zeh6EVXS6UQJHUMPi56WiWxV09HwnMs=","n":20000},"8aba3bbae43de0a4941ecfa7":{"s":"dCzDnj8oFva1xNuhar3ReA==","i":"2l0sJT4Cmrj0qhgm","d":"rO9zFty2FMD4WITjMVV55gBeFand2Z1k9WtJQkJIwwafCvQk0a4rtvuT+fmEre8=","n":20000},"8ce2847e5da04c8c6bd081b1":{"s":"qQK0L5vaCjUUeHDOM6/Jrw==","i":"wQYhAICbW8g8nfM7","d":"EFq4+iNyOsAEyFeF08OGnCGySvxyi+45Lsv86oiPUZ8wtCoXYYfxbAybg/SR4A5uD60Eess0V98=","n":20000},"91e1e7897dfbf260813120c1":{"s":"ZOxTzqB0yaTW23c6IoBorg==","i":"GXaT23bT6LRiOEsU","d":"/PzSbO+whgf/eL2O+RwyYKV9ylJ0+cCC2bepb1nW0oWbsGseIspoq0/otA8fjTID","n":20000},"933e822f199aeac1ee6495c1":{"s":"Yq25O0tA38q+QatFauW6qw==","i":"n5eDXHcvOLdsmNEH","d":"YDBF5whmuBRDuMQrCkdX67+HwvF+d0HHY7uDMJfQY+/OtEO5UuCykb5dpFg4U36UAzg=","n":20000},"93f08cb27a5d218811a8f9c0":{"s":"41TdQdanos3aFH6BA+5SVw==","i":"222VQgkLKFa8tv9i","d":"skldEQvzM/T5sIGuTYKxKxL37NKsaf4ht9S6OHY2sJ4rUh3grFOZ8LPYq11pVAHB","n":20000},"94af32ea32cad72b0b42004b":{"s":"CswDlHdDWXUPAsLGYYf1JQ==","i":"qdm8Dzi5z7TGYOV9","d":"vP/vVA3HGDDlw8zaIfRLYD9KnAnCzsNRmcqKqBA5uSKMjJSwrCuSzExsSy88Ab6NK32Prv6eQX/mmis=","n":20000},"94c037ccea80c18e6a7c13a5":{"s":"neHqFEG47T3ElMdX5OC8ow==","i":"JCC7Ze1Y64VVJY2D","d":"hEldoDUzWuectgwHKvEW0cPwwJUKRPp4H3jV3c3jfHUZB+kvJeRgYwqkptqsUT/3To2Q","n":20000},"9551814c425fb40dbf9c7851":{"s":"hjpA6UFTA9eJvXLxRDKjsw==","i":"jYa5d2ZZnJhORWm9","d":"fRXr5BNSGaNZ0/MmFKrT52BBTSi+WkzR9ic04z/4hQx5zoiFi4i5g6yoqd2aI/46Daz4X6XEtZeCsdv9ojCK","n":20000},"9be9c6fba797064849a6e13f":{"s":"7NB+J9wGC/xCqNVdFdq5qQ==","i":"X/MsX6NBH9NhTqSQ","d":"jd89ryPFELjSHwaCwJ95s3BtkkriSXHsCBScgP79EHep3yUcgpJWdGG9Z5P3vfF4ag==","n":20000},"9d3c1b153c793961b9a57475":{"s":"5Y8otXWKD1cur27bRyMVfQ==","i":"jiQLIuymOZ5tDtJy","d":"Ikqt46zti5rUFauhucbTKi9h2sCVnn16EigsaKCZ8icp3BkDSMXv9s0OmQsir4x5oFqkbOXiyBxooB1nmz5dkA==","n":20000},"9ff47f3d5777f3f73c88fc4b":{"s":"7gBnDDe811dLI7a15B07uw==","i":"VNxIXUo8y9QMq6W9","d":"fTvrKQWiWKbIga/f1OGDo4pkmp4Wx/kWWmtMQw3veEl3gbq3I3Q7YG4gNh4YWw==","n":20000},"a5c8459f07d91379f43fe5db":{"s":"oM5oiIbgIbVfHvGQf6FeJw==","i":"gJw9VrCZlYQLXWaX","d":"qWUvbcVoZL85zoJKcAaDoQzz66JhPwZeAsEwJZA4H5PtGn+FhoRlteZUss/tfB0=","n":20000},"a7bf70d699959c4e3a5c5119":{"s":"A4zasfkmK8Q932J4PJtqRA==","i":"RFFxW84WNoxHjq/T","d":"M9vL/tdeL2q+nZKX7UmaATIdkO5uu9WSloVBthx6rRK9xn6rN8b6bsnRV97AiJptg4o=","n":20000},"a8be8ce6e13526d1115bc258":{"s":"ZlLPe099u/da7ADvUxKJyA==","i":"I/JXL3S3SCN+qbp8","d":"fHtij4i35ciHbNibwi+JB92BOADnOvmmpnXSn0WnEUD9mNnknwf5mv017zx3PZ7j","n":20000},"a940b1770ea642ef39538b09":{"s":"E3y4j6lUM3btVgxBP5g+3g==","i":"08b7MSTZP68E47gW","d":"ooT5imZzWoBmoemSK9PtjIFwn9/IadrmiNfcyANZ3XwM/mpeoyaTlREFGTkNbA==","n":20000},"afb660ed1d2530ad34f53dad":{"s":"xSorfrP+uf0ejMg2Jz4m3w==","i":"BNVZQtVVH5u2Lpmp","d":"5m003w9eGlNxxUeAh813WQ2CgBfVjleu5GA/Mv9woHPTr8oy4IW4chmuIhoSoFg=","n":20000},"b2b4cb5e2a1733201074dae9":{"s":"Ek2ekkaF+2/DApzeultHPw==","i":"FTqYIWma1Hc66uaE","d":"vg45Cxf5/1BHxNPcMJB+Waw6jSff87/vg+D0cDIy7cawttSomyyEvPyCKsIxvgDtNDreIHfdvg==","n":20000},"b68cfc6b89dfe4cea17d8e47":{"s":"wIiB5Ca51IivdaXNvPz7dQ==","i":"DRaLjyotHFgS2MQm","d":"4rl6+ThrpBDMXkncDjiKLvBGaEhX6FQO6oJBjaDnI7XIfWYHlwaOuiK7i+NlOdHeUXY=","n":20000},"b889509036b54c1cc000a68e":{"s":"D0xB1dbfLWRQWLNbg2bzqQ==","i":"3OsgzqEfHE7m65EB","d":"vTz1nWn8kyNqASOO0zdFiadde/zpzxTmsGwRCDBP994xJTTSYu6z6WvTr6QCEB6/E33C","n":20000},"bafba4b4f2dd079f97ddb3cd":{"s":"ySIcTJc3YCfyRZ2nRsrsKQ==","i":"edgtqFuyYk3AdgIO","d":"HmBlmQtCGMzeGWOYJeq4Y+EuzBVb0EJtSDbNwezYuZHep/nS+tt5fT2KYFc2OQ==","n":20000},"bbefb40df3d3e30db090fe6b":{"s":"vodj+vmue0aCgkNETEloRg==","i":"0FVpOpnAOYu9gFD/","d":"G90HgdOWUEx8RAqEbTwtfqnUKAnYqcbKreA6y24bcHnfAuXgAy1O6Os9o+ODCANkAg==","n":20000},"bbf071dd28936fe986388fb6":{"s":"zCnJVSzHbrnXmKwrU0Tmsg==","i":"Ar/1/YjKw3V1skm/","d":"vCDwM+VYotPsWyLs/rF/Qg5yF0fHJt66J6JosHtliY/xxIyY66KhTN/rVypc7A==","n":20000},"bc710bfbb8fe170d14857876":{"s":"uwrmGTld283fVhu1OaI/fw==","i":"LYPAtF+PPW6DL6Hk","d":"emy2+OuBQk9DqZYtDO//xHe8YLxQNnNdOTvYdxPKAKrA901naXS3Kd7GFzTXe6/p/3lP1UY/qhNd","n":20000},"bf44729e297649532f3873b9":{"s":"SmT/42b/6Wd4V7g5Zho2fw==","i":"FW2+cDwBQoo/7KSf","d":"gRYDS5uYXAT5/zZRXwegy3kCpsFzEVrgjUbN9wN92Bo/XYwklj4YkFJ0B+ILjmuJsyJLJJjYu9bESQ==","n":20000},"c47f7da3148c4da4246ffccd":{"s":"7AJ7dXKKtFZqRYHM+qPCUw==","i":"oiM2fv5TkAM5ZUvy","d":"Rx7iyqW79NwiL9lk8I5n8kqsZr1op/RenuUB+PV4wy2TmEl/cwf5lpnQ8h1uvVnVM+cXl8tU/sf0J/o3Y3vU","n":20000},"cbec1cb28d30350f8bc40880":{"s":"9tenuX8SEdLMxnNz6vU2MQ==","i":"POWusAeM/er1g4bi","d":"TodpLrCfZKkiPo6HN0xdfyvBx0QcTBx8H7/TORlwBuo69zcmbICkj6S6bkXhBHIJwoM=","n":20000},"cecf07224072cad247f8e113":{"s":"WwcwatcyVTjb3OBvk6cleA==","i":"m7LyJiTogNZj0t0I","d":"buIbYly+6f6bAHcS1QlSa82OLDzReesbzoE1YhMeKsg2a8M1/ApEOcUwPBA+3shdcXq6pP4m","n":20000},"cf5d74192de3ffe1f6070d4c":{"s":"kTDvlEsNjC4BxzLfxBEHiQ==","i":"zCeWOgjPyuyQKikq","d":"p+Hth4NpWjsLfdisxQRICmlw8EMbD6WO1ze5zN5ASPeInnRlDfJ4fkm/c5w6SXd7Km94Zbs=","n":20000},"d6ad56f0951124cdcea46295":{"s":"j+Sz/ZMxjV5IfDECHHLRrg==","i":"dG7triL94Yk+tWqZ","d":"Q06krSV5C4fZdT+7VFHaWpYKZ+i2Fg2LuNHV9/6nrPsqd1+odEQvY1hVrFJB76ZyJA==","n":20000},"d77c440ec889f06949681c0c":{"s":"Q5PTxASCMGzxb+GU3lCovQ==","i":"LEav28ihPkwBYSLP","d":"HUZcYTYnB2vHLVbjRJTEC4tX7NgZKhiI2EjAruswQu30kxNt7RnPkS9/l4B3NqRK9Q==","n":20000},"dd90fce64a029f66b8ec1608":{"s":"pl3QpgvzjgWsQs6T5Th1oA==","i":"WYPBxFLkoMNZipPk","d":"m2CTypOJkEx2GgZ1ebY7irG6ivULVsc9QWX0Ofm9Waq2GYARQdh7dtunO/WCS8nZNvYLtNIhr4z7","n":20000},"de909cdd7cbaca13098215fa":{"s":"uxouvHLXKuLZeDQhw+5ASA==","i":"t7KkVdTFNz7gGVHF","d":"VWB+oaByYJagJTlq6KgdYghAOqJiJuzL5w/VyrH5Jccupw3JTHn5EqGwShTsj/idGA==","n":20000},"e030b5e562853f1297c1cec7":{"s":"AdBM37Veb9QyznTo6XD8Vw==","i":"zvC5lbMRr3v+D9Fe","d":"mSiCuwmFrPFhEMK96zD8uagfTxp2pg8c0Zk3Ms8D+K/m9N1e2DdhV9JpAcgnXcvrJYKrpJqZXXyR","n":20000},"e1b763430f1a2c5631142aed":{"s":"BT3rswq3X1eitDhTeFi07Q==","i":"jPoPpdhJPQRIwW8y","d":"fruP0nBPwD2GhkzLltIM+oAA72wm6wpo5YdbxQ/xCAunhHl44pICNPSr+4223MRs1dBWk5Y=","n":20000},"e2af7c89eae43878aa15d9e1":{"s":"QEfEO+FJrzY1GdvQSuLvTw==","i":"by0qPs14MptjwUux","d":"hdwcT/rTqPjdY78scqrR332osZYTX5hvYUgfW7J4I8/ObU82lxKM9eWZTH7I3Q6F","n":20000},"e7f49d350d1c71bd743457b2":{"s":"8ByY/ieazP4wYrgreya4UA==","i":"Ug8OoieA2RwP2KDN","d":"3xSA7YFiibUizNXz6X4bpeg27Nq2lJlNAOnoaNn4AK4iizXXjdHg2wasehwnlJYM0nHCTDjRoQ==","n":20000},"ecdbb9c4b0d61018b6e9883f":{"s":"ng0elPc8FYQ8w2YGLgywyg==","i":"qzQDO0uh32uutFfM","d":"/azCKk6L2j7WBm4Oj4h8Nre0l5U/8AJwlyKefWZQb2hMC5Aw7PzZMJqwxhkHv1QMHbiWkyeOuJQOGzHamHjL","n":20000},"eea7b955fb418467bfbd6e7c":{"s":"hpm9nj2/gpbJdfwmX8r5fQ==","i":"knZGyJjj+7fnYpDx","d":"AMwXiNEOGJONlZQM8UY1D4hj7+OYlBxuV3KPESJ1s/3fu6h83rJED72wYHBxfGcCBQabDs9OD9xA690=","n":20000},"efc027b9986cac8b004b6886":{"s":"9+g5qCtJqgcf0VJUXfjd2Q==","i":"6eWnpzhG7drf93QQ","d":"WkJKQrmxW1r1qC7sgdroSOi8J3lFQ1CIudwCrq/RFJ74Qz0ZbvSZ5uI9lukyfO2qBkp6Gg==","n":20000},"f15d72b6e1e983289339ff38":{"s":"YXn9OUutfHcyk9J70Yl1xQ==","i":"mNgYbk0zl1tedx0X","d":"wBOxDLFT+K6daSqALeyKJELVS+HYMfxW4Pk9oDkAjHZ26SbddKtis3nf8sLSB7U=","n":20000},"f3d4bab5187128975bade0c8":{"s":"QpR9oD0CYQ72PeNi4u+u3g==","i":"ZrpZ7fxRObQ0lYs6","d":"9uZDMtdYltuZcpAJ8ZYWlM+CbftmWta278Vj1hRX83M80A0xeJjDOtnw3vSyOxx9tusD","n":20000},"f681fa396ce539a17585fb6e":{"s":"RFGzR8xJOnHMKl+rKlq+kA==","i":"h/nQ51UoBWG04Ve5","d":"cfbRN0NIqinCMIrDudEBV8pEvQH3lWY7K6ZBp5JP649ScgwlY2QjRUbQ6gP/D3KwhllW1ng=","n":20000},"f7590d11927301cfbe17548f":{"s":"6GI/fwWZO7Sf6dojjs+nWA==","i":"Mf2OOGM8G3GbBaEg","d":"mxIJNrS8YDYSR9luXazKTfj88Z7eg63+YhA8jNc6Tlk7kTBmRxxRD/e4s4TJFUqII7zJi2tybIR3D5B/7jO8WA==","n":20000},"fa9abbb98d8befc786b05f1f":{"s":"zqBh7BRBvWwUgn9BiYgfQA==","i":"mGk67+Vml9fUoywb","d":"+D8znNRxxO4VWK0Xnq/762XyJzuZQXdihjwCM6IxY3H0V4r7gmA+hGx8AZP0FAWHl7HJ","n":20000},"fb2492eeee3a78b46bc2dcc5":{"s":"IBB8e9Ytb51QowRBRg7mog==","i":"5JpKButv51xCDQPv","d":"hGor7QFFzN8YUQPOcZqs5HSO7lmcyDCXYyReipYiKfC7MRXzS41jPXb/+eHrq+FrjdXPNmutra04eQ==","n":20000}}, DEPOT_C = {"1CAP EPC1":{"s":"XvqYWAtWreQTBRTdbgkR8g==","i":"VgiwyOt+neM5Fcd3","d":"B6GiBapEJa6We6XJkfO4J828OvN/UVKRBib/D2Tlrz9V1ZHB28Qd3R2I8CpoS+qfZWgInddBXxnEuBUeUi1tp2qu/WsWAw5rLkumGe0=","n":20000},"1CAP EPC2":{"s":"+UcTtpxjEhYDGHUH+y7Mog==","i":"iyjbcdeeuM0KOT6p","d":"GyPVxeGcqZkS0fvOIfzlDugZkt8U7zlBwPks6mIGRkEP2RRjW9xozDC/2BjHF5nn2hrU/oEIwYllQMJEGi76ceTrBYmYVJG2OeKwoHM=","n":20000}}, HCODE = "99643601ceb16940d3d182b85edd81447e2b17440e558ccd847805271bd2ee3f", SEL = "TALBAUT-EVALUATIONS-2026",
     SELI = "TALBAUT-MANUELS-2026", EMPI = "50ae79d44fffb15ab04af58620f9d71071959e55b0509687b12dfe0180ae68ca", TITRE = "TP découverte pH";
 var CID = "tpd_ph_id", CREP = "tpd_ph_rep";
 var $ = function(s){ return document.querySelector(s); };

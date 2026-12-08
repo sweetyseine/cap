@@ -52,7 +52,49 @@ footer{border-top:3px solid var(--ink);padding:14px 20px 16px;display:flex;gap:1
 @media (max-width:1000px){.labo{grid-template-columns:1fr}.grille{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:560px){.grille{grid-template-columns:repeat(3,1fr)}.message .m-cons{font-size:20px}.message .m-res{font-size:18px}.bandeau{padding:20px 16px}main{padding:16px 12px 20px}}
 @media (prefers-reduced-motion:reduce){svg.scene .bt:not(.dis),svg.scene .bar.tourne,svg.scene .bul{animation:none}}
-</style></head>
+</style><!-- STYLE labo realiste (SG16) : debut -->
+<style>
+svg.scene [stroke="#14202b"]:not(text):not(.cab){stroke:#5B7A8C}
+svg.scene [stroke="#14202b"][stroke-width="2"]:not(text):not(.cab){stroke-width:1.2px}
+svg.scene [stroke="#14202b"][stroke-width="2.5"]:not(text):not(.cab){stroke-width:1.4px}
+svg.scene [stroke="#14202b"][stroke-width="3"]:not(text):not(.cab){stroke-width:1.6px}
+svg.scene [stroke="#14202b"][stroke-width="3.5"]:not(text):not(.cab){stroke-width:1.8px}
+svg.scene [stroke="#14202b"][stroke-width="4"]:not(text):not(.cab){stroke-width:2px}
+svg.scene [stroke="#14202b"][stroke-width="4.5"]:not(text):not(.cab){stroke-width:2.2px}
+svg.scene [stroke="#14202b"][stroke-width="5"]:not(text):not(.cab){stroke-width:2.4px}
+svg.scene [stroke="#14202b"][stroke-width="6"]:not(text):not(.cab){stroke-width:2.6px}
+svg.scene .cab{stroke:#2B3640;stroke-width:4.5px}
+svg.scene path[d^="M816 320 V290"]{stroke:#5B7A8C;stroke-width:3px}
+</style>
+<!-- STYLE labo realiste (SG16) : fin -->
+<!-- DEFILE paillasse (TS6) : debut -->
+<style>
+.defile-sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
+.defile-sc>svg.scene{min-width:745px;touch-action:pan-x pan-y}
+@media (max-width:560px){html.integre .ongl{flex-wrap:wrap!important}html.integre .ongl .et.on{flex:1 1 100%!important}}
+</style>
+<script>
+(function(){
+  /* 07/12 : la boîte suit les boutons à chaque changement (nouveau bouton ou bouton qui se déplace),
+     et montre tous les boutons visibles quand ils tiennent dans la boîte */
+  function suivre(){
+    var d = document.querySelector(".defile-sc"); if(!d || d.scrollWidth <= d.clientWidth + 2) return;
+    var sc = d.querySelector("svg.scene"), s = sc.getBoundingClientRect();
+    var vus = [].filter.call(sc.querySelectorAll(".bt"), function(b){ var r = b.getBoundingClientRect(), c = getComputedStyle(b);
+      return r.width > 0 && c.display !== "none" && c.visibility !== "hidden" && +c.opacity > 0 && !b.classList.contains("dis"); });
+    var cle = vus.map(function(b){ var r = b.getBoundingClientRect(); return b.textContent + "@" + Math.round((r.left - s.left) / 12); }).join("|");
+    if(cle === d.dataset.suivi) return; d.dataset.suivi = cle; if(!vus.length) return;
+    var g = Infinity, dr = -Infinity;
+    vus.forEach(function(b){ var r = b.getBoundingClientRect(); g = Math.min(g, r.left); dr = Math.max(dr, r.right); });
+    var z = d.getBoundingClientRect();
+    if(dr - g > z.width - 16){ var r0 = vus[0].getBoundingClientRect(); g = r0.left; dr = r0.right; }
+    if(g < z.left + 8 || dr > z.right - 8) d.scrollTo({left: d.scrollLeft + (g + dr) / 2 - (z.left + z.right) / 2, behavior: "smooth"});
+  }
+  setInterval(suivre, 300);
+})();
+</script>
+<!-- DEFILE paillasse (TS6) : fin -->
+</head>
 <body>
 <header class="bandeau"><p>Sciences CAP · Chimie · La notion de pH</p><h1><span class="badge">Simulation 1</span>L’échelle de pH</h1></header>
 <main id="sim1">
@@ -76,7 +118,7 @@ footer{border-top:3px solid var(--ink);padding:14px 20px 16px;display:flex;gap:1
  </div></section>
  <section class="paillasse">
   <div class="message" role="status" aria-live="polite"></div>
-  <svg class="scene" viewBox="0 -120 1000 680" role="img" aria-label="Paillasse : pH-mètre, bécher sur agitateur magnétique, pissette, bidon de déchets" font-family="Bricolage Grotesque, Segoe UI, sans-serif">
+  <div class="defile-sc"><svg class="scene" viewBox="0 -120 1000 680" role="img" aria-label="Paillasse : pH-mètre, bécher sur agitateur magnétique, pissette, bidon de déchets" font-family="Bricolage Grotesque, Segoe UI, sans-serif">
  <defs>
   <linearGradient id="verre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D7EEF6" stop-opacity=".75"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".25"/><stop offset="1" stop-color="#C9E6F1" stop-opacity=".7"/></linearGradient>
   <linearGradient id="reflet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
@@ -234,7 +276,7 @@ footer{border-top:3px solid var(--ink);padding:14px 20px 16px;display:flex;gap:1
   <rect x="380" y="92" width="142" height="44" rx="22" fill="#C1121F" stroke="#14202b" stroke-width="3"/>
   <text x="451" y="121" text-anchor="middle" font-weight="800" font-size="17" fill="#fff">Vider le bécher</text>
  </g>
-</svg>
+</svg></div>
  </section>
 </div>
 </main>
@@ -492,9 +534,239 @@ footer{border-top:3px solid var(--ink);padding:14px 20px 16px;display:flex;gap:1
 (function(){var G={A:["acide de batterie","tomate","eau pure","blanc d’œuf","déboucheur"],
  B:["suc gastrique","café","lait","médicament contre les brûlures d’estomac","eau de Javel"],
  C:["jus de citron","soda","sang","eau savonneuse","ammoniaque"]};
- var g=(new URLSearchParams(location.search).get("groupe")||"").toUpperCase();if(!G[g])return;
+ var g=((new URLSearchParams(location.search).get("groupe")||(window.frameElement&&window.frameElement.getAttribute("data-groupe")))||"").toUpperCase();if(!G[g])return;
  document.querySelectorAll("#sim1 .carte").forEach(function(c){var n=c.querySelector("span").textContent.trim();if(G[g].indexOf(n)<0)c.classList.add("hors");});
  var t=document.querySelector("#sim1 .produits h2");if(t)t.textContent="Produits du groupe "+g;})();
 
 </script>
+<!-- ADAPTATION tp-simulation : debut -->
+<style>
+/* les etapes en onglets */
+.ongl{display:grid;gap:8px;margin:16px 16px 0}
+.ongl .et{display:flex;align-items:center;gap:8px;border:2.5px solid #B8C7D1;border-radius:14px;padding:8px 10px;background:#F6F9FB;
+  color:#5b6b75;font-size:17px;line-height:1.2;font-family:"Source Sans 3","Segoe UI",sans-serif}
+.ongl .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D5DEE4;color:#14202b;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px}
+.ongl .tx b{color:inherit}
+.ongl .plus{display:block;font-size:16px;font-weight:500;margin-top:2px}
+.ongl .plus b{font-weight:800}
+.ongl .plus:empty{display:none}
+@media (max-width:700px){html:not(.integre) .ongl{grid-template-columns:1fr!important}}
+.ongl .et.on{border-color:#14202b;background:#1F5FA8;color:#fff;box-shadow:3px 3px 0 #14202b}
+.ongl .et.on .n{background:#fff;color:#1F5FA8}
+.ongl .et.fait{border-color:#7fbf9b;background:#EAF6EC;color:#1c6a34}
+.ongl .et.fait .n{background:#1c6a34;color:#fff}
+.finale{margin:12px 16px 0;background:#EAF6EC;border:3px solid #1c6a34;border-radius:16px;padding:12px 18px;text-align:center;
+  font-size:21px;font-weight:600;color:#14202b}
+.finale b{font-weight:800;color:#1c6a34}
+.finale[hidden]{display:none}
+.message{display:none!important}
+/* boutons d'action : bleu canard du badge, texte blanc */
+svg.scene .bt rect{fill:#0F9BAA!important}
+svg.scene .bt text{fill:#fff!important}
+/* un bouton n'apparait que quand on peut cliquer */
+svg.scene .bt.dis{display:none!important}
+/* noms des produits lisibles */
+.carte span{font-size:17px!important}
+.message .m-res{display:none!important}
+.resb .res2{display:none!important}
+.resb .resf{fill:#2E5266!important}
+/* dans la fiche */
+html.integre body{background:transparent}
+html.integre header.bandeau,html.integre footer{display:none}
+html.integre main{max-width:none;padding:14px 16px 10px;background:#fff;border:2.5px solid #14202b;border-radius:20px}
+html.integre .labo{grid-template-columns:1fr;gap:10px}
+html.integre .produits,html.integre .paillasse{border:0;border-radius:0;padding:0}
+html.integre main{padding:10px 12px 8px}
+html.integre .grille{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+html.integre .produits h2{font-size:19px;margin-bottom:8px;padding:2px 18px}
+/* tout tient sur la page (07/12/2026) : cartes basses, onglets sur une ligne, paillasse a la hauteur qui reste */
+html.integre .carte{gap:2px;padding:5px 4px 6px;min-height:0}
+html.integre .carte svg{width:34px;height:34px;flex:none}
+html.integre .carte span{font-size:16px!important;line-height:1.12;text-align:center}
+html.integre .ongl{margin:8px 0 0;gap:6px}
+html.integre .ongl .et{padding:6px 8px;font-size:16px;gap:6px}
+html.integre .ongl .n{width:26px;height:26px;font-size:16px}
+html.integre .finale{margin:8px 0 0;padding:8px 14px;font-size:19px}
+html.integre svg.scene{margin:0 auto}
+html.integre .produits h2{font-size:18px;margin:0 auto 6px;padding:1px 16px;box-shadow:0 3px 0 #9BE3EE}
+html.integre .grille{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+html.integre .carte svg{width:28px;height:28px}
+/* onglets sur une ligne : l'etape en cours en entier, les autres par leur numero */
+html.integre .ongl{display:flex!important}
+html.integre .ongl .et{flex:0 0 auto}
+html.integre .ongl .et.on{flex:1 1 auto}
+html.integre .ongl .et:not(.on) .tx{display:none}
+/* regles du skill sciences-cap (07/12/2026, soir) : consignes en 18 px (TS16), bordures bleues #21579b (SG7) */
+html.integre .ongl .et{font-size:18px}
+html.integre .ongl .n{width:28px;height:28px;font-size:18px}
+html.integre .ongl .plus{font-size:17px}
+html.integre main,html.integre .carte,html.integre .produits h2{border-color:#21579b}
+html.integre .ongl .et.on{border-color:#21579b;box-shadow:3px 3px 0 #21579b}
+html.integre .ongl .et:not(.on):not(.fait){border-color:#21579b}
+svg.scene.vide .gradn{opacity:0;transition:opacity .2s}
+/* les onglets et le message de fin ne touchent pas le trait du haut de la paillasse (elle 07/12 « attention ca se touche ») */
+html.integre .ongl,html.integre .finale{margin-bottom:10px}
+/* M7 : une formule dessinee dans la petite icone d'une carte (« NH3 », 4 px) ne se lit pas : elle est retiree, le nom est ecrit dessous */
+.carte svg text{display:none}
+</style>
+<script>
+(function(){
+  var ONG = [["<b>Cliquer</b> sur un produit", {"choix": "", "remplir": "Le bécher se remplit…"}], ["<b>Plonger</b> la sonde", {"plonger": "", "mesure": "Mesure en cours…"}], ["<b>Lire</b> le pH, <b>compléter</b> le tableau, puis <b>sortir</b> la sonde", {"sortir": ""}], ["<b>Rincer</b> la sonde à l’eau distillée", {"rincer": "", "rincage": "Rinçage en cours…"}], ["<b>Vider</b> et <b>rincer</b> le bécher", {"vider": "<b>Vider</b> le bécher", "vidage": "Le bécher se vide…", "rincerb": "<b>Rincer</b> le bécher à l’eau distillée", "rincageb": "Rinçage du bécher en cours…"}]], FIN = "Les produits du groupe sont testés. <b>Noter</b> les pH dans le tableau.";
+  if(window.frameElement) document.documentElement.classList.add("integre");
+  var msg = document.querySelector(".message"); if(!msg) return;
+  var z = document.createElement("div"); z.className = "ongl"; z.setAttribute("role", "status");
+  z.style.gridTemplateColumns = "repeat(" + ONG.length + ",minmax(0,1fr))";
+  ONG.forEach(function(o, i){ var d = document.createElement("div"); d.className = "et"; d.dataset.e = i + 1;
+    d.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="tx">' + o[0] + '<small class="plus"></small></span>'; z.appendChild(d); });
+  var f = document.createElement("div"); f.className = "finale"; f.hidden = true; f.innerHTML = FIN;
+  msg.parentNode.insertBefore(z, msg); msg.parentNode.insertBefore(f, msg);
+  var vus = {}, avant = "", courant = null;
+  function cartesDuGroupe(){ return [].slice.call(document.querySelectorAll(".carte")).filter(function(c){ return !c.classList.contains("hors"); }); }
+  function maj(){
+    var e = msg.dataset.etape || "choix", n = 0, plus = "";
+    ONG.forEach(function(o, i){ if(e in o[1]){ n = i + 1; plus = o[1][e]; } });
+    var ch = document.querySelector(".carte.choisie");
+    if(e !== "choix" && ch) courant = ch.dataset.i;
+    if(avant && avant !== "choix" && e === "choix" && courant !== null){ vus[courant] = 1; courant = null; }   // un produit vient d'etre fini
+    avant = e;
+    var tous = cartesDuGroupe(), finis = Object.keys(vus).length;
+    var fini = e === "choix" && tous.length && finis >= tous.length;   // tout le groupe est fait : toutes les etapes en vert
+    [].forEach.call(z.children, function(d){ var k = +d.dataset.e; d.classList.toggle("on", !fini && k === n); d.classList.toggle("fait", fini || k < n);
+      d.querySelector(".plus").innerHTML = !fini && k === n ? plus : ""; });
+    f.hidden = !fini;
+  }
+  new MutationObserver(maj).observe(msg, {attributes: true, attributeFilter: ["data-etape"]});
+  maj();
+  /* dans la fiche : la paillasse prend la hauteur qui reste dans la fenetre, pour que tout tienne sur la page */
+  if(window.frameElement){
+    var h2 = document.querySelector(".produits h2"); if(h2) h2.textContent = "Produits à tester";
+    var ajuste = function(){ var sc = document.querySelector("svg.scene"), m = document.querySelector("main"); if(!sc || !m) return;
+      var gr = document.querySelector(".grille"), nc = cartesDuGroupe().length;   // les produits du groupe sur une seule ligne
+      if(gr && nc && nc <= 6){ var co = Math.max(1, Math.min(nc, Math.floor(gr.clientWidth / 125))), rg = Math.ceil(nc / co); co = Math.ceil(nc / rg);
+        gr.style.gridTemplateColumns = "repeat(" + co + ",minmax(0,1fr))"; }   // une ligne si la place suffit, sinon des lignes egales
+      var hb = 0; try{ [].forEach.call(window.parent.document.querySelectorAll("#essaibandeau"), function(b){ hb += b.offsetHeight; }); }catch(e){}
+      var hp = 0; try{ hp = window.parent.innerHeight; }catch(e){} if(!hp) return;
+      var autre = m.getBoundingClientRect().height - sc.getBoundingClientRect().height;
+      var vb = sc.viewBox && sc.viewBox.baseVal, plancher = vb && vb.width ? vb.height * (16.4 / (window.SCENE_MIN || 22)) : 220;   // taille minimale imposee
+      var mh = Math.max(plancher, hp - hb - autre - 125) + "px"; if(sc.style.maxHeight !== mh) sc.style.maxHeight = mh; };
+    addEventListener("load", ajuste); addEventListener("resize", ajuste); setTimeout(ajuste, 300);
+    try{ window.parent.addEventListener("resize", ajuste); }catch(e){}
+    new MutationObserver(function(){ setTimeout(ajuste, 0); }).observe(msg, {attributes: true, attributeFilter: ["data-etape"]});
+  }
+})();
+/* ecritures du dessin : TAILLE MINIMALE imposee (07/12/2026) - toutes au moins 22 unites ; la paillasse ne
+   descend jamais sous l'echelle ou 22 unites = 16 px affiches ; les cadres (pastilles, boutons, etiquettes) s'agrandissent */
+(function(){
+  var sc = document.querySelector("svg.scene"); if(!sc) return;
+  var MIN = 22, NS = "http://www.w3.org/2000/svg";
+  window.SCENE_MIN = MIN;
+  // TS16 (skill sciences-cap) : noms sous le materiel 27 unites, etiquettes des bechers 30
+  var NOM = 27, ETQ = 30, NOMS = {"pH-mètre":1, "sonde":1, "agitateur magnétique":1, "rinçage":1, "Déchets":1, "eau":1, "distillée":1,
+    "tube à essai":1, "coupelle":1, "poubelle":1, "papier pH":1, "agitateur":1, "en verre":1};
+  function txt(p, x, y, s){ var t = document.createElementNS(NS, "text"); t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("font-weight", "800"); t.setAttribute("font-size", NOM);
+    t.setAttribute("fill", "#14202b"); t.textContent = s; p.appendChild(t); return t; }
+  // une seule fois : ce qui se deplace ou se cache
+  [].forEach.call(sc.querySelectorAll("text"), function(t){
+    var k = t.textContent.trim(), a = t.getAttribute("font-size");
+    if(k === "pH" && a === "14"){ t.style.display = "none"; return; }                 // « pH » repete dans chaque case de l'etalon
+    if(k === "eau" || k === "distillée" || k === "acides / bases"){ t.style.display = "none"; return; }
+    if(k === "Déchets"){ t.setAttribute("y", +t.getAttribute("y") + 9); }
+    if(k === "neutre" && t.getAttribute("x") === "838.0"){ t.setAttribute("x", 828); }   // place pour « basique » agrandi
+    if(k === "Échelle de pH"){ var pr = t.previousElementSibling; t.setAttribute("y", +t.getAttribute("y") - 7);   // au-dessus du repere du pH
+      if(pr && pr.tagName.toLowerCase() === "rect") pr.setAttribute("y", +pr.getAttribute("y") - 7); }
+    if(k === "Couleur du papier pH"){ t.setAttribute("x", 642); }                        // loin de « agitateur en verre »
+    if(k === "agitateur magnétique"){ t.setAttribute("x", 470); t.setAttribute("y", 516); t.setAttribute("text-anchor", "middle"); t.setAttribute("fill", "#14202b"); }
+    if(k === "en verre" && t.classList.contains("tl")){ t.setAttribute("y", +t.getAttribute("y") + 11); }
+    // noms agrandis a 27 unites (TS16) : espaces pour ne pas se toucher ni toucher le materiel
+    if(k === "sonde" && t.classList.contains("sl")){ t.setAttribute("x", 530); t.setAttribute("y", 252); }   // sous le cable, a gauche du corps de la sonde
+    if(k === "tube à essai"){ t.setAttribute("x", 440); }
+    if(k === "coupelle"){ t.setAttribute("x", 588); }
+    if(k === "poubelle"){ t.setAttribute("x", 714); }
+    // graduations du becher (TP 1) : les nombres sortent a gauche du verre, l'etiquette du produit (30 unites) ne les cache plus
+    if((k === "50" || k === "150" || k === "250 mL") && t.getAttribute("x") === "430"){ t.setAttribute("x", 384); t.setAttribute("text-anchor", "end"); t.classList.add("gradn"); }
+    // echelle de pH : 0 / 7 / 14 et acide / neutre / basique descendent, le « 7 » ne touche plus le repere vert
+    if(t.closest(".mini") && !t.closest(".rep")){ if(k === "0" || k === "7" || k === "14") t.setAttribute("y", 4);
+      if(k === "acide" || k === "neutre" || k === "basique") t.setAttribute("y", 34); }   // interligne pour la taille agrandie
+  });
+  var mr = sc.querySelector(".mini > rect"); if(mr && mr.getAttribute("height") === "150") mr.setAttribute("height", 166);
+  // de l'air en haut de la paillasse : le bouton du haut et le badge « Echelle de pH » ne touchent plus le trait du cadre (elle 07/12 « attention ca se touche »)
+  if(sc.getAttribute("viewBox") === "0 -120 1000 680"){ sc.setAttribute("viewBox", "0 -138 1000 698");
+    var fd = sc.querySelector('rect[y="-120"][height="680"]'); if(fd){ fd.setAttribute("y", -138); fd.setAttribute("height", 698); } }
+  var pis = sc.querySelector(".pisg");                                                   // le nom de la pissette sous la pissette
+  if(pis){ txt(pis.parentNode, 816, 518, "eau"); txt(pis.parentNode, 816, 546, "distillée"); }
+  function echelle(e){ var m = e.getScreenCTM(), s = sc.getScreenCTM(); return (m && s) ? Math.hypot(m.a, m.b) / Math.hypot(s.a, s.b) : 1; }
+  function etiquette(g){                                                                // l'etiquette du produit, refaite en grand
+    var ts = [].slice.call(g.querySelectorAll("text")), r = g.querySelector("rect"); if(!ts.length || !r || r.dataset.fait === ts.map(function(x){ return x.textContent; }).join("|") + (document.fonts ? document.fonts.status : "")) return;
+    // 30 unites (TS16) ; un nom trop long pour la place prevue dans le becher (entre la paroi et la sonde) descend juste
+    // ce qu'il faut, jamais sous 22 unites
+    // becher (TP 1) : le TEXTE tient entre la paroi (x 405) et la sonde plongee (x 545) ; la sonde peut passer devant le bord du cadre
+    var becher = !g.querySelector("path"), PAD = becher ? 12 : 22, T = ETQ, w0 = 0;
+    ts.forEach(function(x){ x.removeAttribute("textLength"); x.removeAttribute("lengthAdjust"); x.style.fontSize = ETQ + "px"; w0 = Math.max(w0, x.getComputedTextLength()); });
+    // trop long meme a 22 unites (« suc gastrique ») : coupe en deux lignes a l'espace le plus central (l'etiquette est refaite a chaque produit)
+    if(becher && ts.length === 1 && ETQ * 122 / w0 < MIN && ts[0].textContent.trim().indexOf(" ") > 0){
+      var s = ts[0].textContent.trim(), m = s.length / 2, k = -1;
+      for(var j = 0; j < s.length; j++) if(s[j] === " " && (k < 0 || Math.abs(j - m) < Math.abs(k - m))) k = j;
+      var t2 = ts[0].cloneNode(false); ts[0].textContent = s.slice(0, k); t2.textContent = s.slice(k + 1); ts[0].parentNode.appendChild(t2); ts.push(t2);
+      w0 = 0; ts.forEach(function(x){ w0 = Math.max(w0, x.getComputedTextLength()); });
+    }
+    if(becher && w0 > 122) T = Math.max(MIN, Math.floor(ETQ * 122 / w0 * 10) / 10);
+    var lh = T + 3, h = 14 + ts.length * lh, cy = +r.getAttribute("y") + +r.getAttribute("height") / 2, y0 = cy - h / 2, w = 0;
+    ts.forEach(function(x, i){ x.style.fontSize = T + "px"; x.setAttribute("y", y0 + 7 + lh * (i + 1) - 5); w = Math.max(w, x.getComputedTextLength()); });
+    w += PAD; var rx = +r.getAttribute("x"), rw = +r.getAttribute("width"), cx;
+    if(g.querySelector("path")){ var dr = rx + rw; r.setAttribute("x", dr - Math.max(w, rw)); cx = dr - Math.max(w, rw) / 2; }   // relie au tube : bord droit fixe
+    else { if(!r.dataset.rx) r.dataset.rx = rx;   // becher : etiquette collee a la paroi gauche (les nombres sont hors du verre), loin de la sonde
+      var gauche = 399; cx = gauche + w / 2; r.setAttribute("x", gauche);
+    }
+    r.setAttribute("width", becher ? w : Math.max(w, rw)); r.setAttribute("y", y0); r.setAttribute("height", h);
+    ts.forEach(function(x){ x.setAttribute("x", cx); });
+    r.dataset.fait = ts.map(function(x){ return x.textContent; }).join("|") + (document.fonts ? document.fonts.status : "");
+  }
+  function agrandir(){
+    [].forEach.call(sc.querySelectorAll(".etq"), etiquette);
+    [].forEach.call(sc.querySelectorAll("text"), function(t){
+      if(t.style.display === "none") return;
+      var k = echelle(t), u = parseFloat(getComputedStyle(t).fontSize) * k;           // taille en unites de la paillasse
+      var cible = NOMS[t.textContent.trim()] && !t.closest(".etq") ? NOM : MIN;
+      if(u > 0 && u < cible - 0.05) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * cible / u).toFixed(2) + "px";
+    });
+    // les cadres arrondis grandissent pour contenir leurs ecritures (a partir de leur taille d'origine)
+    [].forEach.call(sc.querySelectorAll("rect[rx]"), function(r){
+      if(r.closest(".etq")) return;
+      var o = r.dataset.o; if(!o){ o = r.dataset.o = [r.getAttribute("x"), r.getAttribute("y"), r.getAttribute("width"), r.getAttribute("height")].join(","); }
+      o = o.split(",").map(Number); if(o.some(isNaN)) return;
+      var els = [], n = r.nextElementSibling;                                            // ecritures (et fleche) qui suivent le cadre
+      while(n && n.tagName.toLowerCase() !== "rect"){ els.push(n); n = n.nextElementSibling; }
+      if(!els.some(function(e){ return e.tagName.toLowerCase() === "text"; })) return;
+      var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9, vu = 0;
+      els.forEach(function(t){ var b; try{ b = t.getBBox(); }catch(e){ return; } if(!b.width) return;
+        var cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+        if(cx < o[0] || cx > o[0] + o[2] || cy < o[1] - 6 || cy > o[1] + o[3] + 6) return;   // pas dans ce cadre
+        if(t.tagName.toLowerCase() === "text") vu = 1;
+        x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); });
+      if(!vu) return;
+      var px = 10, py = 3, nx = Math.min(o[0], x1 - px), nr = Math.max(o[0] + o[2], x2 + px), ny = Math.min(o[1], y1 - py), nb = Math.max(o[1] + o[3], y2 + py);
+      r.setAttribute("x", nx); r.setAttribute("width", nr - nx); r.setAttribute("y", ny); r.setAttribute("height", nb - ny);
+    });
+  }
+  // un bouton agrandi ne passe jamais sous l'encadre « Echelle de pH » : on le decale a gauche
+  function ecarter(){
+    var mini = sc.querySelector(".mini > rect"); if(!mini) return; var M = mini.getBoundingClientRect(), k = Math.hypot(sc.getScreenCTM().a, sc.getScreenCTM().b);
+    [].forEach.call(sc.querySelectorAll(".bt"), function(b){
+      var d = b.querySelector(":scope > g.decal"); if(!d){ d = document.createElementNS(NS, "g"); d.setAttribute("class", "decal"); while(b.firstChild) d.appendChild(b.firstChild); b.appendChild(d); }
+      d.removeAttribute("transform"); var B = d.getBoundingClientRect(); if(!B.width) return;
+      if(B.right > M.left - 6 && B.left < M.right && B.bottom > M.top && B.top < M.bottom) d.setAttribute("transform", "translate(" + (-(B.right - M.left + 12) / k).toFixed(1) + ",0)");
+    });
+  }
+  var ag0 = agrandir; agrandir = function(){ ag0(); ecarter(); };
+  agrandir(); window.agrandirEcritures = agrandir;
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(agrandir);
+  var msg = document.querySelector(".message");
+  if(msg) new MutationObserver(function(){ setTimeout(agrandir, 0); setTimeout(agrandir, 700);
+    sc.classList.toggle("vide", msg.dataset.etape === "vidage");   // becher retourne : ses nombres (hors du verre) ne passent pas sur l'echelle de pH
+  }).observe(msg, {attributes: true, attributeFilter: ["data-etape"]});
+})();
+</script>
+<!-- ADAPTATION tp-simulation : fin -->
 </body></html>
