@@ -206,7 +206,20 @@ footer.pied b{font-weight:700!important}
 .cours2 .pl .n{flex:none;background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px}
 .cours2 .pl .tt{flex:1;min-width:0}
 .cours2 .pl .v{flex:none;background:#1D7A33;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
-.cours2 .pl.off .v{background:#e9edef;color:#7a8a93}
+.cours2 .pl.off .v,.cours2 .pl .v.off{background:#e9edef;color:#7a8a93}
+/* la liste des exercices d'un AP (09/12/2026) */
+.cours2.apl .pl a.v{text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px}
+.cours2.apl .pl a.v:hover{filter:brightness(1.12)}
+.cours2.apl .pl .tt{font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:17px}
+.cours2.apl .pl .n{white-space:nowrap}
+/* le titre ne se tasse jamais contre le bouton (erreur vue sur le site TBP, 09/12/2026) :
+   faute de place pour 14 caracteres, le bouton passe a la ligne ; cadre etroit : une colonne */
+.cours2.apl .pl{flex-wrap:wrap}
+.cours2.apl .pl .tt{flex:1 1 14em}
+.cours2.apl .pl .v{margin-left:auto}
+@media (max-width:900px){.cours2.apl{grid-template-columns:minmax(0,1fr)}
+  .cours2.apl .g{max-width:340px}}
+@media (max-width:700px){.cours2.apl .pl .tt{flex-basis:100%}}
 @media (max-width:700px){.cours2{grid-template-columns:minmax(0,1fr);padding:14px 12px 16px}
   .cours2 .pl{flex-wrap:wrap;gap:8px 12px}.cours2 .pl .v{margin-left:auto}
   .cours2 .pl .tt{order:3;flex-basis:100%}}
@@ -270,7 +283,7 @@ footer.pied b{font-weight:700!important}
 // seance (ou d'une partie) a l'autre, « precedente / suivante » en bas, et
 // l'adresse qui change (#s2, #s3-e1, #p1) : le bouton Retour du navigateur
 // revient a l'ecran d'avant, et un lien mene droit a une seance.
-var D = {"c": "#0b5cab", "f": "#e7eff7", "kick": "Chapitre 1", "seances": [{"no": "Séance 1", "titre": "Activité 1 - Les deux ardoises de Ryan", "pdf": "seance-1-eleve.pdf", "img": "seance-1-couverture.png", "unites": [{"id": "s1/Activité 1", "t": "Activité 1 - Les deux ardoises de Ryan", "ok": true, "no": "Séance 1", "src": "correction-seance-1.html"}], "ferme": false, "sans_corr": false}, {"no": "Séance 2", "titre": "Activité 2 - Le bon de commande du client", "pdf": "seance-2-eleve.pdf", "img": "seance-2-couverture.png", "unites": [{"id": "s2/Activité 2", "t": "Activité 2 - Le bon de commande du client", "ok": true, "no": "Séance 2", "src": "correction-seance-2.html"}], "ferme": false, "sans_corr": false}, {"no": "Séance 3", "titre": "Exercice - Passer par l’unité", "pdf": "seance-3-eleve.pdf", "img": "seance-3-couverture.png", "unites": [{"id": "s3/Passer par l’unité", "t": "Exercice - Passer par l’unité", "ok": true, "no": "Séance 3", "src": "correction-seance-3.html"}], "ferme": false, "sans_corr": false, "ligne": "seance-3-en-ligne.html"}, {"no": "AP 1", "titre": "Vérifier la proportionnalité", "pdf": "ap-1-eleve.pdf", "img": "ap-1-couverture.png", "unites": [{"id": "ap1/Exercice 1", "t": "Exercice 1", "ok": true, "no": "AP 1", "src": "correction-ap-1.html#Exercice 1"}, {"id": "ap1/Exercice 2", "t": "Exercice 2", "ok": true, "no": "AP 1", "src": "correction-ap-1.html#Exercice 2"}, {"id": "ap1/Exercice 3", "t": "Exercice 3", "ok": true, "no": "AP 1", "src": "correction-ap-1.html#Exercice 3"}, {"id": "ap1/Exercice 4", "t": "Exercice 4", "ok": true, "no": "AP 1", "src": "correction-ap-1.html#Exercice 4"}], "ferme": false, "sans_corr": false}]};
+var D = {"c": "#0b5cab", "f": "#e7eff7", "kick": "Chapitre 1", "seances": [{"no": "Séance 1", "titre": "Activité 1 - Les deux ardoises de Ryan", "pdf": "seance-1-eleve.pdf", "img": "seance-1-couverture.png", "unites": [{"id": "s1/Activité 1", "t": "Activité 1 - Les deux ardoises de Ryan", "ok": true, "no": "Séance 1", "st": "", "src": "correction-seance-1.html"}], "ferme": false, "sans_corr": false}, {"no": "Séance 2", "titre": "Activité 2 - Le bon de commande du client", "pdf": "seance-2-eleve.pdf", "img": "seance-2-couverture.png", "unites": [{"id": "s2/Activité 2", "t": "Activité 2 - Le bon de commande du client", "ok": true, "no": "Séance 2", "st": "", "src": "correction-seance-2.html"}], "ferme": false, "sans_corr": false}, {"no": "Séance 3", "titre": "Exercice - Passer par l’unité", "pdf": "seance-3-eleve.pdf", "img": "seance-3-couverture.png", "unites": [{"id": "s3/Passer par l’unité", "t": "Exercice - Passer par l’unité", "ok": true, "no": "Séance 3", "st": "", "src": "correction-seance-3.html"}], "ferme": false, "sans_corr": false, "ligne": "seance-3-en-ligne.html"}, {"no": "AP 1", "titre": "Vérifier la proportionnalité", "pdf": "ap-1-eleve.pdf", "img": "ap-1-couverture.png", "unites": [{"id": "ap1/Exercice 1", "t": "Exercice 1", "ok": true, "no": "AP 1", "st": "Les feutres du magasin A", "src": "correction-ap-1.html#Exercice 1"}, {"id": "ap1/Exercice 2", "t": "Exercice 2", "ok": true, "no": "AP 1", "st": "Les feutres du magasin B", "src": "correction-ap-1.html#Exercice 2"}, {"id": "ap1/Exercice 3", "t": "Exercice 3", "ok": true, "no": "AP 1", "st": "La farine des miches de pain", "src": "correction-ap-1.html#Exercice 3"}, {"id": "ap1/Exercice 4", "t": "Exercice 4", "ok": true, "no": "AP 1", "st": "Le périmètre du carré", "src": "correction-ap-1.html#Exercice 4"}], "ferme": false, "sans_corr": false}]};
 var ecrans = {acc: document.getElementById("vac"), sc: document.getElementById("vsc"),
               ex: document.getElementById("vex")};
 function montre(n){ Object.keys(ecrans).forEach(function(k){
@@ -321,6 +334,26 @@ function ongletsSeances(i){
 
 function ecranSeance(i){
   var s = D.seances[i], n = D.seances.length;
+  // plusieurs exercices (AP 1) : comme le site TBP (09/12/2026), un seul cadre, la fiche a
+  // gauche, les exercices en liste a droite, chacun avec son bouton « Correction »
+  if(s.unites.length > 1){
+    var base = "#s" + (i + 1);
+    ecrans.sc.innerHTML = ongletsSeances(i) + bande(s.no, s.titre) +
+      '<div class="cours2 apl" style="--c:' + D.c + ';--f:' + D.f + '"><div class="g"><h2>La fiche</h2>' +
+      '<a class="ap" href="' + s.pdf + '" target="_blank" rel="noopener"><img src="' + s.img +
+      '" alt="Première page de la fiche"></a>' +
+      '<a class="b1" href="' + s.pdf + '" target="_blank" rel="noopener">Ouvrir la fiche</a></div>' +
+      '<div class="d"><h2>Les exercices</h2><div class="pls">' +
+      s.unites.map(function(u, j){
+        return '<div class="pl"><span class="n">' + u.t + '</span><span class="tt">' + (u.st || '') +
+          '</span>' + (u.ok ? '<a class="v" href="' + base + '-e' + (j + 1) + '">Correction</a>'
+                            : '<span class="v off" title="Correction après la séance">Correction</span>') +
+          '</div>'; }).join("") + '</div></div></div>' +
+      suite(i > 0 ? [D.seances[i - 1].no + " : " + D.seances[i - 1].titre, "#s" + i] : null,
+            i < n - 1 ? [D.seances[i + 1].no + " : " + D.seances[i + 1].titre, "#s" + (i + 2)] : null);
+    montre("sc");
+    return;
+  }
   var h = ongletsSeances(i) + bande(s.no, s.titre) +
     '<a class="cv" style="--c:' + D.c + '" href="' + s.pdf +
     '" target="_blank" rel="noopener"><h2>La fiche de la séance</h2><div class="vg">' +
