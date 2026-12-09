@@ -148,14 +148,16 @@ footer.pied b{font-weight:700!important}
 .ongl a.on{background:var(--c);color:#fff}
 .ongl.p{margin-top:-4px}
 .ongl.p a{font-size:13.5px;padding:5px 11px;border-width:2px;border-radius:10px}
-.suite{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}
-.suite a{display:block;text-decoration:none;background:#fff;color:#0d1a22;
-  border:3px solid #12202a;border-radius:16px;padding:12px 16px;
-  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;line-height:1.25}
-.suite a:hover{border-color:var(--c)}
-.suite a small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:0 0 3px}
-.suite a.ap{text-align:right}
+/* 09/12/2026 : « Précédent / Suivant » en simples boutons de navigation, sous un
+   trait : en carte blanche bordée de noir, on croyait voir un exercice de plus */
+.suite{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:26px 0 0;padding:16px 0 0;border-top:2px solid #c9d2d7}
+.suite a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:transparent;
+  color:var(--c);border:2px solid var(--c);border-radius:999px;padding:7px 16px;max-width:100%;
+  font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:16px;line-height:1.25}
+.suite a:hover{background:var(--c);color:#fff}
+.suite a small{font:inherit;font-weight:800;white-space:nowrap}
+.suite a.ap{margin-left:auto;text-align:right}
 /* le titre du chapitre, tout en haut ; avec d'autres chapitres, un clic le
    deroule (16/10/2026) */
 .ttm.top{margin:4px 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -268,7 +270,7 @@ footer.pied b{font-weight:700!important}
 // seance (ou d'une partie) a l'autre, « precedente / suivante » en bas, et
 // l'adresse qui change (#s2, #s3-e1, #p1) : le bouton Retour du navigateur
 // revient a l'ecran d'avant, et un lien mene droit a une seance.
-var D = {"c": "#0f7b6c", "f": "#e7f2f0", "kick": "Chapitre 3", "seances": [{"no": "Séance 1", "titre": "TP 1 - Mesurer le pH avec un pH-mètre (simulation)", "pdf": "seance-1-eleve.pdf", "img": "seance-1-couverture.png", "unites": [{"id": "s1/TP découverte", "t": "TP 1 - Mesurer le pH avec un pH-mètre", "ok": false, "no": "Séance 1", "src": ""}], "ferme": false, "ligne": "seance-1-en-ligne.html"}, {"no": "Séance 2", "titre": "Activité 1 - L’échelle de pH", "pdf": "", "img": "seance-2-couverture.png", "unites": [{"id": "s2/Activité 1 - L’échelle de pH", "t": "Activité 1 - L’échelle de pH", "ok": false, "no": "Séance 2", "src": ""}], "ferme": true}, {"no": "Séance 3", "titre": "Activité 2 partie 1 - Mesurer le pH", "pdf": "", "img": "seance-3-couverture.png", "unites": [{"id": "s3/Activité 2 partie 1 - Mesurer le pH", "t": "Activité 2 partie 1 - Mesurer le pH", "ok": false, "no": "Séance 3", "src": ""}], "ferme": true}, {"no": "Séance 4", "titre": "TP 2 - Mesurer le pH avec le papier pH (simulation)", "pdf": "", "img": "seance-4-couverture.png", "unites": [{"id": "s4/TP 2 - Mesurer le pH avec le papier pH (simulation)", "t": "TP 2 - Mesurer le pH avec le papier pH (simulation)", "ok": false, "no": "Séance 4", "src": ""}], "ferme": true}, {"no": "Séance 5", "titre": "Activité 2 partie 2 - Mesurer le pH (simulation)", "pdf": "", "img": "seance-5-couverture.png", "unites": [{"id": "s5/Activité 2 partie 2 - Mesurer le pH (simulation)", "t": "Activité 2 partie 2 - Mesurer le pH (simulation)", "ok": false, "no": "Séance 5", "src": ""}], "ferme": true}, {"no": "Séance 6", "titre": "TP 3 - Le caractère du vinaigre et de la soude", "pdf": "", "img": "seance-6-couverture.png", "unites": [{"id": "s6/TP 3 - Le caractère du vinaigre et de la soude", "t": "TP 3 - Le caractère du vinaigre et de la soude", "ok": false, "no": "Séance 6", "src": ""}], "ferme": true}, {"no": "Séance 7", "titre": "Exercice 1 - Les indicateurs colorés", "pdf": "", "img": "seance-7-couverture.png", "unites": [{"id": "s7/Exercice 1 - Les indicateurs colorés", "t": "Exercice 1 - Les indicateurs colorés", "ok": false, "no": "Séance 7", "src": ""}], "ferme": true}]};
+var D = {"c": "#0f7b6c", "f": "#e7f2f0", "kick": "Chapitre 3", "seances": [{"no": "Séance 1", "titre": "TP 1 - Mesurer le pH avec un pH-mètre (simulation)", "pdf": "seance-1-eleve.pdf", "img": "seance-1-couverture.png", "unites": [{"id": "s1/TP découverte", "t": "TP 1 - Mesurer le pH avec un pH-mètre", "ok": false, "no": "Séance 1", "src": ""}], "ferme": false, "sans_corr": false, "ligne": "seance-1-en-ligne.html"}, {"no": "Séance 2", "titre": "Activité 1 - L’échelle de pH", "pdf": "", "img": "seance-2-couverture.png", "unites": [{"id": "s2/Activité 1 - L’échelle de pH", "t": "Activité 1 - L’échelle de pH", "ok": false, "no": "Séance 2", "src": ""}], "ferme": true, "sans_corr": false}, {"no": "Séance 3", "titre": "Activité 2 partie 1 - Mesurer le pH", "pdf": "", "img": "seance-3-couverture.png", "unites": [{"id": "s3/Activité 2 partie 1 - Mesurer le pH", "t": "Activité 2 partie 1 - Mesurer le pH", "ok": false, "no": "Séance 3", "src": ""}], "ferme": true, "sans_corr": false}, {"no": "Séance 4", "titre": "TP 2 - Mesurer le pH avec le papier pH (simulation)", "pdf": "", "img": "seance-4-couverture.png", "unites": [{"id": "s4/TP 2 - Mesurer le pH avec le papier pH (simulation)", "t": "TP 2 - Mesurer le pH avec le papier pH (simulation)", "ok": false, "no": "Séance 4", "src": ""}], "ferme": true, "sans_corr": false}, {"no": "Séance 5", "titre": "Activité 2 partie 2 - Mesurer le pH (simulation)", "pdf": "", "img": "seance-5-couverture.png", "unites": [{"id": "s5/Activité 2 partie 2 - Mesurer le pH (simulation)", "t": "Activité 2 partie 2 - Mesurer le pH (simulation)", "ok": false, "no": "Séance 5", "src": ""}], "ferme": true, "sans_corr": false}, {"no": "Séance 6", "titre": "TP 3 - Le caractère du vinaigre et de la soude", "pdf": "", "img": "seance-6-couverture.png", "unites": [{"id": "s6/TP 3 - Le caractère du vinaigre et de la soude", "t": "TP 3 - Le caractère du vinaigre et de la soude", "ok": false, "no": "Séance 6", "src": ""}], "ferme": true, "sans_corr": false}, {"no": "Séance 7", "titre": "Exercice 1 - Les indicateurs colorés", "pdf": "", "img": "seance-7-couverture.png", "unites": [{"id": "s7/Exercice 1 - Les indicateurs colorés", "t": "Exercice 1 - Les indicateurs colorés", "ok": false, "no": "Séance 7", "src": ""}], "ferme": true, "sans_corr": false}]};
 var ecrans = {acc: document.getElementById("vac"), sc: document.getElementById("vsc"),
               ex: document.getElementById("vex")};
 function montre(n){ Object.keys(ecrans).forEach(function(k){
@@ -329,7 +331,7 @@ function ecranSeance(i){
       '<p class="l2">Les exercices</p></div>' +
       '<div class="gr ch3">' + s.unites.map(function(u, j){
         return carte(u, j, D.c, D.f); }).join("") + '</div>'
-      : corrige(s.unites[0])) +
+      : s.unites.length ? corrige(s.unites[0]) : '') +  // fiche méthode : rien à corriger (09/12/2026)
     suite(i > 0 ? [D.seances[i - 1].no + " : " + D.seances[i - 1].titre, "#s" + i] : null,
           i < n - 1 ? [D.seances[i + 1].no + " : " + D.seances[i + 1].titre, "#s" + (i + 2)] : null);
   ecrans.sc.innerHTML = h;
