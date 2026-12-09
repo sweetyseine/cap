@@ -1,0 +1,2756 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch1 - Exercices - Passer par l'unité · corrigé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#0d1a22;--ink2:#0d1a22;--mut:#0d1a22;
+  --line:#9fb0bb;--line2:#5d707b;--cy:#00A5BF;--cy-d:#00778a;--cy-l:#e2f6fa;
+  --vi:#7C4BD8;--or:#FFB627;--ve:#2f7f2f;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:16.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;
+  letter-spacing:-.02em;margin:0}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 120px}
+
+.tete{background:linear-gradient(150deg,#dcf2f8 0%,#e8e3fb 58%,#fdeee6 100%);
+  border-radius:0 0 24px 24px;padding:30px 34px 26px;margin:0 0 24px}
+.tete .kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.tete h1{font-size:clamp(24px,3.4vw,36px);line-height:1.08;margin:0 0 6px}
+.tete .sub{font-size:17px;color:var(--cy-d);font-weight:600;margin:0}
+.ident{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 0}
+.ident>div{flex:1 1 200px}
+.ident label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin:0 0 5px 10px}
+.ident input{width:100%;font:inherit;font-size:17px;padding:11px 14px;border:2px solid #fff;
+  border-radius:12px;background:rgba(255,255,255,.75);color:var(--ink)}
+.ident input:focus{outline:none;border-color:var(--cy);background:#fff}
+/* page du code : le nom reconnu, et de quoi en changer */
+#idw .qui{margin:0 0 16px;font-size:15.5px;color:var(--ink)}
+#idw .qui b{font-weight:700}
+#idw .qui button{font:inherit;font-size:14px;font-weight:600;color:var(--cy-d);
+  background:none;border:0;border-bottom:1.5px solid var(--cy-d);padding:0 0 1px;
+  margin-left:6px;cursor:pointer}
+#idw .qui button:hover{color:var(--ink)}
+
+/* changer d'eleve sur un poste partage, ou reprendre un nom mal saisi */
+.pasmoi{flex:0 0 auto;align-self:flex-end;font:inherit;font-size:13.5px;font-weight:600;
+  color:var(--cy-d);background:none;border:0;border-bottom:1.5px solid var(--cy-d);
+  padding:0 0 2px;margin:0 0 12px;cursor:pointer}
+.pasmoi:hover{color:var(--ink)}
+@media print{.pasmoi{display:none}}
+
+.cons{background:var(--card);border-radius:var(--r);padding:18px 22px;margin:0 0 22px;
+  box-shadow:0 1px 2px rgba(13,26,34,.05),0 10px 30px -18px rgba(13,26,34,.4);
+  border-left:5px solid var(--or)}
+.cons h3{font-size:16px;margin:0 0 8px}
+.cons ol{margin:0;padding-left:20px;font-size:15px;color:var(--ink2)}
+.cons li{margin:0 0 5px}
+
+/* l'etiquette d'une zone de reponse : Calculs, Phrase reponse */
+.zlb{margin:14px 0 4px;font-size:13.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--cy-d)}
+
+/* les touches du clavier, dessinees */
+.tch{display:inline-flex;align-items:center;gap:5px;vertical-align:-2px;margin:0 2px}
+.tch .k{display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;padding:0 7px;border-radius:6px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;
+  color:var(--ink);background:linear-gradient(#fff,#eef3f6);
+  border:1px solid #9fb2bd;border-bottom-width:3px;border-bottom-color:#7d95a3;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+.tch .pl{font-size:12px;color:var(--ink2);font-weight:600}
+.tch .k svg{display:block}
+
+.exo{background:var(--card);border-radius:var(--r);margin:0 0 20px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(13,26,34,.05),0 10px 30px -18px rgba(13,26,34,.4)}
+.exo-h{display:flex;align-items:center;gap:12px;padding:15px 24px;background:#fbfdfe;
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+.exo-t{flex:1 1 auto;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px}
+.etat{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;background:#eef3f6;color:var(--mut);border-radius:20px;padding:4px 12px}
+.etat.ok{background:#eaf8ea;color:var(--ve)}
+.exo-c{padding:22px 24px 6px}
+.exo-f{padding:16px 24px 20px;border-top:1px solid var(--line);display:flex;
+  align-items:center;gap:14px;flex-wrap:wrap}
+.env{border:0;background:var(--cy-d);color:#fff;border-radius:12px;padding:11px 20px;
+  font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.16s}
+.env:hover{background:#006373;transform:translateY(-1px)}
+.note-env{font-size:13.5px;color:var(--ve);flex:1 1 200px}
+
+.sit{background:linear-gradient(120deg,#efe8fd,#f7f3fe);border-radius:12px;padding:15px 18px;margin:0 0 16px}
+.sit .lb{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:#5b32ab;margin:0 0 5px}
+.sit p{margin:0 0 10px;font-size:15.5px}
+.sit p:last-child{margin:0}
+p.pb{margin:14px 0 0;background:var(--cy-l);border-left:4px solid var(--cy);
+  border-radius:10px;padding:10px 14px;font-size:15.5px}
+p.en{margin:0 0 12px}
+.serie{font-family:"IBM Plex Mono",monospace;font-size:14.5px;background:#f5f8fa;border-radius:12px;
+  padding:13px 17px;color:var(--ink2);line-height:1.85;margin:0 0 14px}
+.cmp{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:#efe8fd;color:#5b32ab;border-radius:20px;padding:2px 9px;margin-right:7px;display:inline-block}
+.crit,.ccf{background:#fff8ea;border:1px solid #f0dcb0;border-radius:12px;padding:14px 18px;margin:0 0 14px}
+.crit>b,.ccf>b{display:block;color:#8a5c05;font-weight:700;margin-bottom:8px}
+.crit ol,.crit ul,.ccf ul{margin:0;padding-left:20px}
+.crit li,.ccf li{margin:0 0 5px;font-size:15px}
+.dbl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 14px}
+.dlb{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;background:#8FBE1F;color:#2c3d05;border-radius:20px;padding:3px 11px;
+  margin-bottom:8px;font-weight:600}
+pre.code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.75;background:#132734;
+  color:#e6f1f5;border-radius:12px;padding:15px 18px;overflow-x:auto;margin:12px 0;white-space:pre}
+.alerte{display:none}
+
+.q{margin:0 0 20px;padding:0 0 18px;border-bottom:1px dashed var(--line2)}
+.q:last-child{border-bottom:0}
+.q-h{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.q-n{flex:1 1 300px;font-weight:600;font-size:16px;line-height:1.4}
+.q-n .qn{color:var(--cy-d);font-weight:700}
+.coef{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;
+  background:#eef3f6;color:var(--ink2);border-radius:20px;padding:3px 10px;white-space:nowrap}
+textarea{width:100%;font:inherit;font-size:16px;padding:12px 15px;border:2px solid var(--line2);
+  border-radius:12px;background:#fbfdfe;resize:vertical;color:var(--ink);line-height:1.6}
+textarea:focus{outline:none;border-color:var(--cy);background:#fff;box-shadow:0 0 0 4px var(--cy-l)}
+textarea.plein{border-color:var(--cy)}
+
+.tw{overflow-x:auto;overflow-y:hidden;margin:0 0 14px;border:1.5px solid #bcdbe7;border-radius:18px;
+  background:#fff;box-shadow:0 3px 14px -8px rgba(13,26,34,.35)}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;font-size:15px}
+th,td{border-bottom:1px solid #cfe2ea;border-right:1px solid #dceaf1;padding:10px 13px;text-align:left}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{background:linear-gradient(180deg,#e3f4fa,#d2ecf5);font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#0c4a58;font-weight:700;
+  border-bottom:2px solid #9ed2e3;border-right-color:#b6d9e6}
+tbody tr:nth-child(even){background:#f5fbfd}
+tbody th{background:#eef6fa;color:#123a46;font-weight:700;border-right-color:#cbe3ec}
+tbody tr:nth-child(even) th{background:#e8f2f7}
+table.num td,table.num th:not(:first-child){text-align:center}
+td.v{background:#fff8e6;padding:0}
+input.tc{width:100%;min-width:74px;font:inherit;font-size:16px;text-align:center;padding:12px 6px;
+  border:1px dashed #c79320;border-radius:8px;background:transparent;color:var(--ink)}
+input.tc:focus{outline:2px solid var(--cy);outline-offset:-2px;background:var(--cy-l);border-color:transparent}
+input.tc.plein{background:#f2fbfd;font-weight:600;border-style:solid;border-color:#9ed2e3}
+
+.zone{border:2.5px dashed var(--line2);border-radius:12px;background:#fbfdfe;padding:26px 20px;
+  text-align:center;cursor:pointer;transition:.18s;min-height:110px;display:grid;
+  place-content:center;gap:6px}
+.zone:hover,.zone:focus{border-color:var(--cy);background:var(--cy-l);outline:none}
+.zone p{margin:0;font-size:15px;color:var(--ink2)}
+.zone .rappel{font-size:13px;color:var(--mut)}
+.zone.pleine{padding:10px;border-style:solid;border-color:var(--cy);background:#fff;display:block}
+.zone img{max-width:100%;border-radius:8px;display:block;margin:0 auto;cursor:zoom-in}
+
+/* coup de pouce : le rappel technique, sous la question qui le demande */
+.cdp{background:linear-gradient(140deg,#eafaf0,#f5fdf8);border:1px solid #7fbf9b;
+  border-left:5px solid #1f7a4d;border-radius:12px;padding:11px 16px;margin:10px 0 8px}
+.cdp .lb{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.15em;text-transform:uppercase;background:#1f7a4d;color:#fff;
+  border-radius:20px;padding:3px 11px;margin-bottom:7px}
+.cdp p{margin:0;font-size:15.5px;color:var(--ink)}
+
+.aide{background:linear-gradient(140deg,#eafaf0,#f5fdf8);border:1px solid #c8e9d6;
+  border-radius:var(--r);padding:18px 22px;margin:0 0 20px}
+.aide .lb{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.15em;text-transform:uppercase;background:#1f7a4d;color:#fff;
+  border-radius:20px;padding:3px 11px;margin-bottom:9px}
+.aide h3{font-size:17px;margin:0 0 10px}
+.aide ul{margin:0;padding-left:20px}
+.aide .fx,.aide code{font-family:"IBM Plex Mono",monospace;font-size:14px;background:#1f7a4d;
+  color:#fff;border-radius:6px;padding:2px 9px;display:inline-block}
+.rsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px}
+.rs{background:#fff;border:1px solid #d5ecdf;border-radius:11px;padding:11px 13px}
+.rs b{display:block;font-size:14.5px}
+.rs span{font-size:13px;color:var(--mut)}
+
+svg.gr{width:100%;height:auto;display:block;max-width:460px;margin:0 auto 14px}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.q4 .it{background:#fbfdfe;border:1px solid var(--line2);border-radius:12px;padding:12px}
+.q4 .hd{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.q4 .l{font-weight:700;color:var(--cy-d)}
+.q4 .z{flex:1 1 auto;height:26px;border-bottom:1.5px solid var(--line2)}
+
+.auto{position:fixed;right:16px;bottom:16px;background:rgba(13,26,34,.86);color:#fff;
+  border-radius:12px;padding:8px 14px;font-size:12.5px;z-index:60}
+.loupe{position:fixed;inset:0;background:rgba(13,26,34,.9);z-index:200;display:none;
+  place-items:center;padding:30px;cursor:zoom-out}
+.loupe.on{display:grid}
+.loupe img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:760px){.q4,.dbl{grid-template-columns:1fr}}
+.avf{display:none!important}
+.outn{margin:14px 0 0;background:#fbfdfe;border:1px solid #5f9fb4;border-radius:14px;padding:12px 18px 14px}
+.outn>.et{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:700;color:#00778a;margin-bottom:6px}
+.outn ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.outn li{margin:0}
+.outn a{display:inline-block;text-decoration:none;font-size:14.5px;font-weight:600;color:#00778a;
+  background:#e2f6fa;border:1px solid #7fc9d9;border-radius:20px;padding:6px 14px}
+.outn a:hover{background:#00778a;color:#fff;border-color:#00778a}
+.prop{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prop li{background:#f4f8fa;border:1px solid #cfdae1;border-radius:10px;padding:8px 12px;font-size:15px}
+.prop li b{color:#00778a;margin-right:6px}
+@media(max-width:640px){.prop{grid-template-columns:1fr}}
+/* Un QCM sans encadre de reponse : l'eleve clique sa proposition. Le fichier
+   n'est pas une feuille de papier ; la reponse se choisit, elle ne se recopie pas. */
+.chx{list-style:none;margin:12px 0 2px;padding:0;display:grid;
+  grid-template-columns:1fr 1fr;gap:8px}
+.chx li{margin:0}
+.ch-e{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;
+  font-size:15px;cursor:pointer;background:#f4f8fa;border:1.6px solid #cfdae1;
+  border-radius:10px;padding:8px 12px}
+.ch-e:hover{border-color:#00A5BF;background:#eaf7fb}
+.ch-e b{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;
+  border-radius:8px;background:#e2eaef;color:#00778a;font-size:14.5px}
+.ch-e.on{border-color:#00A5BF;background:#e2f6fa;box-shadow:inset 0 0 0 1.4px #00A5BF}
+.ch-e.on b{background:#00778a;color:#fff}
+@media(max-width:640px){.chx{grid-template-columns:1fr}}
+.exo.verrou .exo-f{display:none}
+.vbx{padding:22px 4px 8px;text-align:center}
+.vbx .vt{margin:0 0 14px;font-size:16px;color:#0d1a22}
+.vin{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.vin input{width:150px;font:inherit;font-size:22px;letter-spacing:.22em;text-align:center;
+  text-transform:uppercase;padding:10px 12px;border:2px solid #cfdae1;border-radius:12px;background:#fbfdfe}
+.vin input:focus{outline:none;border-color:#00A5BF;background:#fff}
+.vin button{font:inherit;font-weight:700;font-size:16px;padding:10px 22px;border:0;border-radius:12px;
+  background:#00778a;color:#fff;cursor:pointer}
+.vin button:hover{filter:brightness(1.1)}
+.vbx .vm{margin:12px 0 0;color:#a5281b;font-weight:600;min-height:20px}
+.exo.verrou .exo-h .exo-t:before{content:"\1F512  ";font-size:15px}
+.cslg{margin:14px 0 0;background:#f2f8fb;border:1px solid #5f9fb4;border-left:5px solid #00A5BF;border-radius:12px;padding:12px 18px;font-size:15.5px;color:#0d1a22}
+.cslg b{color:#00778a}
+.cslg ul{margin:6px 0 0;padding-left:20px}
+.cslg li{margin:3px 0}
+.prop-pied{max-width:1000px;margin:30px auto 0;padding:16px 22px 34px;border-top:1px solid #b9c8d1}
+.prop-pied .crs{margin:0 0 4px;font-size:15px;color:#2E5266;font-weight:700}
+.barre-b .col-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.barre-b .msg-s{font-size:13px;color:#2f7d32;font-weight:700;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre-b .dos{display:flex;align-items:baseline;gap:8px;font-size:12px;color:#0d1a22;white-space:nowrap}
+#nomDossier{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+#bDossier{border:0;background:none;padding:0;font:inherit;font-size:12px;color:#00778a;text-decoration:underline;cursor:pointer}
+.barre-b .auto{position:static;background:none;color:#0d1a22;padding:0;z-index:auto;white-space:nowrap}
+.barre-b{position:fixed;right:16px;bottom:14px;z-index:70;display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.95);border:1px solid #b9c8d1;border-radius:12px;padding:8px 12px;
+  box-shadow:0 6px 22px -10px rgba(13,26,34,.45)}
+#bSauver{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:9px;padding:9px 16px;
+  background:#2E5266;color:#fff;cursor:pointer}
+#bSauver:hover{background:#1e3a49}
+#bSauver:disabled{opacity:.5;cursor:default}
+body:not(.identifie) .barre-b{display:none}
+body.copie .barre-b{display:none}
+@media print{.barre-b{display:none}}
+.note-env.encours{color:#8a5c05;font-weight:600}
+.note-env.ok{color:#2f7d32;font-weight:700}
+.note-env.att{color:#0d1a22;line-height:1.5}
+.note-env .lien-depot{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:9px;background:#00778a;color:#fff;font-weight:700;text-decoration:none}
+.note-env .lien-depot:hover{background:#005d6c}
+.prop-pied .src{margin:0;font-size:13px;color:#0d1a22;font-weight:600}
+.prop-pied .adp{display:block;margin:3px 0 0;font-size:12px;color:#0d1a22}
+@media print{.env,.auto,.exo-f{display:none}}
+
+/* ---------- écran d'identification ---------- */
+body:not(.identifie) .tete,body:not(.identifie) .wrap,body:not(.identifie) .auto,
+body:not(.identifie) .prop-pied{display:none}
+body.identifie #idw{display:none}
+#idw{position:fixed;inset:0;background:linear-gradient(150deg,#dcf1f7,#f3eefd 55%,#fde3de);
+  display:flex;align-items:center;justify-content:center;padding:22px;z-index:50}
+#idw .bx{background:#fff;border:1px solid #b9c8d1;border-radius:20px;max-width:620px;width:100%;
+  padding:30px 34px;box-shadow:0 24px 60px -28px rgba(13,26,34,.5)}
+#idw h2{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:25px;color:#0d1a22}
+#idw .sst{margin:0 0 20px;color:#0d1a22;font-size:16px}
+#idw label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:#00778a;font-weight:600;margin:0 0 6px}
+#idw .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#idw input{width:100%;font:inherit;font-size:18px;padding:11px 14px;border:2px solid #cfdae1;
+  border-radius:12px;background:#fbfdfe;color:#0d1a22}
+#idw input:focus{outline:none;border-color:#00A5BF;background:#fff}
+#idw button.pr{margin-top:18px;font:inherit;font-weight:700;font-size:16px;padding:12px 24px;
+  border:0;border-radius:12px;background:#00778a;color:#fff;cursor:pointer}
+#idw button.pr:hover{filter:brightness(1.1)}
+#idw .ch{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#idw .ch button{font:inherit;font-weight:600;font-size:15px;padding:10px 18px;border:2px solid #00A5BF;
+  border-radius:12px;background:#fff;color:#00778a;cursor:pointer}
+#idw .ch button:hover{background:#e2f6fa}
+#idw .ch button.no{border-color:#cfdae1;color:#0d1a22}
+#idw .msg{margin-top:16px;font-size:16px;color:#0d1a22;background:#fff6e6;border-left:4px solid #FFB627;
+  border-radius:12px;padding:12px 16px}
+#idw .msg.err{background:#fdecea;border-left-color:#FF6B5B}
+#idw .et{display:none}
+#idw .et.on{display:block}
+.nom-fixe input,#nom[readonly],#prenom[readonly]{background:#eef3f6;font-weight:700}
+
+/* Le titre d'un relevé et son décompte : sans ces règles, « … ont été
+   ramassées » et « 20 valeurs » se collaient l'un à l'autre. Elles
+   n'existaient que dans la feuille de style du manuel. */
+.rlv-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.rlv-h b{font-size:14.5px;color:#3c5410}
+.rlv-h span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:#5d707b}
+
+/* l'exercice d'association : les quatre figures, chacune avec sa ligne */
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.asi{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:#fff;
+  position:relative}
+.asi .asl{position:absolute;top:10px;left:12px;font-family:"IBM Plex Mono",monospace;
+  font-weight:700;font-size:13px;color:var(--cy-d)}
+.asi svg,.asi .gr{width:100%;height:auto;max-height:150px;display:block;margin:6px auto 8px}
+@media(max-width:760px){.asg{grid-template-columns:1fr}}
+
+/* ══════ présentation commune à la fiche de l'élève et à celle du professeur ══════
+   Ces règles ont d'abord été écrites pour le corrigé, puis validées, puis
+   ramenées ici : les deux fiches doivent se ressembler. Le 14/09/2026. */
+
+/* Objectif, Situation, Document : chacun son cadre, son onglet, sa couleur.
+   Empilés sous deux étiquettes de 9,5 px dans un seul bloc, on ne voyait plus
+   où l'un finissait ni que c'était un titre. */
+.ong{position:relative;border-radius:0 14px 14px 14px;padding:15px 20px 14px;
+  margin:34px 0 16px;border:1px solid}
+.ong>.lb{position:absolute;top:-25px;left:-1px;display:inline-block;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.02em;color:#fff;background:none;
+  border-radius:10px 10px 0 0;padding:5px 18px 4px;margin:0}
+.ong p{margin:0 0 9px;font-size:16px}
+.ong p:last-child{margin:0}
+.ong.obj{background:#f4f0fe;border-color:#7c4bd8}
+.ong.obj>.lb{background:#7c4bd8}
+.ong.situ{background:#eaf7fb;border-color:#00778a}
+.ong.situ>.lb{background:#00778a}
+.ong.docu{background:#f4f7f9;border-color:#2E5266}
+.ong.docu>.lb{background:#2E5266}
+.ong.docu .dtit{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:16px;color:#2E5266;margin:0 0 10px}
+.ong.docu .tw{margin:0}
+.exo-c>.ong:first-child{margin-top:28px}
+
+/* Le mode d'emploi de l'envoi se lit JUSTE AU-DESSUS du bouton qu'il décrit,
+   sur toute la largeur : en tête du fichier, loin de lui, personne ne le
+   lisait, et à côté de lui il était à l'étroit. */
+.exo-f{display:block;padding-top:26px}
+.note-env{display:block;margin:10px 0 0}
+.env{display:block;margin:14px 0 0}
+.aenv{position:relative;margin:0;
+  background:#f4f7f9;border:1px solid #2E5266;border-radius:0 14px 14px 14px;
+  padding:14px 18px 12px}
+.aenv>.lb{position:absolute;top:-25px;left:-1px;display:inline-block;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;font-size:13px;
+  color:#fff;background:#2E5266;border-radius:10px 10px 0 0;padding:5px 15px 4px}
+.aenv ol{margin:0;padding-left:20px}
+.aenv li{margin:0 0 7px;font-size:14.5px;line-height:1.5}
+.aenv li:last-child{margin-bottom:0}
+
+/* ══════ la calculatrice ══════
+   Pour les petits calculs d'une fiche : quatre opérations, le pourcentage, et
+   rien d'autre. Elle s'ouvre par un bouton en bas à gauche et se range d'un
+   clic. Elle n'écrit dans aucune réponse : l'élève recopie son calcul. */
+.calc-b{position:fixed;left:16px;bottom:16px;z-index:55;font:inherit;font-size:14.5px;
+  font-weight:700;cursor:pointer;background:#fff;color:#2E5266;border:1px solid #b9c8d1;
+  border-radius:24px;padding:10px 20px;box-shadow:0 4px 16px -6px rgba(13,26,34,.4)}
+.calc-b:hover{background:#eef3f6}
+.calc-b.on{background:#2E5266;color:#fff;border-color:#2E5266}
+.calc{position:fixed;left:16px;bottom:64px;z-index:56;width:264px;background:#fff;
+  border:1px solid #b9c8d1;border-radius:18px;padding:12px;
+  box-shadow:0 14px 40px -12px rgba(13,26,34,.5)}
+.calc-h{display:flex;align-items:center;justify-content:space-between;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;font-size:14px;
+  color:#2E5266;margin:0 2px 8px}
+.calc-h button{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;
+  color:#55666f;padding:0 4px}
+.calc-e{display:block;background:#f4f7f9;border:1px solid #cfd9df;border-radius:12px;
+  padding:12px 14px;text-align:right;font-family:"IBM Plex Mono",monospace;
+  font-size:24px;font-weight:600;color:#0d1a22;margin:0 0 10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-t{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calc-t button{font:inherit;font-size:17px;font-weight:600;cursor:pointer;
+  background:#f4f7f9;color:#0d1a22;border:1px solid #dbe4e9;border-radius:12px;
+  padding:11px 0;transition:.12s}
+.calc-t button:hover{background:#e6edf1}
+.calc-t button.frappe{background:#bfe3ec;transform:scale(.94)}
+.calc-t button.o.frappe{background:#9fd6e3}
+.calc-t button.e.frappe{background:#005d6c}
+.calc-a{margin:9px 2px 0;font-size:11.5px;color:#6b7d88;text-align:center}
+/* Le titre d'un tableau : un tableau sans titre ne dit pas ce qu'il montre. */
+p.ttab{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:16px;color:#2E5266;margin:0 0 8px}
+p.ttab + .tw{margin-top:0}
+
+/* La zone de réponse grandit avec la réponse : pas de barre de défilement
+   dans un petit cadre, l'élève relit tout ce qu'il a écrit. */
+textarea[data-r]{overflow-y:hidden;resize:vertical}
+.calc-t button.o{background:#e6f5f9;color:#00778a;border-color:#a9d7e3}
+.calc-t button.g{background:#f0f2f4;color:#55666f;font-size:15px}
+.calc-t button.e{background:#00778a;color:#fff;border-color:#00778a}
+.calc-t button.l{grid-column:span 2}
+@media print{.calc,.calc-b{display:none!important}}
+
+/* La consigne de travail, en tête du fichier : même onglet, même bordure que
+   Objectif, Situation et Document. Son cadre à filet orange ne ressemblait à
+   rien d'autre dans la page. */
+.ong.cons{background:#fffaf0;border-color:#c98a10;box-shadow:none;padding:15px 20px 14px}
+.ong.cons>.lb{background:#c98a10}
+.cons-t{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:16px;color:#7a5205;margin:0 0 8px}
+.ong.cons ul{margin:0;padding-left:20px}
+.ong.cons li{margin:0 0 7px;font-size:16px;color:var(--ink)}
+.ong.cons li:last-child{margin-bottom:0}
+
+/* La compétence s'écrit en bleu, gras, italique, devant la question - règle
+   absolue 2, celle du document papier. Elle était une pastille en petites
+   capitales monospace : deux écritures pour la même chose. */
+.cmp{font-family:inherit;font-size:inherit;font-style:italic;font-weight:700;
+  color:#1B6CA8;background:none;text-transform:none;letter-spacing:0;
+  border-radius:0;padding:0;margin-right:4px;display:inline}
+.cmp::after{content:"."}
+
+/* Les titres de bloc se lisent : ils s'écrivaient en 9,5 px alors qu'ils
+   annoncent ce qui suit. */
+.aide .lb{font-size:12.5px;font-weight:700;letter-spacing:.09em;padding:4px 13px;
+  margin-bottom:10px}
+.aide h3{font-size:19px}
+p.pb{font-size:16.5px;margin:22px 0 4px}
+p.pb b{font-size:16.5px}
+
+/* De l'air entre les encadrés : tout se touchait, la question collait à ce qui
+   la précédait et on ne voyait plus où l'un finissait. */
+/* Le trait pointillé entre deux questions ressemblait à une ligne d'écriture
+   alors qu'on écrit dans l'encadré : il ne servait à rien et trompait. C'est
+   l'espace qui sépare les questions. */
+.q{margin:0 0 4px;padding:16px 0 10px;border-bottom:0}
+.q:first-child{padding-top:6px}
+.q>.q-h{margin:0 0 11px}
+.exo-c>.tw,.exo-c>figure{margin:20px 0}
+
+/* ================= constructeur de diagramme ================= */
+.cgr{background:#fff;border:2px solid #5d9db6;border-radius:18px;padding:16px 18px 18px;margin:12px 0}
+.cgr-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.cgr-hd .et{background:#0c4a58;color:#fff;border-radius:20px;padding:4px 13px;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:700}
+.cgr-ai{font-size:13.5px;color:var(--mut)}
+.cgr .tw{margin:0 0 12px}
+.cgr-c0{background:#eef6fa;text-align:left!important;white-space:nowrap}
+/* Les titres que l'élève écrit : celui du graphique, et le nom de chaque axe. */
+.cgr-ti{display:grid;gap:10px;margin:12px 0 0}
+.cgr-ax{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* display:grid l'emporte sur l'attribut hidden : il faut le dire. */
+.cgr-ax[hidden]{display:none}
+.cgr-ti label{display:block}
+.cgr-ti label span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.11em;text-transform:uppercase;color:#55666f;margin:0 0 4px}
+input.gti{width:100%;border:1px dashed #c79320;border-radius:10px;background:#fff8e6;
+  padding:9px 12px;font:inherit;font-size:15px;color:#0d1a22}
+/* Dans le tableau, le nom de la ligne reprend ce qui est écrit dans le champ
+   de l'axe des ordonnées, à la place de l'ancien « Valeur ». */
+.ylabm{display:block;font-weight:700;text-align:left;min-width:170px}
+.ylabm.vide{font-weight:400;font-style:italic;color:#8a99a3}
+input.gti:focus{outline:2px solid var(--cy);outline-offset:-2px;background:#fff}
+input.gti.plein{background:#f2fbfd;border-style:solid;border-color:#9ed2e3}
+.cgr.fige input.gti{pointer-events:none;background:#f2fbfd;border-style:solid;border-color:#9ed2e3}
+@media(max-width:620px){.cgr-ax{grid-template-columns:1fr}}
+
+input.gv{width:100%;min-width:64px;border:1px dashed #c79320;border-radius:8px;background:#fff8e6;
+  font:inherit;font-size:16px;font-weight:600;text-align:center;padding:9px 4px;color:var(--ink)}
+input.gv:focus{outline:2px solid var(--cy);outline-offset:-2px;background:#fff}
+input.gv.plein{background:#f2fbfd;border-style:solid;border-color:#9ed2e3}
+.cgr-tb td{padding:6px}
+.cgr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.gt{border:1.5px solid var(--line2);background:#fff;color:var(--ink2);border-radius:11px;
+  padding:8px 15px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.16s}
+.gt:hover{border-color:var(--cy);color:var(--cy-d);background:var(--cy-l)}
+.gt.on{background:var(--cy);border-color:var(--cy);color:#fff}
+.cgr-msg{font-size:13px;color:var(--mut);margin-left:auto}
+.cgr-vue{min-height:120px;display:grid;place-items:center;background:#f7fbfd;border-radius:14px;
+  padding:10px}
+.cgr-vide{margin:0;font-size:13.5px;color:var(--mut);text-align:center;max-width:38ch}
+.cgr-vide.pb{color:#a4370f;font-weight:600}
+.cgr-vue svg{max-width:100%;height:auto}
+.cgr.fige input.gv{pointer-events:none;background:#f2fbfd;border-style:solid;border-color:#9ed2e3}
+.cgr.fige .gt{pointer-events:none}
+.cgr.fige .cgr-ai{display:none}
+@media(max-width:620px){.cgr-bar{gap:6px}.gt{padding:7px 11px;font-size:12.5px}}
+
+/* fichier d'une seule seance : aucune pagination a afficher */
+.pgnav{display:none}
+/* le bandeau fixe d'enregistrement ne doit jamais couvrir une reponse */
+body{padding-bottom:96px}
+@media print{body{padding-bottom:0}}
+
+/* Un QCM : la bonne proposition s'allume en meme temps que la reponse, a sa
+   place dans la liste. */
+.prop li.bon{transition:background .25s,border-color .25s,color .25s}
+.q.rvl .prop li.bon{background:#e8f6ea;border:1px solid #5da65d;color:#1c5c2a;
+  font-weight:700;box-shadow:inset 0 0 0 1.2px #5da65d}
+.q.rvl .prop li.bon b{color:#2f7f3d}
+@media print{.prop li.bon{background:#e8f6ea;border:1px solid #5da65d}}
+
+/* ══════ la réponse prend la place de la zone de réponse ══════ */
+.rep{margin:10px 0 4px;padding:12px 16px 10px;border-radius:14px;
+  background:#f4fbf4;border:1px solid #9ec89e;border-left:4px solid #5da65d}
+.rep>.lb{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:#2f6b2f;background:#dcefdc;
+  border:1px solid #a9d3a9;border-radius:20px;padding:3px 12px;margin:0;
+  font-weight:600;transition:.15s}
+.rep>.lb:hover{background:#c9e6c9}
+.rep>.lb::before{content:"▸";font-size:12px;line-height:1}
+
+/* ══════ la réponse arrive au clic ══════
+   Le professeur projette la question, la classe cherche, il clique, la réponse
+   tombe. Tant qu'elle n'est pas appelée, le cadre n'est qu'une pastille : rien
+   ne se lit par-dessus l'épaule, et la place ne bouge pas sous les yeux. */
+.rep{transition:background .2s,border-color .2s}
+.rep:not(.on){background:#fbfcfb;border-color:#d5e2d5;border-left-color:#b6d2b6;
+  padding:8px 16px}
+.rep:not(.on) .rc{display:none}
+.rep.on>.lb::before{content:"▾"}
+.rep.on>.lb{margin:0 0 7px}
+.rep .rc{animation:rvl .25s ease-out}
+@keyframes rvl{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* La question qu'on vient d'ouvrir s'éclaire, le temps d'un regard. Un trait
+   posé à sa gauche se lisait comme un signe moins devant le numéro. */
+.q>.q-h{border-radius:9px;transition:background .25s}
+.q.viser>.q-h{background:#e4f4e4}
+.rep p{margin:4px 0}
+.rep p:last-child{margin-bottom:0}
+.rep .tw{margin:8px 0 4px}
+.rep svg,.rep .gr{max-width:100%;height:auto;display:block;margin:8px auto 2px}
+.rep.vide{background:#f7f9fa;border-color:#c3cfd6;border-left-color:#8fa4b0}
+.rep.vide>.lb{color:#55666f;background:#e6ecef}
+.rep.vide p{color:#55666f;font-style:italic}
+.asr{margin:4px 0 0;text-align:center;font-weight:700;color:#2f6b2f}
+.etat.cor{background:#dcefdc;color:#2f6b2f;border-color:#9ec89e}
+
+/* ══════ les titres de bloc se lisent ══════
+   « Objectif », « Situation », « À retenir », « Réponse » sont les titres de
+   ce qu'ils annoncent, et ils s'écrivaient en 9,5 px : à la projection, au
+   fond de la classe, ils disparaissaient. Ils sont en gras et plus gros. */
+/* Objectif, Situation, Document, la compétence, la taille des titres et
+   l'air entre les encadrés sont désormais dans la feuille commune (eleve.py) :
+   les deux fiches se ressemblent. Ne rien redéfinir ici. */
+
+/* ══════ le tableau à compléter se remplit sous les yeux ══════
+   « On voit le tableau, mais sans les réponses. » Le tableau vide reste en
+   place dès la question ; au clic, ses cases se remplissent - il ne se
+   remplace pas par un autre. */
+.rep.tab:not(.on){background:#fbfcfb;padding:12px 16px 10px}
+.rep.tab:not(.on) .tz{display:block}
+.rep.tab .vr{font-style:normal;opacity:0;transition:opacity .3s ease}
+.rep.tab.on .vr{opacity:1}
+.rep.tab .tw{margin:8px 0 2px}
+.rep.tab .tw td.v{background:#fff8e6;border:1px dashed #c79320;border-radius:8px;
+  box-shadow:inset 0 0 0 3px #fff;text-align:center;transition:background .3s,border-color .3s}
+.rep.tab .tw td.v.tot{font-weight:700}
+.rep.tab.on .tw td.v{background:#eaf6ea;border:1px solid #9ec89e}
+
+/* ══════ compter dans le relevé ══════
+   Au clic, toutes les valeurs égales à celle qu'on cherche s'allument dans le
+   relevé : la classe compte avec le professeur au lieu de recevoir le compte. */
+.vv{display:inline-block;min-width:22px;padding:2px 4px;border-radius:7px;
+  transition:background .25s ease,color .25s ease,transform .25s ease}
+.vv.on{background:#ffb627;color:#0d1a22;font-weight:700;transform:scale(1.12)}
+
+/* Le tableau posé sous la question se remplit case par case, à sa place. */
+.tprog{margin:16px 0 4px}
+.tprog .tw{margin:0}
+.tprog .tw td.v{background:#fff8e6;border:1px dashed #c79320;border-radius:8px;
+  box-shadow:inset 0 0 0 3px #fff;text-align:center;
+  transition:background .3s,border-color .3s}
+.tprog .tw td.v:has(.vr.on){background:#eaf6ea;border:1px solid #9ec89e}
+.vr{font-style:normal;opacity:0;transition:opacity .3s ease}
+.vr.on{opacity:1}
+.rep.tab.on .vr{opacity:1}
+
+/* Compter en cliquant la colonne : le tableau EST la commande. */
+.tprog .tw th.cpt{cursor:pointer;background:linear-gradient(180deg,#fff2d6,#ffe6b8);
+  color:#7a4e06;transition:.15s}
+.tprog .tw th.cpt:hover{background:linear-gradient(180deg,#ffe6b8,#ffd78e)}
+.tprog .tw th.cpt.on{background:linear-gradient(180deg,#ffb627,#f0a30d);color:#0d1a22}
+.aidec{margin:10px 0 0;font-size:14px;color:#55666f;font-style:italic}
+.rlv{margin:12px 0 0;border:1px solid #b9c8d1;border-radius:0 14px 14px 14px;
+  padding:14px 16px 12px;background:#f4f7f9;position:relative}
+.rlv>.lb{position:absolute;top:-25px;left:-1px;display:inline-block;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;font-size:13px;
+  color:#fff;background:#2E5266;border-radius:10px 10px 0 0;padding:5px 15px 4px}
+.rlv{margin-top:36px}
+.rlv .tw{margin:0}
+
+/* ══════ les calculs et la phrase réponse ══════
+   Les élèves doivent écrire TOUS leurs calculs et une phrase réponse : le
+   corrigé montre donc les deux, sous le tableau, pas seulement le résultat. */
+/* Le comptage : le nombre en grand, ce qu'il compte dessous. Écrit au fil du
+   texte en chasse fixe, il revenait à la ligne n'importe où - « 4 / articles :
+   9 » - et ne se lisait pas à trois mètres. */
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;
+  margin:12px 0 0}
+.cnt>div{background:#fff;border:1px solid #cfe0d0;border-radius:14px;
+  padding:12px 10px 10px;text-align:center}
+.cnt b{display:block;font-family:"Bricolage Grotesque","Segoe UI",sans-serif;
+  font-size:27px;line-height:1;color:#2f6b2f}
+.cnt span{display:block;margin-top:5px;font-size:13px;color:#55666f}
+
+/* Les calculs : une ligne par calcul, toutes alignées sur les signes égal. */
+.ops{display:grid;grid-template-columns:repeat(5,max-content);justify-content:start;
+  gap:9px 12px;
+  align-items:baseline;background:#fff;border:1px solid #cfe0d0;border-radius:14px;
+  padding:15px 20px;margin:12px 0 0;font-size:17px}
+.ops .g{font-weight:700;color:#2f6b2f;white-space:nowrap}
+/* Une fraction s'écrit l'une sur l'autre, séparées d'un trait : « 12 / 50 »
+   n'est pas ce que l'élève doit poser sur sa copie. */
+.fr2{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  line-height:1.2;margin:0 2px}
+.fr2 .h{padding:0 7px 2px;border-bottom:1.8px solid #28323a}
+.fr2 .b{padding:2px 7px 0}
+.flit{background:#fff;border:2px solid #5da65d;border-radius:12px;
+  padding:13px 20px;margin:12px 0 0;display:flex;align-items:center;
+  justify-content:center;gap:12px;font-size:19px}
+.flit .g{font-weight:700;color:#2f6b2f}
+.ops .eq{color:#9ab39a}
+.ops .c{color:#28323a;font-variant-numeric:tabular-nums}
+.ops b{color:#1f5f1f;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.ops{grid-template-columns:repeat(3,max-content);font-size:15.5px}}
+
+/* La vérification : ce qui dit que le travail est juste. */
+p.verif{display:flex;align-items:flex-start;gap:11px;background:#fff;
+  border:1px solid #9ec89e;border-left:4px solid #5da65d;border-radius:12px;
+  padding:12px 16px;margin:12px 0 0;font-size:16px}
+p.verif .ok{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:#5da65d;
+  color:#fff;font-size:14px;line-height:23px;text-align:center;font-weight:700}
+
+p.phr{background:#fff;border:1px solid #9ec89e;border-left:4px solid #5da65d;
+  border-radius:12px;padding:15px 19px;margin:12px 0 2px;font-size:16.5px;
+  line-height:1.65}
+
+/* ══════ d'où vient la réponse ══════
+   Le morceau de la situation qui porte la réponse s'allume au moment où la
+   réponse arrive : la classe voit d'où ça sort, au lieu de croire sur parole. */
+mark.sur{background:none;color:inherit;padding:1px 2px;border-radius:4px;
+  transition:background .35s ease,box-shadow .35s ease}
+mark.sur.on{background:#ffe9a8;box-shadow:0 0 0 2px #ffe9a8}
+.aide .lb{font-size:12.5px;font-weight:700;letter-spacing:.09em;padding:4px 13px;
+  margin-bottom:10px}
+.aide h3{font-size:19px}
+.rep>.lb{font-size:12.5px;letter-spacing:.09em;padding:4px 14px}
+
+/* dans la feuille commune */
+.rep{margin:16px 0}
+.rep + .rep{margin-top:18px}
+.rep:last-child{margin-bottom:2px}
+
+/* ══════ le bandeau du document du professeur ══════ */
+.mrq{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:#0c4a58;background:#d8eef5;
+  border:1px solid #7fb8c8;border-radius:20px;padding:3px 13px;margin:0 0 10px}
+
+/* Un corrigé se lit et s'imprime : ni saisie, ni envoi, ni enregistrement. */
+.ident,.barre-b,.pgnav,.exo-f,.env,.note-env{display:none!important}
+
+/* ══════ la barre de pilotage ══════ */
+.pilote{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);
+  border:1px solid #b9c8d1;border-radius:30px;padding:7px 9px 7px 16px;
+  box-shadow:0 6px 24px -10px rgba(13,26,34,.45);backdrop-filter:blur(8px)}
+.pilote .cpt{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  color:#2E5266;white-space:nowrap}
+.pilote button{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  border:1px solid #9ec89e;background:#eaf6ea;color:#2f6b2f;
+  border-radius:20px;padding:6px 15px;transition:.15s}
+.pilote button:hover{background:#d7eed7}
+.pilote button.g{border-color:#b9c8d1;background:#f1f5f7;color:#2E5266}
+.pilote .ast{font-size:12px;color:#6b7d88;white-space:nowrap}
+@media(max-width:700px){.pilote .ast{display:none}}
+
+@media print{
+  body{padding-bottom:0;background:#fff}
+  .tete{background:#fff}
+  .exo,.rep,.aide{break-inside:avoid}
+  .q{break-inside:avoid}
+  /* Sur le papier, tout est ouvert : un corrigé imprimé ne se clique pas. */
+  .rep:not(.on){background:#f4fbf4;border-color:#9ec89e;border-left-color:#5da65d;
+    padding:12px 16px 10px}
+  .rep:not(.on) .rc{display:block}
+  .rep>.lb::before{content:""}
+  .pilote{display:none}
+}
+
+.cdp-t{margin:10px 0 12px;border:1.6px solid #FFB627;border-left:7px solid #FFB627;
+  border-radius:14px;background:#fff8e6;padding:0 18px}
+.cdp-t>summary{cursor:pointer;list-style:none;font-weight:700;color:#8a5c05;
+  padding:12px 0;font-size:15.5px}
+.cdp-t>summary::-webkit-details-marker{display:none}
+.cdp-t>summary:before{content:"?";display:inline-grid;place-items:center;width:24px;height:24px;
+  border-radius:8px;background:#FFB627;color:#fff;margin-right:9px;vertical-align:-5px}
+.cdp-t[open]>summary:before{content:"✕"}
+.cdp-t .pt{margin:0 0 10px;font-size:14.5px;color:#8a5c05}
+.cdp-l{margin:0 0 14px;padding-left:22px}
+.cdp-l li{margin:0 0 14px;font-size:15px}
+.cdp-l img{display:block;width:100%;max-width:340px;height:auto;margin:8px 0 0;
+  border:2px solid #2E5266;border-radius:10px}
+.cdp-l .tp{font-family:"IBM Plex Mono",Consolas,monospace;background:#0d1a22;color:#ffd98a;
+  border-radius:7px;padding:2px 8px}
+@media print{.cdp-t{display:none}}
+
+.bo-src{font-size:14px;font-style:italic;color:#55666f}
+.ch span{padding:3px 10px;border-radius:9px}
+.ch span.pose{background:#eaf6ea;border:1px solid #9ec89e;animation:pose .3s ease-out}
+.case.large{min-width:150px}
+.mots{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;
+  padding:12px 18px;background:#f2eefb;border:1px solid #b9a7e0;border-radius:12px}
+.mots .et{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:700;color:#5b32ab;margin-right:4px}
+.mots span:not(.et){font-weight:700;font-size:15.5px;color:#4a2a8f;background:#fff;
+  border:1px solid #b9a7e0;border-radius:20px;padding:5px 14px}
+.qcm{margin:11px 0 0;padding:12px 18px;background:#f5f8fa;border:1px dashed #8fa4b0;
+  border-radius:12px;font-size:16px}
+.qcm p{margin:0;font-weight:700}
+.qcm .ch{margin:9px 0 0;display:flex;gap:26px;flex-wrap:wrap;font-weight:700}
+.sq{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  margin:11px 0 0;padding:13px 18px;background:#f5f8fa;border:1px dashed #8fa4b0;
+  border-radius:12px;font-size:16px}
+.sq .sql{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:15px;color:#fff;background:#2E5266;border-radius:20px;padding:3px 12px;
+  line-height:1.5}
+.calcs{display:grid;grid-template-columns:auto 84px 22px 84px 22px 84px;gap:9px 10px;
+  align-items:center;justify-items:center;width:max-content;max-width:100%;
+  margin:12px 0 0;padding:14px 20px;background:#f5f8fa;border:1px dashed #8fa4b0;
+  border-radius:12px}
+.calcs .cl{justify-self:start;font-weight:700;font-size:15px;color:#2E5266;
+  white-space:nowrap;padding-right:6px}
+.calcs .n{font-weight:700;font-size:17px;width:84px;text-align:center}
+.calcs .s{font-weight:700;font-size:17px;color:#55666f}
+.donne{display:inline-block;width:84px;padding:4px 6px;text-align:center;font-weight:700;
+  background:#eaeff3;border:1px solid #9fb0bb;border-radius:9px}
+@media (max-width:620px){.calcs{padding:12px 10px;gap:8px 5px;
+    grid-template-columns:70px 18px 70px 18px 70px}
+  .calcs .cl{grid-column:1 / -1;justify-self:start;padding:4px 0 0}
+  .calcs .n,.donne{width:70px;font-size:16px}}
+.saisie{margin:11px 0 0;font-size:16px;background:#f5f8fa;border:1px dashed #8fa4b0;
+  border-radius:12px;padding:12px 16px;line-height:2.1}
+.tw td.aremplir{background:#f5f8fa;border:1px dashed #8fa4b0;border-radius:8px;
+  box-shadow:inset 0 0 0 3px #fff}
+.tw td.pose{background:#eaf6ea;animation:pose .3s ease-out}
+.case{display:inline-block;min-width:52px;padding:2px 8px;margin:0 3px;text-align:center;
+  font-weight:700;background:#f5f8fa;border:1px dashed #8fa4b0;border-radius:9px}
+.case.pose{background:#eaf6ea;border:1px solid #9ec89e;animation:pose .3s ease-out}
+.rep.cel{display:block;height:0;min-height:0;overflow:hidden;padding:0;margin:0;
+  border:0;background:none;opacity:0;pointer-events:none}
+@keyframes pose{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* La presentation en lignes : une etiquette a gauche, le contenu a droite.
+   Chaque bloc donne sa teinte par --ch et --chl ; rien d'autre ne change. */
+.lst{margin:2px 0 0;padding:0;display:grid;gap:9px}
+.lst>div{display:grid;grid-template-columns:168px 1fr;gap:15px;align-items:start;
+  background:#fff;border:1px solid var(--chl);border-radius:12px;padding:11px 15px}
+.lst>div{grid-template-columns:148px 1fr}
+.lst dt{font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:600;
+  font-size:12.5px;letter-spacing:.01em;color:#fff;background:var(--ch);
+  border-radius:20px;padding:3px 11px;text-align:center;line-height:1.45}
+
+/* La reponse commence sur la ligne de son etiquette, pas dessous. */
+.rep{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.rep>.lb{flex:0 0 auto}
+.rep.on>.lb{margin:0}
+.rep .rc{flex:1 1 320px;min-width:0}
+.rep .rc p:first-child{margin-top:0}
+.lst dd{margin:0;font-size:16px}
+.lst dd p{margin:0 0 6px}
+.lst dd p:last-child{margin:0}
+.cle{font-weight:700}
+.lst .fx,.aide .fx{font-family:"IBM Plex Mono",monospace;font-size:14.5px;
+  background:#e7edf1;color:#2E5266;border:1px solid #c6d3db;border-radius:7px;
+  padding:2px 9px;display:inline-block}
+.lit{position:relative;display:inline-block}
+.lit .lu{position:absolute;top:calc(100% + 2px);left:10px;white-space:nowrap;
+  font-style:italic;color:#55666f}
+.lst dd.sous{padding-bottom:25px}
+@media (max-width:620px){.lit .lu{position:static;display:block;margin-left:10px;
+  white-space:normal} .lst dd.sous{padding-bottom:0}}
+@media (max-width:620px){.lst>div{grid-template-columns:1fr;gap:8px}
+  .lst dt{justify-self:start}}
+
+.exo>.exo-c{border-radius:var(--r);padding-top:18px}
+.pilote{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:0;
+  border:0;border-top:1px solid #b9c8d1;padding:5px 16px;justify-content:center;
+  gap:12px;box-shadow:0 -5px 18px -12px rgba(13,26,34,.45);
+  background:rgba(255,255,255,.97)}
+.pilote button{font-size:12.5px;padding:3px 12px}
+.pilote #bMode{border-color:#5f9fb4;background:#e2f6fa;color:#00778a}
+body.lecture .pilote #bMode{border-color:#2E5266;background:#2E5266;color:#fff}
+
+.pilote .cpt{font-size:12px}
+.pilote .ast{font-size:11px;color:#8794a0}
+@media (max-width:620px){.pilote .ast{display:none}}
+.donnees{margin:9px 0 0;font-size:15px;color:#55666f;font-style:italic}
+.qq{margin:16px 0 14px;font-size:17px;font-weight:700;background:#fff;
+  border-left:4px solid var(--ch);border-radius:0 12px 12px 0;padding:11px 16px}
+.bilan{margin:14px 0 0;font-size:16px;font-weight:600;text-align:center;color:var(--ch)}
+.notation{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:11px 0 0;
+  padding:10px 17px;background:#f2f6f8;border:1px solid #9fb0bb;border-radius:14px}
+.notation .et{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#2E5266;font-weight:700}
+.notation input[type=range]{flex:1 1 230px;min-width:150px;accent-color:#00778a;height:22px}
+.notation .val{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;
+  color:#2E5266;min-width:104px;text-align:right}
+.notation .bareme-p{display:none}
+.tete-d{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:0 0 auto}
+.tete-d .note{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;
+  color:#2f6b2f;background:#eaf6ea;border:1px solid #9ec89e;border-radius:22px;
+  padding:6px 16px;white-space:nowrap}
+@media print{.notation{background:none;border:0;padding:0}
+  .notation input[type=range]{display:none}}
+.tete-h{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tete-h h1{flex:1 1 360px}
+.tete-h .etat{border:1px solid #9ec89e;flex:0 0 auto}
+.ong.obj{--ch:#6f57a6;--chl:#ece7f6}
+.ong.voc{--ch:#8a5a72;--chl:#f3e7ec;background:#faf4f7;border-color:#c9a3b4}
+.ong.voc>.lb{background:#8a5a72}
+.ong.ens{--ch:#3f7f5f;--chl:#e3f1e9;background:#f0f9f4;border-color:#3f7f5f}
+.ong.meth{--ch:#0d7a74;--chl:#e0f3f1;background:#eff9f8;border-color:#0d7a74}
+.ong.meth>.lb{background:#0d7a74}
+.lien-meth{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  text-decoration:none;background:#e0f3f1;border:1px solid #7fc3be;border-radius:14px;
+  padding:14px 18px;color:#0a5f5a;transition:.15s}
+.lien-meth:hover{background:#d0ebe8;border-color:#0d7a74}
+.lien-meth b{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:17px;
+  flex:1 1 300px}
+.lien-meth .gestes{font-size:15.5px;color:#3f7f79}
+.lien-meth .fleche{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;
+  letter-spacing:.06em;color:#fff;background:#0d7a74;border-radius:20px;padding:5px 14px;
+  white-space:nowrap}
+.ong.ens>.lb{background:#3f7f5f}
+.ong h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:17px;margin:0 0 10px}
+.ong .aidec{margin:10px 0 0;font-size:14px;color:#55666f;font-style:italic}
+
+/* Une idee par ligne, et le renvoi au programme en petit. */
+.lst dd ul.idees{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.lst dd ul.idees li{position:relative;padding-left:15px}
+.lst dd ul.idees li::before{content:"";position:absolute;left:2px;top:.62em;
+  width:5px;height:5px;border-radius:50%;background:var(--ch)}
+.lst dd.prog{font-size:16px;line-height:1.5}
+.q-n{font-weight:400}
+.q-n .qn,.q-n .cmp{font-weight:700}
+.q-n b{font-weight:800;font-size:1.07em}
+.pb .suite{display:block;margin-top:2px}
+
+.lst dd .bo{font-size:13px}
+
+/* Regles reportees de la fiche methode : pas de gris, les donnees fournies
+   en gras et en vert, l'exemple en italique sans puce. */
+.lit .lu{color:#0d1a22}
+.calcs .s{color:#0d1a22}
+.lien-meth .gestes{color:#0a5f5a}
+.lst dd.prog{color:#0d1a22}
+.donne,.tw td.don{font-weight:700;color:#245c42}
+.tw td.don{background:#eef6f1}
+.lst dd ul.idees li.ex::before{display:none}
+.lst dd ul.idees li.ex{font-style:italic}
+.lst dd .bo{display:block;margin-top:3px}
+
+.lst dd .lit{display:block;margin-top:5px}
+.lst dd .lit .lu{position:static;display:block;margin:2px 0 0;white-space:normal}
+.lst dd.sous{padding-bottom:0}
+
+.ong.prob{background:#fdf1ea;border-color:#a4370f}
+.ong.prob>.lb{background:#a4370f}
+.ong.prob p{margin:0 0 4px}
+.ong.prob p:last-child{margin-bottom:0}
+
+.ong.situ p{margin:0 0 4px}
+.ong.situ p:last-child{margin-bottom:0}
+
+/* La Situation et la Problematique posent leur texte dans un cadre blanc,
+   comme l'Objectif, le Vocabulaire et la Fiche methode. */
+.ong.situ,.ong.prob{--chl:#cfe3ea}
+.ong.prob{--chl:#efd6c9}
+.ong.situ .txt,.ong.prob .txt{background:#fff;border:1px solid var(--chl);
+  border-radius:12px;padding:12px 16px}
+.ong.situ .txt p,.ong.prob .txt p{margin:0 0 6px;font-size:16px}
+.ong.situ .txt p:last-child,.ong.prob .txt p:last-child{margin:0}
+/* Les cartes ne sont plus blanches : chacune prend une teinte tres legere de
+   la couleur de son bloc, plus claire que le bloc pour s'en detacher. */
+.ong.obj .lst>div{background:#fcfaff}
+.ong.voc .lst>div{background:#fefcfe}
+.ong.ens .lst>div{background:#fafdfc}
+.ong.situ .txt{background:#f8fdfe}
+.ong.prob .txt{background:#fffcfa}
+.lien-meth{background:#fafdfd}
+
+/* Consignes, QCM et divisions : trait plein de couleur, comme le reste du
+   document. Le trait tirete gris etait le seul endroit qui sortait de la
+   regle. */
+.sq,.qcm,.calcs{background:#f9fcfd;border:1px solid #6f97a8}
+
+/* Ce que contient chaque colonne de division. */
+.calcs .ct{font-size:13.5px;font-weight:600;color:#2E5266;text-align:center;
+  line-height:1.2;align-self:end}
+.calcs .ct.vide{visibility:hidden}
+/* Chaque division dit de quelle colonne du tableau viennent ses nombres. */
+.calcs.avecnotes{grid-template-columns:auto 84px 22px 84px 22px 84px auto}
+/* Apres le tableau : ce que l'eleve remarque, et ou la correction conclut. */
+.remarque{margin:12px 0 0;padding:13px 18px;background:#f4f9fb;
+  border:1px solid #6f97a8;border-radius:12px;break-inside:avoid}
+.remarque .lab{display:inline-block;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:14px;color:#fff;background:#2E5266;border-radius:20px;
+  padding:4px 15px;margin:0 0 4px}
+.remarque .lignes{display:none;gap:22px;margin:16px 0 4px}
+.remarque .lignes i{display:block;height:0;border-bottom:1px dashed #8fa4b0}
+.remarque .expl.bloc{margin:8px 0 0;padding:0;background:none;border-left:0;
+  border-radius:0}
+@media print{ .remarque{margin:8px 0 0;padding:9px 14px} 
+  .remarque .lignes{gap:18px;margin:12px 0 2px} }
+
+/* L'explication qui se pose sous un tableau de calcul. */
+.expl.bloc:empty{display:none}
+.expl.bloc{display:block;white-space:pre-line;margin:9px 0 0;padding:10px 16px;
+  background:#eef7f0;border-left:4px solid #3f7f5f;border-radius:0 12px 12px 0;
+  font-style:italic;font-size:16px;color:#1c5c39;line-height:1.5}
+@media print{ .expl.bloc{font-size:14px;padding:7px 12px;margin:6px 0 0} }
+.calcs .nt .n0{display:block;white-space:nowrap}
+.calcs .nt .expl.ligne{display:block;margin-top:5px;white-space:normal;
+  font-style:italic;font-weight:600;color:#1c5c39;font-size:14px;
+  line-height:1.35;max-width:250px}
+@media print{ .calcs .nt .expl.ligne{font-size:12.5px;max-width:200px} }
+.calcs .nt{justify-self:start;font-size:14.5px;font-style:italic;
+  color:#2E5266;padding-left:12px;white-space:normal}
+@media screen and (max-width:620px){.calcs.avecnotes{grid-template-columns:70px 18px 70px 18px 70px}
+  .calcs .nt{grid-column:1 / -1;padding:0 0 6px;white-space:normal}}
+@media print{.calcs.avecnotes{grid-template-columns:auto 74px 20px 74px 20px 74px auto}
+  .calcs .nt{font-size:13px;padding-left:9px}}
+
+/* La phrase qui dit dans quel ordre se lit un tableau. */
+.lect{margin:11px 0 0;padding:10px 16px;background:#f9fcfd;
+  border-left:4px solid #2E5266;border-radius:0 12px 12px 0;font-size:15.5px}
+.lect p{margin:0 0 3px}
+.lect p:last-child{margin:0}
+
+/* Le tableau d'une question ne colle pas la consigne. */
+.q .tw{margin-top:11px}
+
+/* Le badge qui ouvre la serie des questions. */
+/* Regle : la colonne de titre prend la largeur de son intitule, pas plus.
+   Les colonnes de valeurs se partagent le reste. */
+.tw table.num th:first-child{width:1%;white-space:nowrap}
+
+/* Les phrases qui lisent le tableau se posent a sa droite, chacune en face
+   de sa ligne. */
+/* Oui / Non, Vrai / Faux : la case est dessinee, pas une case de systeme.
+   Assez grosse pour se voir au fond de la classe. */
+.coche{font-size:16px;padding:7px 16px;gap:10px;font-weight:400}
+.coche input{appearance:none;-webkit-appearance:none;flex:0 0 auto;
+  width:21px;height:21px;margin:0;border:2.2px solid #2E5266;border-radius:6px;
+  background:#fff;position:relative;cursor:pointer;transition:.12s}
+.coche input:checked{border-color:#00778a;background:#00778a
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+  center / 14px 14px no-repeat}
+.coche input:focus-visible{outline:3px solid rgba(0,165,191,.35);outline-offset:2px}
+
+/* Une case que l'on peut corriger d'un clic. */
+.cliquable{cursor:pointer}
+.cliquable:hover{outline:2px solid #00A5BF;outline-offset:1px}
+td.cliquable:hover{outline-offset:-2px}
+@media print{ .cliquable{cursor:auto} }
+
+/* L'explication arrive a droite des cases, avec la correction. */
+.ch .expl{white-space:pre-line;align-self:center;flex:1 1 220px;min-width:0;font-style:italic;
+  font-size:16px;color:#1c5c39;font-weight:400;
+  background:none;border:0;padding:0 0 0 8px}
+.ch .expl.pose{background:none;border:0}
+.expl:empty{display:none}
+/* Dans une consigne, le calcul se pose apres la phrase. */
+.sq .expl{margin-left:12px;font-style:italic;font-weight:600;
+  color:#1c5c39;font-size:16px}
+.ch .expl.pose{animation:pose .3s ease-out}
+@media print{ .ch .expl{font-size:14px} }
+
+/* La pastille des reponses a cocher. */
+.ch span{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;
+  border:1.5px solid #9fc0ce;border-radius:22px;background:#fff;
+  font-weight:700;font-size:18px}
+.ch span.pose{background:#e6f7ea;border-color:#3f7f5f;color:#1c5c39}
+
+/* L'onglet s'arrete sur le trait du cadre : il debordait de huit pixels
+   a l'interieur du bloc, et sa couleur mordait sur le fond. */
+.ong>.lb{top:auto;bottom:calc(100% + 1px)}
+.ong{margin-top:52px}
+
+/* Deux cases placees sur deux lignes se touchaient : on donne de l'air
+   a la ligne, et un peu de marge a la case. */
+.qcm p{line-height:2}
+
+/* Deux colonnes, comme sur le papier : quatre encadres, deux cote a cote. */
+@media screen and (min-width:800px){
+  .ong.obj .lst,.ong.voc .lst,.ong.ens .lst{grid-template-columns:1fr 1fr;
+    gap:10px 14px}
+  .ong.obj .lst>div,.ong.voc .lst>div,.ong.ens .lst>div{
+    grid-template-columns:1fr;gap:8px;align-content:start}
+  .ong.obj .lst dt,.ong.voc .lst dt,.ong.ens .lst dt{justify-self:start}
+}
+.case,input.ec{margin-top:4px;margin-bottom:4px}
+@media print{ .qcm p{line-height:1.5} .case,input.ec{margin-top:2px;margin-bottom:2px} }
+
+/* Oui / Non, Vrai / Faux du corrige : la meme case dessinee que sur la
+   fiche eleve. Le moteur n'ecrit que le mot, la case est posee par le CSS. */
+.ch .chx{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;
+  border:1.5px solid #9fc0ce;border-radius:22px;background:#fff;
+  font-weight:400;font-size:16px;color:#0d1a22}
+.ch .chx::before{content:"";flex:0 0 auto;width:21px;height:21px;
+  border:2.2px solid #2E5266;border-radius:6px;background:#fff}
+.ch .chx.pose{background:#e6f7ea;border-color:#3f7f5f;color:#1c5c39}
+.ch .chx.pose::before{border-color:#3f7f5f;background:#3f7f5f
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+  center / 14px 14px no-repeat}
+@media print{
+  .ch .chx{padding:4px 14px;gap:9px;font-size:15px}
+  .ch .chx::before{width:19px;height:19px;border-width:2px;border-radius:5px}
+}
+
+/* La case du corrige garde sa hauteur meme vide. */
+.case{min-width:84px;min-height:1.6em;line-height:1.6;padding:3px 9px;
+  vertical-align:middle}
+@media print{ .case{min-width:74px;min-height:1.5em;padding:2px 7px} }
+@media print{ .ong{margin-top:12px} }
+
+/* Le dessin de la situation, a droite du texte. */
+.situ-corps{display:flex;gap:20px;align-items:center}
+.situ-corps .txt{flex:1 1 300px;min-width:0}
+.situ-corps .dessin{flex:0 1 290px;min-width:0}
+.situ-corps .dessin svg{width:100%;height:auto;display:block;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen and (max-width:760px){
+  .situ-corps{flex-direction:column;align-items:stretch}.situ-corps .txt{flex-basis:auto}
+  .situ-corps .dessin{flex-basis:auto;max-width:360px;margin:0 auto}
+}
+@media print{ .situ-corps{gap:14px} .situ-corps .dessin{flex-basis:250px} }
+
+/* La ligne d'exemple, sous la consigne. */
+.exemple{margin:6px 0 0;font-style:italic;font-size:15.5px;color:#2E5266}
+.ong p.ttab{margin:15px 0 0;font-family:"Bricolage Grotesque","Segoe UI",sans-serif;
+  font-weight:700;font-size:16.5px;color:#2E5266;text-align:center}
+.ttab+.tw{margin-top:6px}
+
+/* Le corrige se projette sans la notation : elle ne regarde que la prof. */
+body.sans-points .notation{display:none}
+body.sans-points #note{display:none}
+.pilote #bPts{border-color:#9a7ac0;background:#f3eefb;color:#5b32ab}
+body.sans-points .pilote #bPts{background:#5b32ab;border-color:#5b32ab;color:#fff}
+
+/* Deux colonnes : les consignes a gauche, le tableau a droite. */
+.deux{display:flex;gap:18px;align-items:flex-start;margin:11px 0 0}
+.deux .cg{flex:1 1 280px;display:grid;gap:11px;align-content:start}
+.deux .cd{flex:0 0 auto;max-width:100%}
+.deux .sq,.deux .calcs{margin:0}
+/* Le tableau se resserre un peu pour laisser de la place aux consignes. */
+.deux .calcs{padding:12px 15px;gap:8px 7px;
+  grid-template-columns:auto 74px 20px 74px 20px 74px}
+.deux .calcs .n{width:74px}
+.deux .calcs .ct{font-size:12.5px}
+.deux .cg{flex:1 1 360px}
+@media screen and (max-width:820px){.deux{flex-direction:column} .deux .cd{align-self:stretch}}
+@media print{.deux{gap:12px;break-inside:avoid}}
+
+.twn{display:flex;gap:18px;align-items:stretch;margin:11px 0 14px}
+.twn .tw{flex:1 1 auto;margin:0}
+.twn .notes{flex:0 1 270px;display:grid;grid-template-rows:1fr 1fr;
+  align-items:center;padding:2px 0}
+.twn .notes p{margin:0;font-size:15px;font-style:italic;color:#2E5266;
+  line-height:1.35}
+@media screen and (max-width:760px){
+  .twn{flex-direction:column;gap:8px}
+  .twn .notes{grid-template-rows:auto auto;gap:4px;flex-basis:auto}
+}
+@media print{
+  .twn{gap:12px;margin:8px 0;break-inside:avoid}
+  .twn .notes{flex-basis:220px}
+  .twn .notes p{font-size:13.5px}
+}
+
+.badge-q{display:block;width:max-content;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.02em;color:#fff;background:#2E5266;
+  border-radius:10px;padding:5px 18px 4px;margin:30px 0 12px}
+@media print{ .badge-q{margin:16px 0 8px;padding:4px 14px} }
+
+/* La question est un bloc comme les autres : cadre de couleur, onglet pose
+   sur le bord. C'etait le seul endroit de la seance ou le titre etait du
+   texte libre sur du blanc. */
+.ong.quest{--ch:#2E5266;--chl:#cfdde5;background:#f4f8fa;border-color:#2E5266;
+  border-radius:14px;margin:18px 0;padding:15px 20px 14px;border-bottom:0}
+.ong.quest .q-h{margin:0}
+.ong.quest .q-n>*:first-child{margin-top:0}
+.ong.quest .grp>*:first-child{margin-top:0}
+/* Une consigne et ce qu'elle commande : un seul encadre, porte par le groupe. */
+.grp.fus{margin:11px 0 0;padding:12px 18px;background:#f9fcfd;
+  border:1px solid #6f97a8;border-radius:12px}
+.grp.fus>.sq,.grp.fus>.qcm,.grp.fus>.calcs{margin:0;padding:0;
+  background:none;border:0;border-radius:0}
+.grp.fus>.sq+*{margin-top:10px}
+.grp.fus>.tw{margin:10px 0 0}
+.grp.fus>.mots{margin-top:10px}
+@media print{
+  .ong.quest{margin:11px 0 7px;padding:9px 14px 8px}
+  .q-h{display:contents}
+  .q-n{display:contents}
+}
+
+/* L'encadre reponse : la phrase s'ecrit normalement, comme ailleurs. */
+.qcm p{font-weight:400}
+.qcm .ch{gap:14px;font-weight:400}
+
+/* Oui / Non, Vrai / Faux : une pastille qu'on coche, pas un carre nu. */
+.coche{display:inline-flex;align-items:center;gap:10px;margin:0;padding:7px 18px;
+  background:#fff;border:1.5px solid #9fc0ce;border-radius:22px;
+  font-weight:700;font-size:16px;cursor:pointer;transition:.15s}
+.coche:hover{border-color:#2E5266;background:#f0f8fb}
+.coche input{width:20px;height:20px;border-radius:5px;accent-color:#00778a}
+.coche:has(input:checked){background:#e2f6fa;border-color:#00778a;color:#00566b}
+@media print{
+  .coche{padding:4px 14px;gap:9px;border:1px solid #6f97a8;background:#fff;
+    font-size:15px}
+  .coche input{width:19px;height:19px;border-width:2px;border-radius:5px}
+  .ch span{padding:4px 12px;font-size:15px}
+  .exemple{font-size:14px;margin:4px 0 0}
+  .qcm .ch{gap:10px}
+}
+
+/* Le zoom : un bouton discret en haut a droite de chaque bloc, qui le pose
+   plein ecran pour la projection. Echap ou un clic dehors le referme. */
+.ong,.q{position:relative}
+.zoom-b{position:absolute;top:9px;right:11px;z-index:6;font:inherit;font-size:13px;
+  line-height:1;cursor:pointer;background:#fff;color:#2E5266;border:1px solid #b9c8d1;
+  border-radius:9px;padding:5px 9px;opacity:.5;transition:.15s}
+.zoom-b:hover{opacity:1;background:#eef3f6}
+.voile{position:fixed;inset:0;z-index:205;background:rgba(13,26,34,.55)}
+.zoome{position:fixed;left:50%;top:50%;z-index:210;margin:0!important;box-sizing:border-box;
+  max-width:none;max-height:none;overflow:visible;
+  box-shadow:0 20px 60px -20px rgba(13,26,34,.6)}
+.ong.zoome{padding-top:38px;border-radius:16px}
+.ong.zoome>.lb{top:9px;bottom:auto;left:16px}
+.q.zoome{background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:34px 28px 24px}
+/* Plein ecran : le bloc est agrandi tout juste assez pour remplir l'ecran,
+   et centre. Le script calcule le facteur --f : largeur utile / largeur du
+   bloc, hauteur utile / hauteur du bloc, on prend le plus petit des deux.
+   Un bloc long ne deborde donc jamais. */
+.zoome{--f:1;transform:translate(-50%,-50%) scale(var(--f))}
+/* Le temps de la mesure, les reponses pas encore montrees prennent leur
+   place sans se voir : l'agrandissement vaut pour le bloc tout corrige, il
+   ne change pas a chaque reponse qui arrive. */
+.zoome.mesure .rep:not(.on) .rc{display:block!important;visibility:hidden}
+/* Le bouton de fermeture garde sa taille, quel que soit l'agrandissement. */
+.zoome .zoom-b{opacity:1;transform:scale(calc(1 / var(--f)));transform-origin:100% 0}
+.zoome .notation{display:none}
+@media print{.zoom-b,.voile{display:none!important}
+  .zoome{position:static;transform:none;width:auto!important;min-height:0!important;
+    box-shadow:none}}
+/* --- les deux ardoises du marché --- */
+  .ardoises{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.ardoise{flex:1 1 320px;max-width:410px;margin:0;
+    display:flex;flex-direction:column}
+.ardoise .craie{flex:1}
+.ardoise .craie{background:#2C3A33;border:11px solid #8D6A3A;border-radius:8px;
+    padding:14px 18px 16px;color:#F7F7F2;font-family:'Segoe Print','Bradley Hand',
+    'Comic Sans MS','Comic Neue',cursive;box-shadow:inset 0 0 34px rgba(0,0,0,.55);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ardoise .tt{text-align:center;font-size:19px;font-weight:bold;letter-spacing:.04em;
+    border-bottom:2px solid rgba(255,255,255,.45);padding-bottom:6px;margin-bottom:9px}
+.ardoise .tt small{display:block;font-size:15.5px;font-weight:normal;letter-spacing:0}
+.ardoise .li{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:18px;margin:5px 0;gap:8px}
+.ardoise .li b{color:#FFD87A;font-size:20px;white-space:nowrap}
+.ardoise .li i{flex:1;border-bottom:2px dotted rgba(255,255,255,.35);margin:0 4px}
+.ardoise figcaption{font-size:15.5px;font-style:italic;color:#555;text-align:center;
+    margin-top:5px}
+.ardoise.a2 .craie{border-color:#5D6D7E}
+.ardoise.a2 .tt{color:#FFCDD2}
+@media print{
+  body{background:#fff}
+  .exo,.exo-c,.wrap,section{break-inside:auto!important}
+  .qcm,.sq,.calcs,.tw,.mots,.rep,.lst>div,.notation{break-inside:avoid}
+  .q{break-inside:auto}
+  .q-h{break-after:avoid}
+  .prop-pied{break-before:avoid}
+
+  /* L'onglet rentre dans le cadre : il ne peut plus rester seul en bas de page. */
+  .ong>.lb{position:static;display:inline-block;border-radius:9px;
+    margin:0 0 9px;padding:4px 14px}
+  .ong{margin:11px 0 7px;border-radius:12px;padding:9px 13px 8px}
+
+  /* Les deux ardoises tiennent côte à côte, en plus petit. */
+  .ardoises{gap:14px;margin:10px 0;flex-wrap:nowrap}
+  .ardoise{flex:1 1 0;max-width:none}
+  .ardoise .craie{border-width:6px;padding:7px 11px 9px}
+  .ardoise .tt{font-size:14px;padding-bottom:3px;margin-bottom:5px}
+  .ardoise .tt small{font-size:13px}
+  .ardoise .li{font-size:13px;margin:2px 0}
+  .ardoise .li b{font-size:14px}
+  .ardoise figcaption{font-size:12.5px;margin-top:2px}
+  .ong.docu .dtit{font-size:14.5px;margin:0 0 6px}
+
+  /* Serrage général. */
+  body{font-size:15px}
+  .tete{padding:10px 22px 9px;border-radius:0}
+  .tete .kick{font-size:10px;margin:0 0 2px}
+  .tete .sub{font-size:15px;margin:2px 0 0}
+  .tete h1{font-size:25px}
+  .tete-d .note{font-size:14px;padding:4px 12px}
+  .exo-c{padding:8px 0 0}
+  .lst{gap:5px}
+  .lst dd{font-size:14.5px}
+  .lst dt{font-size:11.5px;padding:3px 10px}
+  .ong.obj .lst,.ong.ens .lst{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .ong.obj .lst>div,.ong.ens .lst>div{grid-template-columns:1fr;gap:5px}
+  .ong.obj .lst dt,.ong.ens .lst dt{justify-self:start}
+  .ong.voc .lst{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .ong.voc .lst>div{grid-template-columns:1fr;gap:5px}
+  .ong.voc .lst dt{justify-self:start}
+  .ong.ens h3{font-size:15px;margin:0 0 7px}
+  .q{margin:0 0 4px;padding:6px 0 4px}
+  .q-h{margin:0 0 7px}
+  .qcm,.sq,.calcs,.mots{margin:7px 0 0;padding:8px 14px}
+  .sq{gap:10px;padding:7px 13px}
+  .sq .sql{font-size:13.5px;padding:2px 10px}
+  .calcs{gap:5px 9px;padding:8px 14px}
+  .calcs .n,.calcs .s{font-size:16px}
+  .rep{margin:6px 0 0;padding:6px 13px 5px}
+  .rep>.lb{font-size:10px;padding:2px 10px}
+  .tw{margin:8px 0}
+  .tw th,.tw td{padding-top:6px;padding-bottom:6px}
+  .pb{margin:10px 0 0;padding:8px 13px}
+  .lien-meth{padding:9px 15px}
+  .notation{margin:6px 0 0;padding:4px 14px;background:none;border:0;
+    border-top:1px solid #c6d3db;border-radius:0;gap:10px}
+  .notation .val{display:none}
+  .notation .bareme-p{display:inline;font-family:"IBM Plex Mono",monospace;
+    font-size:15px;font-weight:600;color:#2E5266}
+  .prop-pied{margin-top:10px;padding-top:8px}
+  .prop-pied .src{font-size:12.5px}
+  .prop-pied .adp{font-size:11px}
+}
+
+@media print{
+.grp.fus{margin:4px 0 0;padding:6px 14px}
+.grp.fus>.sq+*,.grp.fus>.tw,.grp.fus>.mots{margin-top:6px}
+}
+@media print{
+.ong p.ttab{margin:7px 0 0;font-size:14px}
+.ttab+.tw{margin-top:3px}
+}
+
+/* Le tableau qui se regle sur son contenu. */
+.tw.ajuste{width:max-content;max-width:100%}
+.tw.ajuste table{width:auto}
+.tw.ajuste table.num td{padding-left:30px;padding-right:30px}
+/* Le tableau de calcul reprend son cadre, comme a la question 2 : le cadre ne
+   couvre que les colonnes de calcul, les notes de droite restent dehors. */
+.calcs.cadree,.grp.fus>.calcs.cadree{--nw:250px;--gx:10px;--px:14px;--py:10px;
+  position:relative;background:none;border:0;padding:var(--py) var(--px);
+  grid-template-columns:auto 84px 22px 84px 22px 84px var(--nw)}
+.calcs.cadree>.cadre{position:absolute;top:0;bottom:0;left:0;z-index:0;
+  right:calc(var(--nw) + var(--gx) + var(--px) - 9px);
+  background:#f9fcfd;border:1px solid #6f97a8;border-radius:12px}
+.calcs.cadree>*:not(.cadre){position:relative;z-index:1}
+@media screen and (max-width:620px){
+  .calcs.cadree,.grp.fus>.calcs.cadree{background:#f9fcfd;border:1px solid #6f97a8;
+    grid-template-columns:70px 18px 70px 18px 70px}
+  .calcs.cadree>.cadre{display:none}
+}
+@media print{
+  .calcs.cadree,.grp.fus>.calcs.cadree{--nw:210px;--gx:9px;--px:13px;--py:8px;
+    grid-template-columns:auto 74px 20px 74px 20px 74px var(--nw)}
+}
+
+/* La case du coefficient de proportionnalite : le mot est long. */
+.case.xl{min-width:300px}
+input.ec.xl{width:300px;text-align:center}
+@media screen and (max-width:620px){.case.xl{min-width:0;width:100%}
+  input.ec.xl{width:100%}}
+@media print{.case.xl{min-width:265px}input.ec.xl{width:265px}}
+
+/* Le rappel sous un tableau de calcul : une fois, pas a chaque ligne. */
+.calcs .nt .rappel{display:block;margin-top:7px;white-space:normal;max-width:250px}
+@media print{.calcs .nt .rappel{margin-top:4px;max-width:210px}}
+
+/* La remarque du prof : posee, pas revelee. */
+.remarque.rq-prof p{margin:8px 0 0;font-style:italic;font-size:16px;
+  color:#1c5c39;line-height:1.5}
+.remarque.rq-prof p b{font-style:normal}
+@media print{.remarque.rq-prof p{font-size:14px;margin:6px 0 0}}
+/* Un tableau regle sur son contenu se centre dans son bloc. */
+.tw.ajuste{margin-left:auto;margin-right:auto}
+
+/* Les lignes d'ecriture ne servent pas au corrige. */
+.ecrire{display:none}
+
+/* Sur un telephone, le corps d'un exercice doit pouvoir se retrecir. Sans
+   cela, chaque bloc garde sa largeur naturelle : la fiche sort de l'ecran a
+   droite et rien ne defile - la derniere colonne des tableaux et la colonne
+   « quotient » des divisions sont perdues pour l'eleve.
+   (A l'impression, la mise en page ne change pas.) */
+@media screen{
+  .q-n{min-width:0}
+  .calcs{overflow-x:auto}
+}
+/* Un tableau large se lit quand meme sur un telephone : le titre de la
+   premiere colonne passe a la ligne et les colonnes se resserrent. */
+@media screen and (max-width:620px){
+  .tw table.num th:first-child{white-space:normal}
+  .tw.ajuste table.num td{padding-left:12px;padding-right:12px}
+}
+@media screen and (max-width:430px){
+  .tw.ajuste table.num td{padding-left:6px;padding-right:6px}
+}
+
+/* Les divisions s'ajustent a la place : les cases ou l'eleve ecrit prennent
+   la largeur disponible au lieu de garder une taille fixe qui sort du cadre.
+   Sans cela, sur un telephone, la colonne « quotient » etait hors de l'ecran.
+   (A l'impression, rien ne change.) */
+@media screen and (max-width:620px){
+  .calcs,.deux .calcs,.calcs.cadree,.calcs.avecnotes,.calcs.nuls,
+  .grp.fus>.calcs.cadree{
+    grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);
+    justify-content:stretch;width:auto;gap:7px 5px;padding-left:10px;padding-right:10px}
+  .calcs .cl,.calcs .nt{grid-column:1 / -1}
+  .calcs .n,.calcs .donne,.calcs .ct{width:auto;min-width:0}
+  .calcs .n input.ec,.calcs input.ec,.calcs .case{width:100%;min-width:0}
+}
+/* Sur tablette, la grille des divisions vit dans une colonne etroite : elle
+   prend la meme forme que sur telephone - l'etiquette et la remarque sur
+   leur propre ligne, les cases a la largeur disponible. */
+@media screen and (min-width:621px) and (max-width:1000px){
+  .deux .calcs,.grp.fus>.calcs,.deux .calcs.cadree,.deux .calcs.avecnotes,
+  .grp.fus>.calcs.cadree,.grp.fus>.calcs.avecnotes{
+    grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);
+    justify-content:stretch;width:auto;gap:7px 6px}
+  .deux .calcs>.cadre,.grp.fus>.calcs>.cadre{display:none}
+  .deux .calcs .cl,.deux .calcs .nt,
+  .grp.fus>.calcs .cl,.grp.fus>.calcs .nt{grid-column:1 / -1;white-space:normal}
+  .deux .calcs .n,.deux .calcs .donne,.deux .calcs .ct,
+  .grp.fus>.calcs .n,.grp.fus>.calcs .donne,.grp.fus>.calcs .ct{width:auto;min-width:0}
+  .deux .calcs input.ec,.deux .calcs .case,
+  .grp.fus>.calcs input.ec,.grp.fus>.calcs .case{width:100%;min-width:0}
+}
+/* Exception (09/10/2026) : sur une largeur moyenne (le cadre du site fait
+   moins de 1000 px), une grille de divisions d'une question reste en ligne -
+   l'etiquette, le calcul, puis la remarque a droite s'il y en a une. Empilee,
+   elle s'etalait sur toute la largeur, « Pour 1 kg » seul sur sa ligne. */
+@media screen and (min-width:761px) and (max-width:1000px){
+  .grp.fus>.calcs{grid-template-columns:auto 84px 22px 84px 22px 84px;
+    justify-content:start;gap:8px 8px}
+  .grp.fus>.calcs.avecnotes{
+    grid-template-columns:auto 64px 16px 64px 16px 64px minmax(0,1fr)}
+  .grp.fus>.calcs .cl{grid-column:auto;white-space:nowrap}
+  .grp.fus>.calcs .nt{grid-column:auto;white-space:normal;min-width:0}
+  .deux .calcs:not(.avecnotes){grid-template-columns:auto 56px 14px 56px 14px 56px;
+    justify-content:start;gap:8px 6px}
+  .deux .calcs:not(.avecnotes) .cl{grid-column:auto;white-space:nowrap}
+}
+/* Dans une grille, une case remplit sa colonne : sans la petite marge qu'elle
+   a dans une phrase, sinon elle depasse de 3 px et son bord droit est coupe. */
+.calcs .n>.case{margin-left:0;margin-right:0}
+
+
+/* Un document mis en deux colonnes garde ses dessins et ses tableaux a sa
+   largeur : sur telephone, ils prennent celle de l'ecran. */
+@media screen{
+  .dbl>*,.q4>*{min-width:0}
+  .dbl svg,.q4 svg,.docu svg{max-width:100%;height:auto}
+}
+
+/* Les badges qui annoncent : Situation, Tableau, Graphique, Méthode.
+   Meme couleur pour tous, differente de celle des etapes. */
+.bdg{display:inline-block;margin:0 0 9px;
+  font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:700;
+  font-size:13.5px;line-height:1.35;color:#fff;background:#2E5266;
+  border-radius:20px;padding:6px 15px}
+
+/* Chaque bloc porte un vrai cadre : on voit ou il commence et ou il finit. */
+.situ-b,.tabl-b,.graf-b,.meth-b{margin:14px 0 0;padding:13px 17px 15px;
+  background:#fff;border:1.8px solid #2E5266;border-radius:14px}
+.situ-b p{margin:0;font-size:16px;line-height:1.55}
+/* La phrase qui relie la situation a la donnee : entre les deux blocs,
+   sans cadre, elle fait le pont. */
+p.pont{margin:12px 4px 0;font-size:16px;line-height:1.55;color:#0d1a22}
+.graf-b,.tabl-b{text-align:center}
+.graf-b .bdg,.tabl-b .bdg{text-align:left}
+/* Le tableau reste au milieu de son bloc, ajuste a son contenu. */
+.tabl-b .tbw{margin:2px 0 0}
+.tabl-b .tw{margin-left:auto;margin-right:auto}
+.tabl-b .tw.ajuste{margin-top:0}
+.meth-b{padding-bottom:13px}
+.meth-b .pass{margin:0}
+
+@media screen and (max-width:620px){
+  .situ-b,.tabl-b{padding:11px 13px 12px}
+  .situ-b p{font-size:14.5px}
+}
+/* Sur le papier, les cadres restent aussi visibles, mais la feuille est
+   comptee : un ecran tient sur une page. Le texte garde sa taille ; c'est
+   le blanc autour qui se resserre. */
+@media print{
+  .situ-b,.tabl-b,.graf-b{margin:6px 0 0;break-inside:avoid}
+  .situ-b,.tabl-b,.graf-b,.meth-b{margin-top:6px;padding:6px 7px 7px}
+  .situ-b p,p.pont{font-size:14.5px}
+  .bdg{font-size:11.5px;margin-bottom:3px;padding:2px 10px}
+  p.pont{margin:7px 4px 0}
+  .meth-b>*+*{margin-top:4px}
+  .meth-b .sq,.meth-b .qcm{padding-top:5px;padding-bottom:5px}
+  .meth-b .calcs{padding-top:3px;padding-bottom:3px;gap:5px 12px;margin:6px 0 0}
+}
+
+/* Les fleches courbes : a gauche on descend de la ligne du haut a la ligne
+   du bas (x coef), a droite on remonte (/ coef). */
+.flx{position:relative;display:inline-block;vertical-align:top;max-width:100%}
+.flx.fg{margin-left:94px}.flx.fd{margin-right:94px}
+.flx.fg.fd{max-width:calc(100% - 188px)}
+.flx.fg:not(.fd){max-width:calc(100% - 94px)}
+.flx.fg.fk{margin-left:150px;max-width:calc(100% - 150px)}
+.flx .tw{overflow-x:visible;margin:0}
+.arc{position:absolute;top:25%;bottom:25%;width:26px;border:2.6px solid #2E5266}
+.arc.g{right:100%;margin-right:5px;border-right:0;border-radius:26px 0 0 26px}
+.arc.d{left:100%;margin-left:5px;border-left:0;border-radius:0 26px 26px 0}
+.arc::after{content:"";position:absolute;border-top:6px solid transparent;
+  border-bottom:6px solid transparent}
+.arc.g::after{right:-11px;bottom:-7.3px;border-left:11px solid #2E5266}
+.arc.d::after{left:-11px;top:-7.3px;border-right:11px solid #2E5266}
+.cfp{position:absolute;top:50%;transform:translateY(-50%);
+  font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:700;
+  font-size:16px;color:#2E5266;background:#fff;border:1.8px solid #2E5266;
+  border-radius:20px;padding:6px 11px;white-space:nowrap}
+.cfp.g{right:100%;margin-right:37px}
+.cfp.d{left:100%;margin-left:37px}
+.cfp .case{min-width:54px}
+.cfp input.ec{width:56px}
+.flx .tw.ajuste table.num td{padding-left:12px;padding-right:12px}
+td.vcal{line-height:1.3;white-space:nowrap}
+.formules{margin:12px 0 0;padding:10px 14px;border:2px solid #1D7A33;border-radius:10px;background:#fff}
+.formules p{margin:3px 0;font-size:16px;line-height:1.5}
+.q5{display:inline-block;margin-top:4px;font-weight:700;color:#8a4b08}
+.tabl-b p.apres{margin:10px 0 0;font-size:16px;line-height:1.5}
+.pass{grid-template-columns:minmax(0,1fr)}
+@media screen and (max-width:900px){
+  .flx .tw.ajuste table.num td{padding-left:9px;padding-right:9px}
+  .flx .tw table.num th:first-child{white-space:normal;min-width:130px}
+}
+@media screen and (max-width:620px){
+  .flx{display:block}
+  .flx .tw{overflow-x:auto}
+  .flx .tw table.num th:first-child{min-width:84px;font-size:14px}
+  .flx .tw table.num td{font-size:15px}
+  .flx .tw.ajuste table.num td{padding-left:5px;padding-right:5px}
+  .flx.fg,.flx.fg.fk{margin-left:30px}.flx.fd{margin-right:30px}
+  .flx.fg.fd{max-width:calc(100% - 60px)}
+  .flx.fg:not(.fd),.flx.fg.fk{max-width:calc(100% - 30px)}
+  .arc{width:16px}
+  .cfp.g{left:-30px}.cfp.d{right:-30px}
+  /* Sur le telephone, l'etiquette monte au-dessus de sa fleche. */
+  .flx.fg{margin-left:36px}.flx.fd{margin-right:36px}
+  .flx.fg.fd{max-width:calc(100% - 72px)}
+  .flx.fg:not(.fd),.flx.fg.fk{margin-left:36px;max-width:calc(100% - 36px)}
+  .flx.fg,.flx.fd{margin-top:46px}
+  .cfp{top:-44px;transform:none;font-size:14.5px;padding:4px 9px}
+  .cfp.g{right:auto;left:-36px;margin:0}
+  .cfp.d{left:auto;right:-36px;margin:0}
+  .arc{width:20px}
+  .flx .tw.ajuste table.num td{padding-left:6px;padding-right:6px}
+  .flx .tw table.num th:first-child{white-space:normal}
+}
+@media print{
+  .cfp{font-size:14.5px;padding:4px 9px}
+  .flx.fg{margin-left:86px}.flx.fd{margin-right:86px}
+  .flx.fg.fk{margin-left:140px}
+  .flx .tw.ajuste table.num td{padding-left:9px;padding-right:9px}
+  .flx .tw table.num th:first-child{white-space:normal}
+}
+
+/* Exercices d'application : la reponse de l'exemple, le rappel. */
+p.phr{margin:12px 0 0;font-size:16px;line-height:1.5}
+.ong.meth dl.lst{margin:12px 0 0}
+.ong.meth dl.lst>div{display:grid;grid-template-columns:200px 1fr;gap:12px;
+  padding:9px 0;border-top:1.4px solid #2E5266}
+.ong.meth dl.lst dt{font-weight:700;color:#2E5266}
+.ong.meth dl.lst dd{margin:0;font-size:16px;line-height:1.5}
+@media screen and (max-width:620px){
+  .ong.meth dl.lst>div{grid-template-columns:1fr;gap:4px}}
+/* Le titre du bloc d'un tableau d'exercice. */
+.cmp:empty{display:none}
+p.just{margin:10px 0 0}
+.ong.voc .lst.une{grid-template-columns:1fr}
+.flcoef{margin:11px 0 2px;min-width:0}
+.flcoef svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.tw.nu table.num td{min-width:0;text-align:center}
+/* Des tableaux resserres autour des nombres. */
+.ong .tabl-b .tw table.num,.tabl-b .tw table.num{width:auto!important;margin-left:auto;margin-right:auto}
+.tabl-b .tw.ajuste{width:max-content!important;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+.tabl-b .tw.ajuste table.num td,.tabl-b .tw.ajuste table.num th{padding:7px 12px}
+.tabl-b .tw.ajuste table.num td{min-width:46px}
+.tabl-b .tw table.num th:first-child{width:auto!important}
+.tabl-b td .case,.tabl-b td input.ec{min-width:68px;width:68px}
+.tabl-b td .case{width:auto;white-space:nowrap}
+/* Les zones libres : les calculs, la phrase et la justification. */
+p.zonep{margin:6px 0 0}
+/* Le tableau a gauche, ce qui s'y rapporte a droite. */
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;
+  align-items:center;margin-top:14px}
+.duo>.tabl-b{margin-top:0}
+.duo>.meth-b,.duo>.grp.fus{margin-top:0}
+.duo>p.phr{margin:0}
+.duo .pas p.cas{white-space:normal}
+.duo>.droite{display:grid;gap:10px;min-width:0}
+.duo>.droite>.grp.fus{margin:0}
+.duo>.droite.ex-d>.pas{margin:0;background:#fff;border:1.4px solid #2E5266;border-radius:12px;padding:10px 12px}
+.ong.meth>p.phr{margin-top:14px}
+/* Exercice : la question au-dessus du tableau, la phrase reponse en dessous. */
+.q p.enonce.qst{margin:2px 0 10px;font-size:17px}
+.q div.phr.phrz{margin:14px 0 0;font-size:16px;line-height:1.5;background:#fff;border:1.4px solid #5DA65D;border-left:4px solid #5DA65D;border-radius:12px;padding:12px 16px}
+.q div.phr.phrz p.zonep{margin:6px 0 0}
+.q div.phr.phrz .case.zone.zf .zl{display:block}
+.q div.phr.phrz .case.zone.zf b{font-weight:800}
+.q div.phr.phrz .case.zone.pose{background:#EAF5EC!important;border-color:#1C5C39!important;color:#1C5C39;font-weight:500}
+textarea.ec.zone.z1,.case.zone.z1{min-height:2.6em}
+textarea.ec.zone.z2,.case.zone.z2{min-height:4.2em}
+.ex-d .pas p.zonep{margin:0}
+/* Les lignes de calcul : une puce ronde. */
+.ex-d .pas p.cas{border-left:0!important;padding-left:18px!important;position:relative}
+.ex-d .pas p.cas::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:#1C5C39}
+.rouge,td.rouge,.pas p.cas b.rouge{color:#C0141C!important}
+/* Un seul bloc : le tableau a gauche, le texte a droite. */
+.duo.bloc{background:#fff;border:1.6px solid #2E5266;border-radius:14px;padding:14px 16px;align-items:center}
+.q .duo.bloc{background:none;border:0;padding:0}
+.duo.bloc{grid-template-columns:auto minmax(200px,1fr)}
+@media screen and (max-width:560px){.duo.bloc{grid-template-columns:minmax(0,1fr)}
+  .duo.bloc>.droite.ex-d{border-left:0;padding-left:0;border-top:1.6px solid #2E5266;padding-top:12px}}
+@media screen and (max-width:900px){.duo.bloc .tabl-b .tw.ajuste table.num td,.duo.bloc .tabl-b .tw.ajuste table.num th{padding:6px 8px}
+  .duo.bloc .tabl-b .tw.ajuste table.num td{min-width:34px}
+  .duo.bloc .tabl-b td .case,.duo.bloc .tabl-b td input.ec{min-width:0;width:52px}}
+.duo.bloc>.tabl-b{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0!important}
+.duo.bloc>.droite.ex-d{border-left:1.6px solid #2E5266;padding-left:16px;gap:12px}
+.duo.bloc>.droite.ex-d>.pas{border:0!important;background:none!important;padding:0!important;border-radius:0}
+.duo.bloc>.droite.ex-d>.pas+.pas{border-top:1.2px dashed #2E5266!important;padding-top:10px!important}
+@media screen and (max-width:560px){.duo.bloc>.droite.ex-d{border-left:0;padding-left:0;border-top:1.6px solid #2E5266;padding-top:12px}}
+.duo>.droite.ex-d>.pas{box-sizing:border-box;min-width:0;max-width:100%}
+.duo>.droite.ex-d>.pas>div{min-width:0}
+.ex-d .pas .calcs.nuls{overflow:visible!important;padding-right:3px!important;border:0!important;padding-left:0!important;padding-top:0!important;padding-bottom:0!important;background:none!important;margin:4px 0 0!important;box-shadow:none!important}
+.ex-d .pas .qcm{padding:0!important;margin:0!important;border:0!important;background:none!important;min-height:0!important}
+.duo>.droite.ex-d>.pas{display:block!important}
+.duo>.droite.ex-d>.pas>.et{display:inline-block;margin:0 0 8px;white-space:nowrap}
+.duo>.droite.ex-d>.pas>div{border-left:0!important;padding-left:4px!important;margin:0!important}
+.duo>.droite.ex-d>.pas p.cas{white-space:normal!important}
+.duo>.droite .calcs.nuls{grid-template-columns:minmax(0,74px) 16px minmax(0,74px) 16px minmax(0,74px);gap:6px 4px}
+.duo>.droite .calcs.nuls .n{min-width:0;overflow:visible;padding:0 1px}
+.duo>.droite .calcs.nuls .case,.duo>.droite .calcs.nuls input.ec{min-width:0;width:100%;box-sizing:border-box}
+p.calcl{margin:0 0 2px}
+p.consigne2{margin:4px 2px 12px;font-size:17px;line-height:1.5}
+p.consigne2 .cmp{color:#00778a;font-style:italic;font-weight:700;margin-right:6px}
+@media print{p.consigne2{margin:2px 2px 6px;font-size:14.5px}}
+@media screen and (max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:620px){.tabl-b .tw.ajuste{width:auto!important;overflow-x:auto}
+  .tabl-b .tw.ajuste table.num td,.tabl-b .tw.ajuste table.num th{padding:6px 7px}
+  .tabl-b td .case,.tabl-b td input.ec{width:56px}}
+.case.zone,textarea.ec.zone{display:block;width:100%;box-sizing:border-box;
+  font:inherit;font-size:16px;line-height:1.6;padding:8px 10px;
+  border:1.4px solid #2E5266;border-radius:9px;background:#fff;resize:vertical;
+  white-space:pre-line;text-align:left}
+textarea.ec.zone.z4,.case.zone.z4{min-height:7.2em}
+textarea.ec.zone.z3,.case.zone.z3{min-height:5.6em}
+@media print{.flcoef{margin:7px 0 0}.flcoef svg{max-width:450px}}
+p.just .case.large,p.just input.ec.grand{display:block;width:100%;margin-top:6px}
+.tabl-b p.apres{text-align:left}
+.ong.meth dl.lst dt{color:#fff}
+/* Les exercices d'application ne sont pas notes. */
+.notation{display:none!important}
+/* Les cases a remplir dans le tableau : un bord qui se voit. */
+.tabl-b td input.ec,.tabl-b td .case{border:1.4px solid #2E5266!important;
+  border-style:solid!important;background:#fff}
+.q.ong.quest + .q.ong.quest{margin-top:22px}
+/* Corrige : les reponses des zones a. et b. */
+.ex-d .case.zone.pose{background:#EAF5EC!important;border-color:#1C5C39!important;color:#1C5C39;font-style:italic;white-space:normal}
+.ex-d .case.zone.zf .zl{display:block;position:relative;padding-left:18px}
+.ex-d .case.zone.zf .zl+.zl{margin-top:3px}
+.ex-d .case.zone.zf .zl::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:#1C5C39}
+.ex-d .case.zone.zf b{font-weight:800}
+/* La methode deroulee sur un exemple : la regle, puis ce qu'elle donne ici. */
+.ong p.enonce{margin:10px 0 0;font-size:16px}
+.sq p{margin:0}
+.sq p + p{margin-top:6px}
+/* Les exercices de fin se passent des reperes : la colonne de gauche
+   disparait, la grille n'a plus que les colonnes de calcul. */
+.calcs.nuls{grid-template-columns:84px 22px 84px 22px 84px;justify-content:center}
+@media screen and (max-width:620px){
+  .calcs.nuls{grid-template-columns:70px 18px 70px 18px 70px}}
+.pass{margin:15px 0 0;display:grid;gap:11px}
+.pas{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  background:#fff;border:1.6px solid var(--ch);border-radius:12px;padding:12px 16px}
+.pas .et{min-width:132px;font-family:"Source Sans 3","Segoe UI",sans-serif;
+  font-weight:600;font-size:12.5px;color:#fff;background:var(--ch);
+  border-radius:20px;padding:4px 11px;text-align:center;line-height:1.45}
+.pas p{margin:0;font-size:16px;line-height:1.5}
+.pas p.regle + p.regle{margin-top:4px}
+.pas p.cas{padding-left:12px;border-left:3px solid #9ec89e;
+  font-style:italic;color:#1c5c39}
+.pas p.regle + p.cas{margin-top:9px}
+.pas p.cas + p.cas{margin-top:4px}
+/* Dans l'exercice, le bloc Méthode commence apres la question. */
+.grp.fus>.meth-b{margin-top:13px}
+
+/* Le bandeau qui ouvre les exercices. */
+.bandeau{margin:28px 0 12px;padding:11px 20px;border-radius:12px;
+  background:#2E5266;color:#fff;text-align:center;
+  font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:700;
+  font-size:17px;letter-spacing:.2px;text-transform:uppercase;line-height:1.35}
+
+/* La question de l'exercice : celle a laquelle les quatre etapes repondent. */
+.prob{margin:13px 0 0;padding:10px 16px;border-radius:10px;
+  background:#fdf1e4;border:1.6px solid #b5793a;
+  font-weight:700;font-size:16.5px;color:#8a4b12}
+
+@media screen and (max-width:620px){
+  .pas{grid-template-columns:1fr;gap:8px}
+  .pas .et{justify-self:start}
+  .bandeau{font-size:15px;padding:10px 14px}
+}
+@media print{
+  .pass{gap:7px;margin:10px 0 0}
+  .pas{padding:8px 13px;gap:11px;break-inside:avoid}
+  .pas p,.ong p.enonce{font-size:14px}
+  .pas p.cas{margin-top:5px}
+  .pas .et{font-size:11px;min-width:118px;padding:3px 9px}
+  .bandeau{margin:16px 0 9px;padding:7px 15px;font-size:14.5px}
+  .prob{margin:9px 0 0;padding:7px 13px;font-size:14.5px;break-inside:avoid}
+  .print-id{display:flex!important}
+  /* Sur le papier, les deux mots restent noirs : l'eleve entoure le bon. */
+  .mo{font-size:14.5px;padding:3px 13px;border-color:#6f97a8;color:#0d1a22}
+  .mo.fane{opacity:1}
+}
+
+
+/* Un document mis en deux colonnes garde ses dessins et ses tableaux a sa
+   largeur : sur telephone, ils prennent celle de l'ecran. */
+@media screen{
+  .dbl>*,.q4>*{min-width:0}
+  .dbl svg,.q4 svg,.docu svg{max-width:100%;height:auto}
+}
+
+/* Le corps d'un exercice doit pouvoir se retrecir. Sans cela, sur un
+   telephone, chaque bloc gardait sa largeur naturelle : la fiche sortait de
+   l'ecran a droite, et rien ne defilait - la derniere colonne des tableaux et
+   la colonne « quotient » etaient perdues pour l'eleve.
+   (A l'impression, la mise en page ne change pas.) */
+@media screen{
+  .q-n{min-width:0}
+  .calcs{overflow-x:auto}
+}
+/* Un tableau large se lit quand meme sur un telephone : le titre de la
+   premiere colonne passe a la ligne, les colonnes se resserrent, et s'il
+   reste trop large il se fait glisser du doigt. */
+@media screen and (max-width:620px){
+  .tw table.num th:first-child{white-space:normal}
+  .tw.ajuste table.num td{padding-left:12px;padding-right:12px}
+}
+/* Sur un telephone tenu a la main, un tableau de trois colonnes tient en
+   entier : il n'y a plus que les tableaux tres larges a faire glisser. */
+@media screen and (max-width:430px){
+  .tw.ajuste table.num td{padding-left:6px;padding-right:6px}
+}
+
+/* Les bords des cases ou l'eleve ecrit se voient : jamais de gris pale.
+   Le calculatrice suit la meme regle que le reste de la fiche. */
+input.ec,textarea.ec,.rep-lib{border:1.4px solid #2E5266}
+input.ec:focus,textarea.ec:focus,.rep-lib:focus{outline:2px solid #00778a}
+#calc{border-color:#2E5266}
+#calc-e,#calc-t button{border:1.4px solid #2E5266}
+.lst .fx{border:1.4px solid #2E5266}
+.zoom-b{border:1.4px solid #2E5266}
+/* L'identite, une seule fois, en haut de la fiche. */
+/* Les deux mots sont ecrits dans la phrase : a l'ecran on clique sur le bon,
+   sur le papier on l'entoure. */
+.ouou{display:inline-flex;gap:8px;vertical-align:middle;margin:0 2px}
+.mo{font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:700;
+  font-size:15.5px;color:#2E5266;background:#fff;border:1.8px solid #2E5266;
+  border-radius:20px;padding:4px 15px;cursor:pointer;
+  transition:background .12s,color .12s,opacity .12s}
+.mo:hover{background:#eef4f7}
+.mo.pris,.mo.pose{color:#fff;background:#3f7f5f;border-color:#3f7f5f}
+.mo.fane{opacity:.3}
+
+/* Le pied de page : la ligne d'identification, puis la mention. Il degage
+   la barre flottante du bas. */
+.prop-pied{margin-bottom:88px}
+.prop-pied .src{margin:0;font-weight:400}
+.prop-pied .src b{font-weight:700}
+.prop-pied .adp{display:block;margin:4px 0 0}
+.prop-pied .pm{color:#00A5BF;font-weight:700}
+
+.ap-moi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  margin:0 0 16px;padding:12px 18px;background:#f4f8fa;
+  border:1.6px solid #2E5266;border-radius:12px}
+.ap-moi .et{font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#2E5266;
+  border-radius:8px;padding:4px 10px}
+.ap-moi label{font-weight:700;font-size:14.5px;color:#2E5266}
+.ap-moi input,.ap-moi select{margin-left:7px;font:inherit;font-weight:400;
+  padding:6px 10px;border:1.6px solid #2E5266;border-radius:9px;background:#fff}
+/* Le nom verifie s'ecrit en entier : PINEDA MORILLO ne doit pas
+   s'afficher coupe. */
+.ap-moi input{width:150px}
+.ap-moi label:first-of-type input{width:210px}
+@media screen and (max-width:900px){
+  .ap-moi label:first-of-type input{width:170px}
+}
+
+/* Une page a l'ecran, tout a la suite a l'impression. */
+.ap-ecr{display:none}
+.ap-ecr.on{display:block}
+.ap-fil{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.ap-fil .ap-ft{font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:600;
+  font-size:13px;color:#2E5266;background:#fff;border:1.6px solid #2E5266;
+  border-radius:20px;padding:6px 14px;cursor:pointer}
+.ap-fil .ap-ft:hover{background:#eef4f7}
+.ap-fil .ap-ft.on{color:#fff;background:#2E5266;border-color:#2E5266}
+.ap-fil .ap-ft.fait{border-color:#3f7f5f;color:#1c5c39;background:#e8f5ee}
+.ap-fil .ap-ft.on.fait{color:#fff;background:#3f7f5f}
+.ap-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:18px 0 0;padding:12px 16px;background:#f4f8fa;
+  border:1.6px solid #2E5266;border-radius:12px}
+.ap-nav .ap-nb{font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:600;
+  font-size:15px;color:#fff;background:#2E5266;border:0;border-radius:20px;
+  padding:9px 20px;cursor:pointer}
+.ap-nav .ap-nb[disabled]{background:#c3d0d7;cursor:default}
+.ap-nav .ap-nbi{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#2E5266}
+
+/* Le bouton d'envoi, au bas de chaque exercice. */
+.ap-env{margin:18px 0 0;padding:14px 18px;background:#f0f9f4;
+  border:1.6px solid #3f7f5f;border-radius:12px}
+.ap-env p{margin:0 0 10px;font-size:15.5px;color:#1c5c39}
+.ap-env .ap-benv{font-family:"Source Sans 3","Segoe UI",sans-serif;font-weight:600;
+  font-size:15px;color:#fff;background:#3f7f5f;border:0;border-radius:20px;
+  padding:10px 22px;cursor:pointer}
+.ap-env .ap-benv:hover{background:#34694f}
+.ap-env .ap-etat{margin-left:14px;font-size:14.5px;font-weight:700;color:#1c5c39}
+.ap-env .ap-etat.ko{color:#9a3412}
+@media screen and (max-width:620px){
+  .ap-moi input{width:100%}
+  .ap-moi label{display:block;width:100%}
+  .ap-nav{flex-direction:column}
+  .ap-nav .ap-nb{width:100%}
+}
+@media print{
+  .ap-ecr{display:block!important;break-after:page}
+  .ap-ecr:last-child{break-after:auto}
+  .ap-off{display:none!important}
+  .print-id{display:flex!important}
+  /* Sur le papier, les deux mots restent noirs : l'eleve entoure le bon. */
+  .mo{font-size:14.5px;padding:3px 13px;border-color:#6f97a8;color:#0d1a22}
+  .mo.fane{opacity:1}
+  /* A l'impression, c'est Chromium qui ecrit le pied et la pagination :
+     celui du HTML se retire pour ne pas doubler. */
+  .prop-pied{display:none!important}
+
+  /* Lisibilite avant tout : un seul bloc par feuille, un corps genereux,
+     des interlignes larges et des blocs bien detaches les uns des autres.
+     Les eleves lisent mal ; la fiche est faite comme pour des dys. */
+  header.tete{padding:0}
+  header.tete{margin-bottom:6px}
+  header.tete .wrap{padding:2px 0 1px}
+  header.tete h1{font-size:19px;margin:1px 0}
+  /* Le sur-titre redit ce que le pied de page ecrit deja. */
+  header.tete .kick{display:none}
+  header.tete .sub{font-size:13.5px;margin:2px 0 0}
+  .print-id{margin-top:3px;font-size:12.5px}
+
+  .ong.meth{margin:3px 0 6px;padding:8px 12px 7px}
+  .ong.meth .lb{font-size:14px;padding:4px 12px}
+  .ong p.enonce{margin:10px 0 0;font-size:14.5px}
+  .pass{gap:5px;margin:8px 0 0}
+  .pas{padding:6px 11px;gap:10px}
+  .pas p{font-size:14.5px;line-height:1.45}
+  .pas p.regle + p.regle{margin-top:3px}
+  .pas p.regle + p.cas{margin-top:6px}
+  .pas p.cas + p.cas{margin-top:3px}
+  .pas .et{font-size:12px;min-width:112px;padding:3px 8px}
+
+  .ong.quest{margin:5px 0 5px;padding:8px 12px 6px}
+  .qn,.cmp{font-size:18px}
+  .bandeau{margin:0 0 8px;padding:5px 12px;font-size:13.5px}
+  .prob{margin:7px 0 0;padding:6px 12px;font-size:16px}
+  .grp.fus{margin:7px 0 0;padding:7px 8px}
+  .grp.fus>.sq+*{margin-top:10px}
+  .sq{gap:12px}
+  .sq .sql{font-size:15px;padding:3px 11px}
+  .sq p{font-size:15px;line-height:1.45}
+  .sq p + p{margin-top:7px}
+  .qcm p{font-size:15px;line-height:1.55}
+  .tw table.num th,.tw table.num td{font-size:14.5px;padding-top:6px;
+    padding-bottom:6px}
+  .tw.ajuste table.num td{padding-left:16px;padding-right:16px}
+  .calcs{gap:5px 12px;margin:8px 0 0}
+  .calcs .ct{font-size:14px}
+  .calcs .cl{font-size:15px}
+  .coche{padding:6px 14px;font-size:14.5px}
+  input.ec{font-size:15px;padding:5px 7px}
+  .case.xl{min-width:238px}
+  input.ec.xl{width:238px}
+}
+
+
+/* La calculatrice de l'ecran. */
+#calc-b{position:fixed;right:18px;bottom:18px;z-index:40;
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#fff;
+  background:#2E5266;border:0;border-radius:24px;padding:11px 20px;
+  box-shadow:0 6px 18px -6px rgba(13,26,34,.5)}
+#calc-b:hover{background:#00778a}
+#calc{position:fixed;right:18px;bottom:70px;z-index:40;width:266px;
+  background:#fff;border:1px solid #9fb0bb;border-radius:18px;padding:14px;
+  box-shadow:0 14px 40px -12px rgba(13,26,34,.45)}
+#calc.ferme{display:none}
+#calc-e{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;
+  text-align:right;background:#f2f6f8;border:1px solid #c6d3db;border-radius:11px;
+  padding:12px 14px;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+#calc-t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#calc-t button{font:inherit;font-size:18px;font-weight:600;cursor:pointer;
+  color:#0d1a22;background:#f5f8fa;border:1px solid #c6d3db;border-radius:11px;
+  padding:11px 0}
+#calc-t button:hover{background:#e2f6fa;border-color:#00A5BF}
+#calc-t button.g{background:#eaeff3;font-size:16px}
+#calc-t button.o{background:#e2f6fa;color:#00778a}
+#calc-t button.eg{background:#00778a;color:#fff;border-color:#00778a}
+#calc-t button.l0{grid-column:span 2}
+@media print{ #calc-b,#calc{display:none} }
+</style>
+
+<style id="site-cap">
+/* la correction telle qu'elle se lit sur le site des eleves */
+html,body{background:#fff!important}
+.pilote,.notation,.bareme-p,#note,.note,.rq-prof,.zoom-b,.ap-nav,.prop-pied,
+.lien-meth,.ong.meth:has(.lien-meth),nav.tabs,footer.pied,header.hero .kick{display:none!important}
+/* les onglets d'un AP : chaque exercice s'ouvre depuis sa carte, un seul a la
+   fois ; les onglets restaient visibles, inertes, « Exemple 1 » allume (06/10/2026) */
+nav.ap-fil{display:none!important}
+.tete .mrq,.tete .etat{display:none!important}
+body{padding-bottom:0!important}
+.baudio{max-width:calc(100% - 16px)!important;flex-wrap:wrap!important}
+@media (max-width:700px){
+  .rel{overflow-x:auto!important}
+  .rel .gr{min-width:600px!important}
+  /* les quotients « a / b = c » : cinq colonnes de 84 px ne tenaient pas sur
+     un telephone, les nombres etaient coupes (06/10/2026) */
+  .calcs:not(.avecnotes){grid-template-columns:repeat(5,auto)!important;
+    justify-content:start!important;column-gap:6px!important;max-width:100%;overflow-x:auto}
+  .calcs .n{width:auto!important;min-width:0!important}
+  .calcs .case{min-width:3.2em!important}}
+.glisse{margin:0 0 6px;font-size:14.5px;font-weight:700;color:#22323b}
+.wrap{margin-top:0!important;padding-bottom:14px!important;margin-bottom:0!important;min-height:0!important}
+</style>
+</head>
+<!-- « identifie » : la fiche de l'eleve se cache tant qu'il n'a pas ecrit son
+     nom. Un corrige n'a personne a identifier - il s'ouvre deja ouvert. -->
+<body class="identifie">
+<header class="tete">
+  <div class="wrap" style="padding-bottom:0">
+    <p class="kick">1CAP EPC · Mathématiques · M<sup>me</sup> Talbaut</p>
+    <h1>Exercices - Passer par l’unité</h1>
+    <p class="sub">Chapitre 1 · Proportionnalité - Séquence 1</p>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="exo" data-exo="act1"><div class="exo-c"><nav class="ap-fil ap-off"><button type="button" class="ap-ft on" data-n="0">Vocabulaire et exemple</button><button type="button" class="ap-ft" data-n="1">Exercice</button></nav><section class="ap-ecr on" data-t="Vocabulaire et exemple"><div class="ong voc"><span class="lb">Le vocabulaire de la séance</span><dl class="lst une"><div class="pleine"><dt>Le prix unitaire</dt><dd><ul class="idees"><li>C’est le prix d’<b>un seul article</b> : le prix pour <b>1 unité</b>.</li><li>Le <b>coefficient de proportionnalité</b> est le <b>prix à l’unité</b>.</li><li>Il se calcule avec le <b>quotient</b> : <b>nombre du bas / nombre du haut</b>.</li></ul></dd></div><div class="pleine"><dt>Passer par l’unité</dt><dd><ul class="idees"><li><b>Calculer</b> d’abord la valeur pour <b>1 unité</b>.</li><li>Pour <b>descendre</b> dans le tableau, <b>multiplier</b> par cette valeur.</li><li>Pour <b>remonter</b> dans le tableau, <b>diviser</b> par cette valeur.</li></ul><div class="flcoef"><svg viewBox="-50 0 700 140" role="img"
+  aria-label="Un tableau de deux lignes. Une flèche descend de la première ligne vers la deuxième : multiplier par le coefficient de proportionnalité. Une flèche remonte de la deuxième vers la première : diviser par le coefficient de proportionnalité.">
+<defs>
+  <marker id="pte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+    markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,1 L9,5 L0,9 z" fill="#2E5266"/>
+  </marker>
+</defs>
+<rect x="190" y="25" width="220" height="90" fill="#fff" stroke="#2E5266"
+  stroke-width="2" rx="6"/>
+<line x1="190" y1="70" x2="410" y2="70" stroke="#2E5266" stroke-width="2"/>
+<line x1="263.3" y1="25" x2="263.3" y2="115" stroke="#2E5266" stroke-width="2"/>
+<line x1="336.7" y1="25" x2="336.7" y2="115" stroke="#2E5266" stroke-width="2"/>
+<path d="M190,47 C150,47 150,93 188,93" fill="none" stroke="#2E5266"
+  stroke-width="2.6" marker-end="url(#pte)"/>
+<path d="M410,93 C450,93 450,47 412,47" fill="none" stroke="#2E5266"
+  stroke-width="2.6" marker-end="url(#pte)"/>
+<text x="144" y="79" text-anchor="end" font-family="Source Sans 3, Segoe UI, Arial, sans-serif"
+  font-size="26" font-weight="700" fill="#B5470B">× Coef. Prop.</text>
+<text x="456" y="79" text-anchor="start" font-family="Source Sans 3, Segoe UI, Arial, sans-serif"
+  font-size="26" font-weight="700" fill="#B5470B">/ Coef. Prop.</text>
+</svg></div></dd></div></dl></div><div class="ong meth"><span class="lb">Exercice corrigé : exemple - le prix des crayons</span><p class="enonce">5 crayons coûtent 2,50 €. <b>Calculer</b> combien coûtent 19 puis 30 crayons ?</p><p class="enonce"><b>Compléter</b> le tableau en passant par l’unité.</p><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction du nombre de crayons</span><div class="tbw"><div class="tw ajuste"><table class="num"><tbody><tr><th>Crayons</th><td>1</td><td>5</td><td>19</td><td>30</td></tr><tr><th>Prix (€)</th><td class="don">?</td><td class="don">2,50</td><td class="don">?</td><td class="don">?</td></tr></tbody></table></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">a. Calculer le prix unitaire</span><div><div class="cass"><p class="cas">chiffre du bas / chiffre du haut = 2,50 / 5 = <b>0,50</b></p><p class="cas">1 crayon coûte 0,50 € : c’est le coefficient de proportionnalité.</p></div></div></div></div></div><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction du nombre de crayons</span><div class="tbw"><div class="flx fg fd"><span class="arc g"></span><span class="cfp g">× <b>0,50</b></span><div class="tw ajuste"><table class="num"><tbody><tr><th>Crayons</th><td>1</td><td>5</td><td>19</td><td>30</td></tr><tr><th>Prix (€)</th><td class="don vcal">0,50</td><td class="don">2,50</td><td class="don vcal rouge">9,50</td><td class="don vcal rouge">15,00</td></tr></tbody></table></div><span class="arc d"></span><span class="cfp d">/ <b>0,50</b></span></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">b. Compléter les 2 prix manquants</span><div><div class="cass"><p class="cas">19 × 0,50 = <b class="rouge">9,50</b></p><p class="cas">30 × 0,50 = <b class="rouge">15,00</b></p></div></div></div></div></div><p class="phr"><b>Réponse :</b><br><b>1</b> crayon coûte <b>0,50 €</b>.<br><b>19</b> crayons coûtent <b>9,50 €</b>.<br><b>30</b> crayons coûtent <b>15,00 €</b>.</p></div><div class="ap-nav ap-off"><button type="button" class="ap-nb ap-prec" disabled>← Précédent</button><span class="ap-nbi">1 / 2</span><button type="button" class="ap-nb ap-suiv">Suivant →</button></div></section><section class="ap-ecr" data-t="Exercice"><p class="bandeau">Exercice : compléter les tableaux en passant par l’unité</p><p class="consigne2"><span class="cmp">Réaliser</span> <b>Compléter</b> les tableaux suivants en passant par l’unité (le coefficient de proportionnalité).</p><div class="q ong quest" data-pts="0"><div class="q-h"><span class="q-n"><span class="qn">Tableau 1</span> <span class="cmp"></span> <p class="enonce qst">5 L d’essence coûtent 6,50 €. <b>Calculer</b> combien coûtent 12 L puis 20 L d’essence ?</p><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction de la quantité d’essence</span><div class="tbw"><div class="tw ajuste"><table class="num"><tbody><tr><th>Essence (L)</th><td>1</td><td>5</td><td>12</td><td>20</td></tr><tr><th>Prix (€)</th><td class="don"><span class="case" id="u1-t0"></span></td><td class="don">6,50</td><td class="don"><span class="case" id="u1-t2"></span></td><td class="don"><span class="case" id="u1-t3"></span></td></tr></tbody></table></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">a. Calculer le prix unitaire</span><div><div class="calcs nuls"><div class="n"><span class="case" id="u1-da"></span></div><div class="s">/</div><div class="n"><span class="case" id="u1-db"></span></div><div class="s">=</div><div class="n"><span class="case" id="u1-dr"></span></div></div></div></div><div class="pas"><span class="et">b. Compléter les 2 prix manquants</span><div><div class="calcs nuls"><div class="n"><span class="case" id="u1-ma"></span></div><div class="s">×</div><div class="n"><span class="case" id="u1-mb"></span></div><div class="s">=</div><div class="n"><span class="case" id="u1-mr"></span></div></div><div class="calcs nuls"><div class="n"><span class="case" id="u1-na"></span></div><div class="s">×</div><div class="n"><span class="case" id="u1-nb"></span></div><div class="s">=</div><div class="n"><span class="case" id="u1-nr"></span></div></div></div></div></div></div><div class="phr phrz"><b>Réponse :</b><p class="zonep"><span class="case zone z3" id="u1-r"></span></p></div></span></div><div class="rep cel" data-cel="u1-t0|u1-t2|u1-t3" data-val="1,30|15,60|26,00"><div class="rc"></div></div><div class="rep cel" data-cel="u1-da|u1-db|u1-dr" data-val="6,50|5|1,30"><div class="rc"></div></div><div class="rep cel" data-cel="u1-ma|u1-mb|u1-mr" data-val="12|1,30|15,60"><div class="rc"></div></div><div class="rep cel" data-cel="u1-na|u1-nb|u1-nr" data-val="20|1,30|26,00"><div class="rc"></div></div><div class="rep cel" data-cel="u1-r" data-val="1 L d’essence coûte 1,30 €.&#10;12 L coûtent 15,60 €.&#10;20 L coûtent 26,00 €."><div class="rc"></div></div></div><div class="q ong quest" data-pts="0"><div class="q-h"><span class="q-n"><span class="qn">Tableau 2</span> <span class="cmp"></span> <p class="enonce qst">6 m de tissu coûtent 2,40 €. <b>Calculer</b> combien coûtent 10 m puis 18 m de tissu ?</p><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction de la longueur de tissu</span><div class="tbw"><div class="tw ajuste"><table class="num"><tbody><tr><th>Tissu (m)</th><td>1</td><td>6</td><td>10</td><td>18</td></tr><tr><th>Prix (€)</th><td class="don"><span class="case" id="u2-t0"></span></td><td class="don">2,40</td><td class="don"><span class="case" id="u2-t2"></span></td><td class="don"><span class="case" id="u2-t3"></span></td></tr></tbody></table></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">a. Calculer le prix unitaire</span><div><div class="qcm"><p class="zonep"><span class="case zone z1" id="u2-a"></span></p></div></div></div><div class="pas"><span class="et">b. Compléter les 2 prix manquants</span><div><div class="qcm"><p class="zonep"><span class="case zone z2" id="u2-b"></span></p></div></div></div></div></div><div class="phr phrz"><b>Réponse :</b><p class="zonep"><span class="case zone z3" id="u2-r"></span></p></div></span></div><div class="rep cel" data-cel="u2-t0|u2-t2|u2-t3" data-val="0,40|4,00|7,20"><div class="rc"></div></div><div class="rep cel" data-cel="u2-a" data-val="2,40 / 6 = 0,40"><div class="rc"></div></div><div class="rep cel" data-cel="u2-b" data-val="10 × 0,40 = 4,00&#10;18 × 0,40 = 7,20"><div class="rc"></div></div><div class="rep cel" data-cel="u2-r" data-val="1 m de tissu coûte 0,40 €.&#10;10 m coûtent 4,00 €.&#10;18 m coûtent 7,20 €."><div class="rc"></div></div></div><div class="q ong quest" data-pts="0"><div class="q-h"><span class="q-n"><span class="qn">Tableau 3</span> <span class="cmp"></span> <p class="enonce qst">5 L d’huile coûtent 17,50 €. <b>Calculer</b> combien coûtent 9 L puis 20 L d’huile ?</p><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction de la quantité d’huile</span><div class="tbw"><div class="tw ajuste"><table class="num"><tbody><tr><th>Huile (L)</th><td>1</td><td>5</td><td>9</td><td>20</td></tr><tr><th>Prix (€)</th><td class="don"><span class="case" id="u3-t0"></span></td><td class="don"><span class="case" id="u3-t1"></span></td><td class="don"><span class="case" id="u3-t2"></span></td><td class="don"><span class="case" id="u3-t3"></span></td></tr></tbody></table></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">a. Calculer le prix unitaire</span><div><div class="qcm"><p class="zonep"><span class="case zone z1" id="u3-a"></span></p></div></div></div><div class="pas"><span class="et">b. Compléter les 2 prix manquants</span><div><div class="qcm"><p class="zonep"><span class="case zone z2" id="u3-b"></span></p></div></div></div></div></div><div class="phr phrz"><b>Réponse :</b><p class="zonep"><span class="case zone z3" id="u3-r"></span></p></div></span></div><div class="rep cel" data-cel="u3-t1" data-val="17,50"><div class="rc"></div></div><div class="rep cel" data-cel="u3-t0|u3-t2|u3-t3" data-val="3,50|31,50|70,00"><div class="rc"></div></div><div class="rep cel" data-cel="u3-a" data-val="17,50 / 5 = 3,50"><div class="rc"></div></div><div class="rep cel" data-cel="u3-b" data-val="9 × 3,50 = 31,50&#10;20 × 3,50 = 70,00"><div class="rc"></div></div><div class="rep cel" data-cel="u3-r" data-val="1 L d’huile coûte 3,50 €.&#10;9 L coûtent 31,50 €.&#10;20 L coûtent 70,00 €."><div class="rc"></div></div></div><div class="q ong quest" data-pts="0"><div class="q-h"><span class="q-n"><span class="qn">Tableau 4</span> <span class="cmp"></span> <p class="enonce qst">200 baguettes coûtent 240,00 €. <b>Calculer</b> combien coûtent 50 puis 800 baguettes ?</p><div class="duo bloc"><div class="tabl-b"><span class="bdg">Tableau : Prix en fonction du nombre de baguettes</span><div class="tbw"><div class="tw ajuste"><table class="num"><tbody><tr><th>Baguettes</th><td>1</td><td>200</td><td>50</td><td>800</td></tr><tr><th>Prix (€)</th><td class="don"><span class="case" id="u4-t0"></span></td><td class="don"><span class="case" id="u4-t1"></span></td><td class="don"><span class="case" id="u4-t2"></span></td><td class="don"><span class="case" id="u4-t3"></span></td></tr></tbody></table></div></div></div><div class="droite ex-d"><div class="pas"><span class="et">a. Calculer le prix unitaire</span><div><div class="qcm"><p class="zonep"><span class="case zone z1" id="u4-a"></span></p></div></div></div><div class="pas"><span class="et">b. Compléter les 2 prix manquants</span><div><div class="qcm"><p class="zonep"><span class="case zone z2" id="u4-b"></span></p></div></div></div></div></div><div class="phr phrz"><b>Réponse :</b><p class="zonep"><span class="case zone z3" id="u4-r"></span></p></div></span></div><div class="rep cel" data-cel="u4-t1" data-val="240,00"><div class="rc"></div></div><div class="rep cel" data-cel="u4-t0|u4-t2|u4-t3" data-val="1,20|60,00|960,00"><div class="rc"></div></div><div class="rep cel" data-cel="u4-a" data-val="240,00 / 200 = 1,20"><div class="rc"></div></div><div class="rep cel" data-cel="u4-b" data-val="50 × 1,20 = 60,00&#10;800 × 1,20 = 960,00"><div class="rc"></div></div><div class="rep cel" data-cel="u4-r" data-val="1 baguette coûte 1,20 €.&#10;50 baguettes coûtent 60,00 €.&#10;800 baguettes coûtent 960,00 €."><div class="rc"></div></div></div><div class="ong ens"><span class="lb">Je fais le point</span><p class="enonce">Le prix pour 1 (le <b>prix unitaire</b>) est le <b>coefficient de proportionnalité</b>.</p><p class="enonce"><b>Multiplier</b> n’importe quelle quantité par ce nombre donne son prix.</p></div><div class="ap-nav ap-off"><button type="button" class="ap-nb ap-prec">← Précédent</button><span class="ap-nbi">2 / 2</span><button type="button" class="ap-nb ap-suiv" disabled>Suivant →</button></div></section></div></section>
+</div>
+
+<footer class="prop-pied">
+  <p class="src">Maths 1CAP EPC <span class="pm">·</span> <b>M<sup>me</sup> Talbaut</b> <span class="pm">·</span> Exercices : Passer par l’unité <span class="pm">·</span> CORRIGÉ</p>
+  <p class="adp">D’après maitrelucas.fr · Adaptation numérique Sylvaine Talbaut · LP Max Joséphine · Usage interne - reproduction et diffusion interdites</p>
+</footer>
+
+<div class="pilote">
+  <span class="cpt" id="cpt">0 / 0</span>
+  <button type="button" id="bTout">Tout afficher</button>
+  <button type="button" class="g" id="bRien">Tout masquer</button>
+  <button type="button" class="g" id="bMode">Mode lecture</button>
+  <button type="button" class="g" id="bPts">Sans les points</button>
+  <span class="ast" id="astuce">clic ou espace · ← pour revenir</span>
+</div>
+
+<script>
+(function(){
+"use strict";
+// Le corrige sert aussi d'ecran de projection : les reponses arrivent une par
+// une, dans l'ordre des questions. Un clic n'importe ou - ou la barre d'espace,
+// ou la fleche droite - appelle la suivante. Un clic sur une reponse precise
+// l'ouvre ou la referme, pour revenir en arriere sans tout rejouer.
+var reps = [].slice.call(document.querySelectorAll(".rep"));
+var cpt = document.getElementById("cpt");
+
+function ouvertes(){ var n=0; for(var i=0;i<reps.length;i++) if(reps[i].classList.contains("on")) n++; return n; }
+function compte(){ if(cpt) cpt.textContent = ouvertes() + " / " + reps.length; }
+
+function viser(r){
+  var q = r.closest(".q");
+  if(!q) return;
+  q.classList.add("viser");
+  setTimeout(function(){ q.classList.remove("viser"); }, 900);
+}
+
+function marque(r, v){
+  // La bonne proposition d'un QCM s'allume avec la reponse de sa question.
+  var q0 = r.closest(".q");
+  if(q0 && q0.querySelector(".prop li.bon")) q0.classList.toggle("rvl", v);
+  var k = r.getAttribute("data-k");
+  if(k){
+    var m = document.querySelector('mark.sur[data-s="'+k+'"]');
+    if(m) m.classList.toggle("on", v);
+    document.querySelectorAll('.vr[data-k="'+k+'"]').forEach(function(x){
+      x.classList.toggle("on", v); });
+  }
+  // Le relevé n'allume QUE la valeur du pas ouvert le plus récent : deux
+  // comptages allumés en même temps ne se comptent plus.
+  var c = r.getAttribute("data-compte");
+  if(c !== null){
+    document.querySelectorAll(".vv.on").forEach(function(x){ x.classList.remove("on"); });
+    if(v) document.querySelectorAll('.vv[data-v="'+c+'"]').forEach(function(x){
+      x.classList.add("on"); });
+  }
+}
+
+function suivante(){
+  for(var i=0;i<reps.length;i++){
+    if(!reps[i].classList.contains("on")){
+      reps[i].classList.add("on");
+      marque(reps[i], true);
+      viser(reps[i]);
+      var b = reps[i].getBoundingClientRect();
+      if(b.bottom > innerHeight - 90 || b.top < 80)
+        reps[i].scrollIntoView({block:"center", behavior:"smooth"});
+      compte();
+      return true;
+    }
+  }
+  return false;
+}
+
+function precedente(){
+  for(var i=reps.length-1;i>=0;i--){
+    if(reps[i].classList.contains("on")){
+      reps[i].classList.remove("on"); marque(reps[i], false); compte();
+      reps[i].scrollIntoView({block:"center", behavior:"smooth"});
+      return true;
+    }
+  }
+  return false;
+}
+
+function toutes(v){
+  for(var i=0;i<reps.length;i++){ reps[i].classList.toggle("on", v); marque(reps[i], v); }
+  document.querySelectorAll(".vr[data-c]").forEach(function(x){ x.classList.toggle("on", v); });
+  if(!v){
+    document.querySelectorAll("th.cpt.on,.vv.on").forEach(function(x){ x.classList.remove("on"); });
+  }
+  compte();
+}
+
+// Le clic sur l'etiquette d'une reponse n'ouvre que celle-la.
+document.addEventListener("click", function(e){
+  var lb = e.target.closest(".rep > .lb");
+  if(lb){
+    e.stopPropagation();
+    lb.parentNode.classList.toggle("on");
+    marque(lb.parentNode, lb.parentNode.classList.contains("on"));
+    compte();
+    return;
+  }
+  // Rien ne se declenche depuis la barre de pilotage, un lien, un bouton,
+  // ni une selection de texte en cours.
+  if(e.target.closest(".pilote,a,button,input,textarea,select")) return;
+  if((getSelection()+"").length > 2) return;
+  suivante();
+});
+
+document.addEventListener("keydown", function(e){
+  if(e.target.matches("input,textarea")) return;
+  if(e.key===" "||e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="PageDown"||e.key==="Enter"){
+    if(suivante()) e.preventDefault();
+  } else if(e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="PageUp"){
+    if(precedente()) e.preventDefault();
+  } else if(e.key==="a"||e.key==="A"){ toutes(true); }
+  else if(e.key==="Escape"){ toutes(false); }
+});
+
+// Cliquer l'en-tête d'une colonne : sa valeur s'allume dans le relevé posé
+// dessous, et sa case se remplit. Une seule valeur allumée à la fois.
+document.addEventListener("click", function(e){
+  var th = e.target.closest(".tprog.compteur th.cpt");
+  if(!th) return;
+  e.stopPropagation();
+  var boite = th.closest(".tprog.compteur"), v = th.getAttribute("data-cpt");
+  var deja = th.classList.contains("on");
+  boite.querySelectorAll("th.cpt.on").forEach(function(x){ x.classList.remove("on"); });
+  boite.querySelectorAll(".vv.on").forEach(function(x){ x.classList.remove("on"); });
+  if(deja) return;
+  th.classList.add("on");
+  boite.querySelectorAll('.vv[data-v="'+v+'"]').forEach(function(x){ x.classList.add("on"); });
+  var c = boite.querySelector('.vr[data-c="'+v+'"]');
+  if(c) c.classList.add("on");
+}, true);
+
+var bt = document.getElementById("bTout"), bm = document.getElementById("bRien");
+if(bt) bt.addEventListener("click", function(){ toutes(true); });
+if(bm) bm.addEventListener("click", function(){ toutes(false); });
+// A l'impression, tout s'ouvre : on ne photocopie pas un corrige ferme.
+addEventListener("beforeprint", function(){ toutes(true); });
+compte();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+// Chaque repere invisible porte le nom d'une case et la valeur a y poser.
+// Un temps de correction = une case remplie, dans l'ordre du document.
+document.querySelectorAll(".rep.cel").forEach(function(rep){
+  var ids  = rep.getAttribute("data-cel").split("|");
+  var vals = rep.getAttribute("data-val").split("|");
+  var cs = ids.map(function(i){ return document.getElementById(i); });
+  if(!cs[0]) return;
+  var departs = cs.map(function(c){ return c ? c.textContent : ""; });
+  new MutationObserver(function(){
+    var ouvert = rep.classList.contains("on");
+    cs.forEach(function(c, i){
+      if(!c) return;
+      c.textContent = ouvert ? (vals[i] || "") : departs[i];
+      c.classList.toggle("pose", ouvert);
+      c.classList.toggle("aremplir", !ouvert);
+    });
+  }).observe(rep, {attributes: true, attributeFilter: ["class"]});
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Une barre par question, de 0 au bareme de la question, au pas de 0,25.
+// Le total se fait tout seul et s'affiche dans la barre du bas.
+function fr(n){ return (Math.round(n*100)/100).toString().replace(".", ","); }
+
+var qs = [].slice.call(document.querySelectorAll(".q[data-pts]"));
+var zNote = document.getElementById("note");
+var total = 0;
+qs.forEach(function(q){ total += parseFloat(q.getAttribute("data-pts")) || 0; });
+
+function majTotal(){
+  var somme = 0;
+  qs.forEach(function(q){
+    var r = q.querySelector(".notation input[type=range]");
+    if(r) somme += parseFloat(r.value) || 0;
+  });
+  var note = total > 0 ? somme / total * 10 : 0;
+  note = Math.round(note * 4) / 4;
+  if(zNote) zNote.textContent = "Note " + fr(note) + " / 10";
+}
+
+qs.forEach(function(q){
+  var pts = parseFloat(q.getAttribute("data-pts")) || 0;
+  var bloc = document.createElement("div");
+  bloc.className = "notation";
+  bloc.innerHTML = '<span class="et">Points</span>'
+    + '<input type="range" min="0" max="' + pts + '" step="0.25" value="0" '
+    + 'aria-label="Points de cette question">'
+    + '<span class="val">0 / ' + fr(pts) + '</span>'
+    + '<span class="bareme-p">…… / ' + fr(pts) + '</span>';
+  var r = bloc.querySelector("input"), v = bloc.querySelector(".val");
+  r.addEventListener("input", function(){
+    v.textContent = fr(parseFloat(r.value)) + " / " + fr(pts);
+    majTotal();
+  });
+  // Un clic dans le bloc de notation ne fait pas avancer les reponses.
+  bloc.addEventListener("click", function(e){ e.stopPropagation(); });
+  var zoom = q.querySelector(".zoom-b");
+  if(zoom) q.insertBefore(bloc, zoom); else q.appendChild(bloc);
+});
+majTotal();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var voile = null, ouvert = null, suivi = null, style0 = null;
+var MARGE = 14;
+var LARGEURS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 1.15, 1.3, 1.5, 1.75];
+function taille(bloc){
+  return {l: Math.max(bloc.offsetWidth, bloc.scrollWidth),
+          h: Math.max(bloc.offsetHeight, bloc.scrollHeight)};
+}
+// Agrandissement = le plus petit des deux rapports (largeur utile / largeur
+// du bloc, hauteur utile / hauteur du bloc) : le bloc remplit l'ecran sans
+// jamais en deborder. On le mesure toutes reponses depliees. On essaie
+// aussi d'autres largeurs : un bloc court, plus etroit, passe sur plus de
+// lignes et grossit davantage ; un bloc long gagne a etre plus large. On
+// garde celle qui donne le plus gros texte.
+function ajuste(){
+  var bloc = ouvert;
+  if(!bloc) return;
+  bloc.classList.remove("zoome");
+  bloc.style.width = ""; bloc.style.minHeight = "";
+  var larg = bloc.offsetWidth;
+  var ecr = document.documentElement;
+  var W = ecr.clientWidth - 2 * MARGE, H = ecr.clientHeight - 2 * MARGE;
+  if(!larg || W <= 0 || H <= 0){ bloc.classList.add("zoome"); return; }
+  bloc.classList.add("zoome", "mesure");
+  // Les parties qui defilent d'elles-memes (tableaux, lignes de calcul) :
+  // on prefere toujours une largeur ou rien ne defile.
+  var defil = [].filter.call(bloc.querySelectorAll("*"), function(x){
+    var o = getComputedStyle(x).overflowX;
+    return o === "auto" || o === "scroll";
+  });
+  function coupes(){
+    return defil.filter(function(x){ return x.scrollWidth > x.clientWidth + 1; }).length;
+  }
+  var mieux = null;
+  LARGEURS.forEach(function(k){
+    var L = Math.round(larg * k);
+    if(k < 1 && L < 360) return;
+    if(k > 1 && L > W) return;
+    bloc.style.width = L + "px";
+    var c = coupes(), t = taille(bloc), f = Math.min(W / t.l, H / t.h);
+    // Il faut un vrai gain pour changer la mise en page du bloc.
+    if(!mieux || c < mieux.c || (c === mieux.c && f > mieux.f * 1.03))
+      mieux = {L: L, f: f, c: c};
+  });
+  bloc.style.width = mieux.L + "px";
+  var hMax = taille(bloc).h;
+  bloc.classList.remove("mesure");
+  // La place des reponses est gardee : le bloc ne bouge plus quand elles arrivent.
+  bloc.style.minHeight = hMax + "px";
+  var t = taille(bloc), f = Math.min(W / t.l, H / t.h);
+  if(f > 0) bloc.style.setProperty("--f", f.toFixed(3));
+}
+function fermer(){
+  if(suivi){ suivi.disconnect(); suivi = null; }
+  if(ouvert){
+    ouvert.classList.remove("zoome", "mesure");
+    if(style0 === null) ouvert.removeAttribute("style"); else ouvert.setAttribute("style", style0);
+    var b = ouvert.querySelector(".zoom-b"); if(b){ b.textContent = "\u26F6"; b.title = "Agrandir ce bloc"; }
+    ouvert = null;
+  }
+  if(voile){ voile.remove(); voile = null; }
+}
+document.querySelectorAll(".ong, .q").forEach(function(bloc){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "zoom-b"; b.title = "Agrandir ce bloc";
+  b.textContent = "\u26F6";
+  b.addEventListener("click", function(e){
+    e.stopPropagation();
+    var deja = bloc === ouvert;
+    fermer();
+    if(deja) return;
+    voile = document.createElement("div");
+    voile.className = "voile";
+    voile.addEventListener("click", function(e2){ e2.stopPropagation(); fermer(); });
+    document.body.appendChild(voile);
+    ouvert = bloc; style0 = bloc.getAttribute("style");
+    ajuste();
+    // Si le contenu du bloc change de taille, on recalcule.
+    if(window.ResizeObserver){ suivi = new ResizeObserver(ajuste); suivi.observe(bloc); }
+    b.textContent = "\u2715"; b.title = "Fermer";
+  });
+  bloc.appendChild(b);
+});
+window.addEventListener("resize", ajuste);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") fermer(); });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Deux usages du meme document : en classe le clic fait avancer la correction,
+// sur une tablette il ne doit que faire defiler la page. Le bouton bascule de
+// l'un a l'autre, et le choix reste sur cet appareil.
+var b = document.getElementById("bMode"), a = document.getElementById("astuce");
+if(!b) return;
+var LIBRE = "clic ou espace \u00b7 \u2190 pour revenir";
+var LU = "le clic ne r\u00e9v\u00e8le plus \u00b7 touchez \u00ab R\u00e9ponse \u00bb";
+function pose(v){
+  document.body.classList.toggle("lecture", v);
+  b.textContent = v ? "Mode projection" : "Mode lecture";
+  if(a) a.textContent = v ? LU : LIBRE;
+  try { localStorage.setItem("mode-lecture", v ? "1" : "0"); } catch(e){}
+}
+var depart = false;
+try { depart = localStorage.getItem("mode-lecture") === "1"; } catch(e){}
+pose(depart);
+b.addEventListener("click", function(){
+  pose(!document.body.classList.contains("lecture"));
+});
+// On intercepte avant le moteur de revelation, sans toucher a son code.
+document.addEventListener("click", function(e){
+  if(!document.body.classList.contains("lecture")) return;
+  if(e.target.closest(".rep > .lb, .pilote, a, button, input, textarea, select")) return;
+  e.stopPropagation();
+}, true);
+document.addEventListener("keydown", function(e){
+  if(!document.body.classList.contains("lecture")) return;
+  if(e.target.matches("input,textarea")) return;
+  if(e.key === " " || e.key === "ArrowRight" || e.key === "ArrowDown"
+     || e.key === "PageDown" || e.key === "Enter"){ e.stopPropagation(); }
+}, true);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Deux usages encore : la prof note, la classe regarde. Le choix reste
+// sur cet appareil.
+var b = document.getElementById("bPts");
+if(!b) return;
+function pose(v){
+  document.body.classList.toggle("sans-points", v);
+  b.textContent = v ? "Avec les points" : "Sans les points";
+  try { localStorage.setItem("sans-points", v ? "1" : "0"); } catch(e){}
+}
+var depart = false;
+try { depart = localStorage.getItem("sans-points") === "1"; } catch(e){}
+pose(depart);
+b.addEventListener("click", function(){
+  pose(!document.body.classList.contains("sans-points"));
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Un clic sur une case corrige CETTE case, sans suivre le sens de
+// lecture du document. Le clic ne remonte pas : il ne fait pas avancer le moteur.
+document.querySelectorAll(".rep.cel").forEach(function(rep){
+  rep.getAttribute("data-cel").split("|").forEach(function(id){
+    var c = document.getElementById(id);
+    if(!c || c.classList.contains("expl")) return;
+    c.classList.add("cliquable");
+    c.title = "Corriger cette case";
+    c.addEventListener("click", function(e){
+      e.stopPropagation();
+      rep.classList.toggle("on");
+    });
+  });
+});
+})();
+</script>
+
+<!-- La calculatrice n'existe qu'a l'ecran : elle ne s'imprime pas. -->
+<button type="button" id="calc-b" title="Ouvrir la calculatrice">Calculatrice</button>
+<div id="calc" class="ferme" role="dialog" aria-label="Calculatrice">
+  <div id="calc-e">0</div>
+  <div id="calc-t">
+    <button type="button" data-k="C" class="g">C</button>
+    <button type="button" data-k="<" class="g">&#9003;</button>
+    <button type="button" data-k="%" class="g">%</button>
+    <button type="button" data-k="/" class="o">/</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button><button type="button" data-k="*" class="o">&#215;</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button><button type="button" data-k="-" class="o">&#8722;</button>
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button><button type="button" data-k="+" class="o">+</button>
+    <button type="button" data-k="0" class="l0">0</button>
+    <button type="button" data-k=",">,</button>
+    <button type="button" data-k="=" class="eg">=</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+// Une calculatrice a quatre operations, la meme que celle de leur poche :
+// on tape un nombre, une operation, un nombre, puis =.
+var ecran = document.getElementById("calc-e");
+var boite = document.getElementById("calc");
+var bouton = document.getElementById("calc-b");
+var courant = "0", garde = null, op = null, neuf = true;
+
+function fr(x){
+  if(!isFinite(x)) return "Erreur";
+  return (Math.round(x * 1e10) / 1e10).toString().replace(".", ",");
+}
+function montre(){ ecran.textContent = courant; }
+function nombre(t){ return parseFloat(t.replace(",", ".")) || 0; }
+
+function calcule(){
+  if(op === null || garde === null) return nombre(courant);
+  var a = garde, b = nombre(courant);
+  if(op === "+") return a + b;
+  if(op === "-") return a - b;
+  if(op === "*") return a * b;
+  if(op === "/") return b === 0 ? NaN : a / b;
+  return b;
+}
+function touche(k){
+  if(k >= "0" && k <= "9"){
+    courant = (neuf || courant === "0") ? k : courant + k;
+    neuf = false;
+  } else if(k === ","){
+    if(neuf){ courant = "0,"; neuf = false; }
+    else if(courant.indexOf(",") < 0) courant += ",";
+  } else if(k === "C"){
+    courant = "0"; garde = null; op = null; neuf = true;
+  } else if(k === "<"){
+    courant = (courant.length > 1) ? courant.slice(0, -1) : "0";
+    if(courant === "0") neuf = true;
+  } else if(k === "%"){
+    courant = fr(nombre(courant) / 100); neuf = true;
+  } else if(k === "+" || k === "-" || k === "*" || k === "/"){
+    var r = calcule();
+    courant = fr(r); garde = nombre(courant); op = k; neuf = true;
+  } else if(k === "="){
+    courant = fr(calcule()); garde = null; op = null; neuf = true;
+  }
+  montre();
+}
+document.getElementById("calc-t").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  touche(b.getAttribute("data-k"));
+});
+function ouvre(v){
+  boite.classList.toggle("ferme", !v);
+  bouton.textContent = v ? "Fermer la calculatrice" : "Calculatrice";
+}
+bouton.addEventListener("click", function(){ ouvre(boite.classList.contains("ferme")); });
+document.addEventListener("keydown", function(e){
+  if(boite.classList.contains("ferme")) return;
+  if(e.target.matches("input, textarea")) return;
+  var k = e.key;
+  if(k === "Escape"){ ouvre(false); return; }
+  if(k === "Enter") k = "=";
+  if(k === "Backspace") k = "<";
+  if(k === "Delete" || k === "Escape") k = "C";
+  if(k === ".") k = ",";
+  if("0123456789,+-*/=%C<".indexOf(k) >= 0){ touche(k); e.preventDefault(); }
+});
+montre();
+})();
+</script>
+
+<style>
+/* Rangee dans la barre, la calculatrice n'est plus un bouton flottant. */
+.pilote #calc-b,.ap-bas #calc-b{position:static;right:auto;bottom:auto;
+  z-index:auto;box-shadow:none;font-size:14px;padding:8px 16px;
+  border-radius:20px}
+.ap-bas #calc-b{background:#00778a}
+.ap-bas #calc-b:hover{background:#2E5266}
+</style>
+<script>
+(function(){
+"use strict";
+var b = document.getElementById("calc-b"), c = document.getElementById("calc");
+if(!b) return;
+var barre = document.querySelector(".pilote") || document.querySelector(".ap-bas");
+if(!barre) return;
+
+// Le bouton quitte le coin de l'ecran pour la barre : a gauche du pilotage
+// du corrige, a gauche aussi dans la barre de l'eleve.
+var creux = barre.querySelector(".ap-bg");
+if(creux) creux.appendChild(b);
+else {
+  var ast = barre.querySelector(".ast");
+  if(ast) barre.insertBefore(b, ast); else barre.appendChild(b);
+}
+
+// Le clavier se pose juste au-dessus du bouton, jamais hors de l'ecran.
+function pose(){
+  if(!c) return;
+  var r = barre.getBoundingClientRect(), t = b.getBoundingClientRect();
+  c.style.bottom = Math.round(window.innerHeight - r.top + 10) + "px";
+  c.style.right = "auto";
+  var x = Math.max(10, Math.min(t.left, window.innerWidth - c.offsetWidth - 10));
+  c.style.left = Math.round(x) + "px";
+}
+pose();
+b.addEventListener("click", function(){ setTimeout(pose, 0); });
+addEventListener("resize", pose);
+})();
+</script>
+
+<script>
+(function(){
+  var REPS = {};
+  var NUAGE = {};
+
+  /* --- les pages ---------------------------------------------------- */
+  var ecrans = [].slice.call(document.querySelectorAll('.ap-ecr'));
+  var onglets = [].slice.call(document.querySelectorAll('.ap-fil .ap-ft'));
+  function montre(n){
+    if(n < 0 || n >= ecrans.length) return;
+    ecrans.forEach(function(e,i){ e.classList.toggle('on', i === n); });
+    onglets.forEach(function(b,i){ b.classList.toggle('on', i === n); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  onglets.forEach(function(b){
+    b.addEventListener('click', function(){ montre(+b.dataset.n); });
+  });
+  ecrans.forEach(function(e,i){
+    var p = e.querySelector('.ap-prec'), s = e.querySelector('.ap-suiv');
+    if(p) p.addEventListener('click', function(){ montre(i-1); });
+    if(s) s.addEventListener('click', function(){ montre(i+1); });
+  });
+
+  /* --- choisir un mot dans la phrase --------------------------------- */
+  document.querySelectorAll('.ouou').forEach(function(g){
+    var mots = [].slice.call(g.querySelectorAll('.mo'));
+    mots.forEach(function(m){
+      m.addEventListener('click', function(){
+        var deja = m.classList.contains('pris');
+        mots.forEach(function(x){ x.classList.remove('pris','fane'); });
+        if(!deja){
+          m.classList.add('pris');
+          mots.forEach(function(x){ if(x !== m) x.classList.add('fane'); });
+        }
+      });
+    });
+  });
+
+  /* --- comparer ce qui est ecrit et ce qui est attendu --------------- */
+  function net(t){
+    t = (t || '').toString().trim().toLowerCase();
+    t = t.replace(/\s+/g,' ').replace(/[.;]+$/,'');
+    t = t.replace(/^(le |la |les |l')/,'');
+    if(/^[0-9 ,.]+$/.test(t)){
+      t = t.replace(/\s/g,'').replace(',','.');
+      if(t.indexOf('.') >= 0) t = t.replace(/0+$/,'').replace(/\.$/,'');
+    }
+    return t;
+  }
+  function val(id){
+    var e = document.getElementById(id);
+    return e ? e.value : '';
+  }
+  function coche(id){
+    var e = document.getElementById(id);
+    var c = e ? e.querySelector('input[type=checkbox]') : null;
+    return !!(c && c.checked);
+  }
+  function marque(ok){ return ok ? '[juste]' : '[à revoir]'; }
+
+  /* --- fabriquer le compte rendu ------------------------------------ */
+  function nombre(t){
+    t = (t || '').toString().replace(/[\s  ]/g,'').replace(',','.');
+    return /^-?[0-9]*\.?[0-9]+$/.test(t) ? parseFloat(t) : null;
+  }
+  function egal(v, att, tol){
+    var a = nombre(v), b = nombre(att);
+    if(a !== null && b !== null) return Math.abs(a - b) <= (tol || 1e-9);
+    return net(v) === net(att);
+  }
+  function rendu(num, nom, pre, cla){
+    var r = REPS[num], L = [], just = 0, tot = 0;
+    L.push("Exercices - Passer par l'unité");
+    L.push(r.titre);
+    L.push((document.body.dataset.qui || (nom.toUpperCase() + " " + pre)) + "  -  " + cla);
+    L.push("Envoyé le " + new Date().toLocaleString('fr-FR'));
+    r.items.forEach(function(it){
+      L.push("");
+      L.push(it.lab);
+      it.cases.forEach(function(c){
+        var v = val(c[0]), ok = egal(v, c[1], c[3]);
+        tot++; if(ok) just++;
+        L.push("   " + c[2] + " : " + (v || "(vide)") + "  " + marque(ok));
+      });
+      if(it.chk){
+        var oc = coche(it.chk.ok) && !coche(it.chk.no);
+        tot++; if(oc) just++;
+        L.push("   Les quotients sont-ils tous égaux ? "
+               + (coche(it.chk.ok) ? (it.chk.val) : (coche(it.chk.no) ? (it.chk.val === "Oui" ? "Non" : "Oui") : "(vide)"))
+               + "  " + marque(oc));
+      }
+      (it.libs || []).forEach(function(z){
+        L.push("   " + z[1] + " : " + (val(z[0]) || "(vide)").replace(/\\n/g, " / "));
+      });
+      if(it.mot){
+        var g = document.getElementById(it.mot.grp),
+            p = g ? g.querySelector('.mo.pris') : null,
+            om = !!(p && p.id === it.mot.ok);
+        tot++; if(om) just++;
+        L.push("   Phrase : " + (p ? p.textContent : "(vide)") + "  " + marque(om));
+      }
+    });
+    L.push("");
+    L.push("RÉSULTAT : " + just + " bonnes réponses sur " + tot);
+    return {texte: L.join("\n"), just: just, tot: tot};
+  }
+
+  /* --- envoyer ------------------------------------------------------ */
+  document.querySelectorAll('.ap-benv').forEach(function(b){
+    b.addEventListener('click', function(){
+      var num = +b.dataset.x, e = document.getElementById('ap-etat' + num);
+      var nom = document.getElementById('id-nom').value.trim();
+      var pre = document.getElementById('id-pre').value.trim();
+      var cla = document.getElementById('id-cla').value;
+      if(!nom || !pre || !cla){
+        e.className = 'ap-etat ko';
+        e.textContent = 'Ecrire son nom, son prenom et sa classe en haut de la fiche.';
+        montre(0);
+        return;
+      }
+      var res = rendu(num, nom, pre, cla);
+      var f = "Passer par l'unite - " + REPS[num].titre.replace(/[·]/g,"-") + " - " + (document.body.dataset.qui || (nom.toUpperCase() + " " + pre)) + ".txt";
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([res.texte], {type:'text/plain;charset=utf-8'}));
+      a.download = f;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.open(NUAGE[cla], '_blank', 'noopener');
+      e.className = 'ap-etat';
+      e.textContent = 'Fichier "' + f + '" enregistre. Le deposer dans la page Nuage qui vient de s\'ouvrir.';
+      onglets.forEach(function(o){
+        if(+o.dataset.n === num) o.classList.add('fait');
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+/* Mode corrige : l'onglet « Réponse » devient une etiquette. */
+body.cor-ouvert .rep>.lb{pointer-events:none;cursor:default;background:none;
+  border:0;box-shadow:none;padding:0 0 0 2px;color:#1c5c39;font-weight:700;
+  font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+body.cor-ouvert .rep>.lb::before,body.cor-ouvert .rep>.lb::after{content:none}
+body.cor-ouvert .case.cliquable,body.cor-ouvert td.cliquable,
+body.cor-ouvert .mo{cursor:default}
+</style>
+<script>
+(function(){
+"use strict";
+// ------------------------------------------------------------ MODE CORRIGE
+// Ce document est le corrige du professeur, pas une projection de classe.
+// Il s'ouvre avec TOUTES les reponses affichees : rien a cliquer, aucune
+// reponse a faire venir une ligne apres l'autre.
+var barre = document.querySelector(".pilote");
+if(!barre) return;
+var bTout = document.getElementById("bTout"),
+    bRien = document.getElementById("bRien"),
+    bMode = document.getElementById("bMode"),
+    astuce = document.getElementById("astuce");
+
+// Un seul bouton remplace « Tout afficher / Tout masquer / Mode lecture ».
+var bc = document.createElement("button");
+bc.type = "button";
+bc.id = "bCor";
+if(bTout) barre.insertBefore(bc, bTout);
+else barre.appendChild(bc);
+[bTout, bRien, bMode].forEach(function(b){
+  if(b) b.style.display = "none";
+});
+
+// Le clic dans la page ne revele plus rien : on lit un corrige, on ne
+// fait pas avancer une projection.
+document.body.classList.add("lecture");
+
+var ouvert = null;
+function pose(v){
+  if(ouvert === v) return;
+  ouvert = v;
+  var b = v ? bTout : bRien;      // on passe par le moteur de la seance,
+  if(b) b.click();                // pour que le compteur suive.
+  bc.textContent = v ? "Masquer les réponses" : "Afficher les réponses";
+  bc.className = v ? "" : "g";
+  // Corrige affiche : l'onglet « Réponse » n'est plus un bouton, c'est une
+  // etiquette. Rien sur la page n'a l'air d'attendre un clic.
+  document.body.classList.toggle("cor-ouvert", v);
+  if(astuce) astuce.textContent = v
+    ? "corrig\u00e9 affich\u00e9 \u00b7 toutes les r\u00e9ponses sont visibles"
+    : "corrig\u00e9 masqu\u00e9 \u00b7 le document est vierge";
+}
+
+// Corrige masque : un clic sur une case corrige CETTE case, et rien
+// d'autre. On passe par pointerdown, que le mode lecture n'intercepte pas.
+var deCase = {};
+document.querySelectorAll(".rep.cel").forEach(function(rep){
+  rep.getAttribute("data-cel").split("|").forEach(function(id){
+    deCase[id] = rep;
+  });
+});
+document.addEventListener("pointerdown", function(e){
+  if(ouvert) return;
+  var c = e.target.closest("[id]");
+  if(!c || !deCase[c.id]) return;
+  deCase[c.id].classList.toggle("on");
+}, true);
+
+// A l'ouverture, le corrige est ferme : la correction se decouvre, case par
+// case ou d'un coup. Le document ne donne pas ses reponses avant qu'on les
+// demande.
+pose(false);
+addEventListener("load", function(){
+  var v = ouvert; ouvert = null; pose(v);
+});
+bc.addEventListener("click", function(){ pose(!ouvert); });
+})();
+</script>
+
+<style>
+/* Le corrige change d'ecran depuis la barre du bas, comme la fiche eleve :
+   la navigation ne reste pas au milieu de la page. */
+@media screen{ .ap-ecr>.ap-nav{display:none} }
+.pilote .ap-bi{font-family:"IBM Plex Mono",monospace;font-size:13px;
+  font-weight:600;color:#2E5266;white-space:nowrap}
+.pilote .ap-nb{font-size:13.5px;font-weight:600;color:#fff;background:#2E5266;
+  border:1px solid #2E5266;border-radius:20px;padding:6px 15px;cursor:pointer}
+.pilote .ap-nb:hover{background:#00778a;border-color:#00778a}
+.pilote .ap-nb[disabled]{background:#8fa3ae;border-color:#8fa3ae;cursor:default}
+/* Sur telephone, la barre porte maintenant six choses : elle passe sur deux
+   rangees plutot que de sortir de l'ecran. */
+@media screen and (max-width:820px){
+  .pilote{flex-wrap:wrap;justify-content:center;row-gap:6px;
+    padding-left:10px;padding-right:10px}
+}
+@media screen and (max-width:620px){
+  .pilote .ap-bi,.pilote .cpt{display:none}
+  .pilote .ap-nb{font-size:12.5px;padding:3px 12px}
+}
+</style>
+<script>
+(function(){
+"use strict";
+var barre = document.querySelector(".pilote");
+if(!barre) return;
+
+function bouton(cl, txt){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "ap-nb " + cl; b.textContent = txt;
+  return b;
+}
+var bi = document.createElement("span"); bi.className = "ap-bi";
+var bp = bouton("ap-bp", "\u2190 Pr\u00e9c\u00e9dent");
+var bs = bouton("ap-bs", "Suivant \u2192");
+barre.appendChild(bi); barre.appendChild(bp); barre.appendChild(bs);
+
+function actif(sel){ return document.querySelector(".ap-ecr.on " + sel); }
+function maj(){
+  var n = actif(".ap-nbi");
+  bi.textContent = n ? n.textContent : "";
+  var p = actif(".ap-prec"), s = actif(".ap-suiv");
+  bp.disabled = !p || p.disabled;
+  bs.disabled = !s || s.disabled;
+}
+// Les deux boutons ne refont rien : ils appuient sur ceux de l'ecran affiche.
+function pousse(sel){
+  var e = actif(sel);
+  if(e && !e.disabled){ e.click(); setTimeout(maj, 60); }
+}
+bp.addEventListener("click", function(){ pousse(".ap-prec"); });
+bs.addEventListener("click", function(){ pousse(".ap-suiv"); });
+
+document.querySelectorAll(".ap-ecr").forEach(function(e){
+  new MutationObserver(maj).observe(e, {attributes: true,
+                                        attributeFilter: ["class"]});
+});
+maj();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function forme(c){
+  if(!c.classList.contains("pose")){ if(c.classList.contains("zf")) c.classList.remove("zf"); return; }
+  if(c.querySelector("b")) return;
+  var lignes = c.textContent.split("\n").filter(function(l){ return l.trim(); });
+  c.innerHTML = lignes.map(function(l){
+    var k = l.lastIndexOf(" = ");
+    var t = k < 0 ? l : l.slice(0, k + 3) + "<b>" + l.slice(k + 3) + "</b>";
+    return '<span class="zl">' + t + '</span>';
+  }).join("");
+  if(!c.classList.contains("zf")) c.classList.add("zf");
+}
+function phrase(c){
+  if(!c.classList.contains("pose")){ if(c.classList.contains("zf")) c.classList.remove("zf"); return; }
+  if(c.querySelector("b")) return;
+  var lignes = c.textContent.split("\n").filter(function(l){ return l.trim(); });
+  c.innerHTML = lignes.map(function(l){
+    return '<span class="zl">' + l.replace(/\d+(?:,\d+)?(?:\s€)?/g, function(x){ return "<b>" + x + "</b>"; }) + '</span>';
+  }).join("");
+  if(!c.classList.contains("zf")) c.classList.add("zf");
+}
+document.querySelectorAll(".phrz .case.zone").forEach(function(c){
+  new MutationObserver(function(){ phrase(c); })
+    .observe(c, {attributes: true, attributeFilter: ["class"], childList: true});
+  phrase(c);
+});
+document.querySelectorAll(".ex-d .case.zone").forEach(function(c){
+  new MutationObserver(function(){ forme(c); })
+    .observe(c, {attributes: true, attributeFilter: ["class"], childList: true});
+  forme(c);
+});
+})();
+</script>
+<script id="site-cap-js">
+(function(){
+  // toutes les reponses affichees d'emblee, rien ne se referme au clic
+  var b = document.getElementById("bTout"); if(b) b.click();
+  document.addEventListener("click", function(e){
+    // les liens et les boutons d'ecoute restent actifs
+    if(!e.target.closest("a, .ecoute, #baudio")) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  document.addEventListener("keydown", function(e){ e.stopPropagation(); }, true);
+  // une seule partie a la fois : celle que donne l'adresse (#p1, #Exercice%201)
+  var k = decodeURIComponent((location.hash || "").slice(1));
+  if(k){
+    var pans = document.querySelectorAll("section.pan");
+    if(pans.length){ pans.forEach(function(p){
+      p.classList.toggle("on", p.id === k);
+      p.style.display = p.id === k ? "block" : "none"; }); }
+    var ecr = document.querySelectorAll("section.ap-ecr");
+    if(ecr.length){ ecr.forEach(function(s){
+      var ok = s.getAttribute("data-t") === k;
+      s.classList.toggle("on", ok); s.style.display = ok ? "block" : "none"; }); }
+  } else {
+    // un document entier en plusieurs ecrans (seance 3, exemple puis exercice) :
+    // la barre des ecrans est cachee, donc tous les ecrans se suivent (09/12/2026)
+    document.querySelectorAll("section.ap-ecr").forEach(function(s){
+      s.classList.add("on"); s.style.display = "block"; });
+  }
+  // sur un telephone, le tableau a relier defile : une ligne le dit
+  if(window.innerWidth < 700) document.querySelectorAll(".rel").forEach(function(r){
+    var p = document.createElement("p"); p.className = "glisse";
+    p.textContent = "Faites glisser vers la droite pour voir la suite.";
+    r.parentNode.insertBefore(p, r); });
+  // la page du site ajuste la hauteur du cadre
+  // la hauteur du contenu visible, sans la hauteur du cadre lui-meme
+  function haut(){
+    var m = 0;
+    // les blocs du document, sans ce qui est fixe a l'ecran (barres, voiles)
+    [].forEach.call(document.body.children, function(el){
+      var cs = getComputedStyle(el);
+      if(cs.display === "none" || cs.position === "fixed") return;
+      var r = el.getBoundingClientRect(); if(r.height > 0 && r.bottom > m) m = r.bottom; });
+    return Math.ceil(m + window.scrollY + 24);
+  }
+  function h(){ try{ parent.postMessage({corr: location.hash, h: haut()}, "*"); }catch(e){} }
+  window.addEventListener("load", function(){ h(); setTimeout(h, 400); setTimeout(h, 1500); });
+  if(window.ResizeObserver) new ResizeObserver(h).observe(document.body);
+  h();
+})();
+</script>
+</body>
+</html>
